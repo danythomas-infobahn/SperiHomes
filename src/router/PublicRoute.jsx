@@ -6,8 +6,7 @@ import { siteConfig } from '../config';
 import { useSelector } from 'react-redux';
 
 function PublicRoutes() {
-  const { isLoggedIn } = useSelector(({ auth }) => auth);
-
+  const { isLoggedIn } = useSelector(({ login }) => login);
   return (
     <Suspense fallback={<div />}>
       <GoogleOAuthProvider

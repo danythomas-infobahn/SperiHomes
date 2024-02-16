@@ -1,0 +1,168 @@
+@import "./partials/partials";
+
+.login-wrp{
+    background: #26696E url(../img/bg.png) no-repeat center/cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    font-size: 15px;
+    overflow-y: clip;
+    padding-top: 30px;
+        padding-bottom: 30px;
+    @media ($sm-1199){
+        
+   }
+    .login-container{
+        max-width: 1560px;
+        height: inherit;
+         
+        align-self: stretch;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .branding-wrp{
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding-top: 30px;
+        padding-bottom: 50px;
+        
+        @media ($sm-1199){
+            text-align: center;
+        }
+        .txt{
+            margin-top: auto;
+            padding-top: 20px;
+            max-width: 360px;
+            @media ($sm-1199){
+                max-width:600px;
+                margin: auto;
+            }
+        }
+    }
+    .signup-wrp{
+        padding: 80px 100px; 
+        background-color: #ffffff;
+        border-radius: 56px;
+        max-width: 595px;
+        color: #103134;
+        position: relative;
+        @media ($sm-1679){
+            padding: 60px 80px;
+        }
+        @media ($sm-1481){
+            padding: 30px 60px;
+        }
+        @media ($sm-1199){
+             margin: auto;
+             padding: 30px 30px;
+        }
+        &:after{
+            content: '';
+            height: 50vh;
+            background-color: #ffffff;
+            width: 100%;
+            position: absolute;
+            left: 0;
+            top: calc(100% + 20px);
+            border-radius: 56px 56px 0 0;
+        }
+        .logo{
+            padding-bottom: 60px;
+        }
+        .form-desc{
+            margin-bottom: 30px;
+        }
+    }
+
+    .loginTitle{
+        font-size: 39px;
+        font-weight: bold;
+        span{
+            font-weight: 400;
+            display: block;
+            @media ($sm-1199) {
+                display: inline-block;
+
+            }
+        }
+    }
+    .form-title{
+        font-size: 28px;
+        font-weight: 600;
+        @media ($sm-1679){
+            font-size: 24px;
+        }
+        @media ($sm-1481){
+            font-size: 22px;
+        }
+    }
+    .loginDesc{
+        font-weight: 300;
+    }
+
+    .inp-wrp{
+        margin-bottom: 30px;
+        position: relative;
+        @media ($sm-1679){
+            margin-bottom: 20px;
+        }
+        @media ($sm-1481){
+            margin-bottom: 18px;
+        }
+        .eye-ico{
+            position: relative;
+        }
+        .form-control{
+            padding: 18px 30px;
+            padding-left: 60px;
+            border: 1px solid #B1D2D5;
+            border-radius: 16px;
+            
+            color: #103134 !important;
+            box-shadow: none !important;
+            background-position: 20px center !important;
+            background-size: 20px;
+            @media ($sm-1679){
+                padding: 16px 24px;
+                padding-left: 50px;
+                background-size: 16px !important;
+            }
+            @media ($sm-1481){
+                padding: 14px 24px;
+                padding-left: 40px;
+                background-size: 15px !important;
+            }
+            &.username{
+                background:  url(../../assets/images/icon-mail.svg) no-repeat;
+            }
+            &.passw{
+                background:  url(../../assets/images/icon-lock.svg) no-repeat;
+            }
+            &::placeholder{
+                color: #7AB6BA;
+            }
+        }
+        .btn-login{
+            width: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+    }
+
+    .forgotpw{
+        display: block;
+        color: #25666C;
+        font-style: italic;
+    }
+    
+}
+
+
