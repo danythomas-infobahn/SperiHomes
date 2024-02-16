@@ -1,0 +1,101 @@
+@import "./partials/partials";
+
+
+
+.modal-dialog{
+    &.custom-mod{
+        &.custom-mod-xl{
+            width: calc(100vw - 60px);
+            max-width: 1440px;
+        }
+        .modal-content{
+            border-radius: 24px;
+        }
+        .modal-header{
+            border-bottom: none !important;
+            position: relative;
+            padding-top: 50px;
+            .btn-close{
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                margin: 0 !important;
+                background-color: #D8E7E9;
+                width: 26px;
+                height: 26px;
+                border-radius: 26px;
+                padding: 0;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2325666C'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+                opacity: 1;
+                background-size: 40%;
+                
+            }
+        }
+       
+
+        .modal-title{
+            color: $colorPrimary;
+        }
+
+        .modal-header,
+        .modal-body,
+        .modal-footer{
+            padding-left: 80px;
+            padding-right: 80px;
+        }
+         
+        .modal-footer{
+            padding-bottom: 50px;
+            border-top: none !important;
+             
+            .btn{
+                font-size: 14px;
+                width: 100%;
+                max-width: 165px;
+                padding: 12px;
+                border-radius: 10px;
+            }
+        }
+    }
+}
+
+
+
+.employee-modal{
+    .modal-dialog {
+      max-width: 629px;
+      width: 100%;
+      margin: auto; 
+    }
+    .profile-img{
+      width: 120px;
+      height: 120px;
+      border-radius: 100px;
+      margin: 0 auto;
+      margin-bottom: 20px;
+  }
+  .popup-title{
+    font: normal normal 600 20px/30px Poppins;
+    color: #25666C;
+  }
+  .popup-sub-title{
+  font: normal normal normal 14px/21px Poppins;
+  }
+    .modal-body{
+      text-align: center;
+  
+      .ok-btn{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+      }
+    }
+  }
+
+
+  input#selectedFile{
+        background-color: transparent;
+    border-radius: 9px;
+    padding: 1rem 0.75rem;
+    }

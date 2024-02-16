@@ -4,6 +4,7 @@ import PublicRoutes from './PublicRoute';
 import PrivateRoutes from './PrivateRoute';
 import Layout from '../structure/Layout';
 import Dashboard from '../pages/Dashboard';
+import Prospects from '../pages/Prospects';
 
 const router = createBrowserRouter([
   {
@@ -12,7 +13,7 @@ const router = createBrowserRouter([
     children: [
       {
         element: <PublicRoutes />,
-        children: [{ path: '/', element: <>Login</> }],
+        children: [{ path: '/', element: <h1>Login</h1> }],
       },
       {
         element: <PrivateRoutes />,
@@ -23,36 +24,46 @@ const router = createBrowserRouter([
               {
                 path: '/dashboard',
                 id: 'dashboard',
-                element: (
-                  <>
-                    <Dashboard />
-                  </>
-                ),
+                element: <Dashboard />,
               },
               {
                 path: '/prospect',
                 id: 'prospect',
-                element: <>Prospect</>,
+                element: (
+                  <Prospects title="Prospect List" buttonText="Create Lead" />
+                ),
               },
               {
                 path: '/workers',
                 id: 'workers',
-                element: <>Workers</>,
+                element: (
+                  <Prospects title="Workers List" buttonText="Add Worker" />
+                ),
               },
               {
                 path: '/employee',
                 id: 'employee',
-                element: <>Employee</>,
+                element: <h1>Employee</h1>,
               },
               {
                 path: '/permission',
                 id: 'permission',
-                element: <>Permission</>,
+                element: <h1>Permission</h1>,
               },
               {
                 path: '/settings',
                 id: 'settings',
-                element: <>Settings</>,
+                element: <h1>Settings</h1>,
+              },
+              {
+                path: '/userprofile',
+                id: 'userprofile',
+                element: <h1>user Profile</h1>,
+              },
+              {
+                path: '/change-password',
+                id: 'change-password',
+                element: <h1>change Password</h1>,
               },
             ],
           },

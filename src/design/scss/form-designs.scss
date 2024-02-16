@@ -1,0 +1,33 @@
+@import "./partials/partials";
+
+.form-floating.form-floating{
+    border: 1px solid $borderLight;
+    border-radius: 12px;
+    
+    input{
+        border: none !important;
+        box-shadow: none !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        border-radius: 12px;
+        height: 50px;
+        min-height: 50px;
+    }
+    & > label{
+        padding: 5px 10px;
+        background-color: #ffffff;
+        display: flex;
+        align-items: center;
+        margin-left: 10px;
+        color: $txtColor !important;
+        font-size: 13px;
+    }
+    & >.form-control-plaintext~label,
+    & >.form-control:focus~label,
+    & >.form-control:not(:placeholder-shown)~label,
+    & >.form-select~label{
+        top: -10px !important;
+        transform: scale(.85) translateY(-0.4rem) translateX(0.15rem) !important;
+        height: unset !important;
+    }
+}

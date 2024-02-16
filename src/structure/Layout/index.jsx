@@ -1,18 +1,16 @@
+import '../../design/scss/dashboard.scss';
+
 import { Outlet } from 'react-router';
+import SideNav from '../SideNav/index';
+import Header from '../Header';
 
 function Layout() {
-  const showUserprofile = true;
-
   return (
-    <>
-      <div className={`profile-overlay ${showUserprofile ? 'show' : ''}`} />
-      <div className="page-wrap">
-        <div className="page-container">
-          <Outlet />
-        </div>
-        <div className="overlay" />
-      </div>
-    </>
+    <div className="dashboard-wrp">
+      <SideNav />
+
+      <Outlet />
+    </div>
   );
 }
 
