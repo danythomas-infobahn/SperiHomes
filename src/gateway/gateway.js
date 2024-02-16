@@ -1,8 +1,10 @@
 import axios from 'axios';
 import { decryptAccessToken } from '../utils/encryptionUtils';
 
+const url = 'http://spericornhomesapidev.spericorn.com/';
+
 const Gateway = axios.create({
-  baseURL: `${import.meta.env.REACT_APP_API_ENDPOINT}api`,
+  baseURL: `${url}api`,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -21,7 +23,7 @@ Gateway.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('accessToken');
     const decryptedAccessToken =
-      token && decryptAccessToken(token, import.meta.env.REACT_APP_SECRET_KEY);
+      token && decryptAccessToken(token, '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');
     if (decryptedAccessToken)
       config.headers = {
         ...config.headers,

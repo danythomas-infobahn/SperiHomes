@@ -1,12 +1,11 @@
 export const getAuthData = () => {
   let isLoggedIn = false;
   if (
-    localStorage.getItem("accessToken") &&
-    localStorage.getItem("accessToken").length
+    localStorage.getItem('accessToken') &&
+    localStorage.getItem('accessToken').length
   ) {
     isLoggedIn = true;
   }
-
   return {
     isLoggedIn,
   };

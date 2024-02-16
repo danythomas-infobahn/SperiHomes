@@ -3,35 +3,32 @@ import _ from 'lodash';
 
 import { alertActions } from '../../alert/index';
 import AuthService from '../../../../services/authService';
-import { authActions } from '../index';
+import { loginActions } from '../index';
 import { setItem } from '../../../../helpers/localStorage';
 import { encryptAccessToken } from '../../../../utils/encryptionUtils';
 
-export const auth_doLogin = createAsyncThunk(
-  'auth/login',
-  async function ({ token, deviceToken, deviceType, tokenType }, { dispatch }) {
+export const loginWithGoogle = createAsyncThunk(
+  'auth/google-signin',
+  async function ({ token, tokenType }, { dispatch }) {
     dispatch(alertActions.clear());
 
     try {
-      const {
-        data: { data: auth, message: successMessage },
-      } = await AuthService.doLoginValidate(
+      const response = await AuthService.googleLoginValidate(
         token.access_token,
-        deviceToken.notifyToken,
-        deviceType.deviceTypeData,
         tokenType
       );
+      const { data, message: successMessage } = response.data;
+
       const encryptedAccessToken =
-        auth.accessToken &&
+        data?.token?.accessToken &&
         encryptAccessToken(
-          auth.accessToken,
-          import.meta.env.REACT_APP_SECRET_KEY
+          data?.token?.accessToken,
+          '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'
         );
-      if (!encryptAccessToken) throw new Error('Something went wrong');
-      setItem('accessToken', encryptedAccessToken);
+      if (!encryptedAccessToken) throw new Error('Something went wrong');
       dispatch(
-        authActions.setAuth({
-          auth,
+        loginActions.setAuth({
+          data,
           successMessage,
         })
       );
@@ -39,7 +36,7 @@ export const auth_doLogin = createAsyncThunk(
       const errorMessage = _.isString(error)
         ? error?.message ?? 'Something went wrong.'
         : error?.message ?? error.response.data.message;
-      dispatch(authActions.setErrorMesage(errorMessage));
+      dispatch(loginActions.setErrorMessage(errorMessage));
     }
   }
 );

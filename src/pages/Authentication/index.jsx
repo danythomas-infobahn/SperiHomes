@@ -1,0 +1,124 @@
+import { useEffect, useState } from 'react';
+import { useGoogleLogin } from '@react-oauth/google';
+import '../../design/scss/login.scss';
+import { SperiLogo } from './svgIcons';
+import { SperiLogoDark } from './svgIcons';
+import { GoogleIcon } from './svgIcons';
+import { loginWithEmailandPass } from '../../store';
+import { useThunk } from '../../hooks/useThunk';
+import { loginWithGoogle } from '../../store/slices/auth/thunks/loginWithGoogle';
+
+const Login = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [login] = useThunk(loginWithEmailandPass);
+  const [googleLogin] = useThunk(loginWithGoogle);
+
+  const handleLogin = () => {
+    if (!email || !password) {
+      alert('Please enter both email and password');
+      return;
+    }
+    login({ email, password });
+  };
+
+  // Google login functionality
+  const signInWithGoogle = useGoogleLogin({
+    onSuccess: ({ access_token, token_type }) => {
+      googleLogin({
+        token: { access_token },
+        tokenType: token_type,
+      });
+    },
+    onError: () =>
+      dispatch(
+        authActions.setErrorMesage('An error occurred during Google login')
+      ),
+  });
+
+  return (
+    <div className="login-wrp">
+      <div className="container login-container">
+        <div className="row">
+          <div className="col-lg-6">
+            <div className="branding-wrp">
+              <div className="logo">
+                <SperiLogo />
+              </div>
+
+              <div className="txt">
+                <h2 className="loginTitle">
+                  <span>Create your</span>
+                  Dream Home
+                </h2>
+                <p className="loginDesc">
+                  Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
+                  diam nonumy eirmod tempor invidunt.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="col-lg-6">
+            <div className="signup-wrp">
+              <div className="logo">
+                <SperiLogoDark />
+              </div>
+
+              <h3 className="form-title">Login Now</h3>
+              <p className="form-desc">
+                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
+                diam nonumy eirmod tempor invidunt.
+              </p>
+
+              <div className="inp-wrp">
+                <input
+                  type="text"
+                  className="form-control username"
+                  placeholder="Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="inp-wrp mb-3">
+                <input
+                  type="password"
+                  className="form-control passw"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+              <a href="#" className="forgotpw mb-5">
+                Forgot Password ?
+              </a>
+
+              <div className="inp-wrp">
+                <button
+                  className="btn btn-primary btn-login"
+                  onClick={handleLogin}
+                >
+                  LOGIN
+                </button>
+              </div>
+
+              <div className="inp-wrp">
+                <button
+                  className="btn btn-outline  btn-login"
+                  onClick={signInWithGoogle}
+                >
+                  <span className="pe-2">
+                    <GoogleIcon />{' '}
+                  </span>
+                  <span>LOGIN WITH GOOGLE</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

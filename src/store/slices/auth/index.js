@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 import { getAuthData } from '../../../helpers/localStorage';
 
-export const name = 'auth';
+export const name = 'login';
 
 const createReducers = () => {
   const setErrorMesage = (state, action) => {
@@ -15,19 +15,19 @@ const createReducers = () => {
     state.errorMessage = '';
   };
   const setAuth = (state, action) => {
-    state.authData = action.payload.auth;
+    state.authData = action.payload.data;
     state.successMessage = action.payload.successMessage;
     state.errorMessage = '';
     state.isLoggedIn = action.payload.isLoggedIn ?? true;
-    state.userProfile = action.payload.data;
+    // state.userProfile = action.payload.data;
   };
-  const setUserData = (state, { payload }) => {
-    state.userProfile = { ...state.userProfile, ...payload.data };
-    state.errorMessage = '';
-  };
+  // const setUserData = (state, { payload }) => {
+  //   state.userProfile = { ...state.userProfile, ...payload.data };
+  //   state.errorMessage = '';
+  // };
   return {
     setAuth,
-    setUserData,
+    // setUserData,
     setErrorMesage,
     resetErrorMesage,
   };
@@ -38,7 +38,7 @@ function createInitialState() {
   return {
     authData: null,
     userProfile: null,
-    isLoggedIn,
+    isLoggedIn: false,
     errorMessage: '',
     successMessage: '',
   };
@@ -53,5 +53,5 @@ const slice = createSlice({
   reducers,
 });
 
-export const authActions = slice.actions;
-export const authReducer = slice.reducer;
+export const loginActions = slice.actions;
+export const loginReducers = slice.reducer;

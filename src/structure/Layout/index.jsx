@@ -8,8 +8,12 @@ function Layout() {
   return (
     <div className="dashboard-wrp">
       <SideNav />
-
-      <Outlet />
+      <div className="page-cont-wrp">
+        <div className="dashboard-header">
+          <Header />
+        </div>
+        <Outlet />
+      </div>
     </div>
   );
 }

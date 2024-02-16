@@ -1,11 +1,12 @@
 import Gateway from '../gateway/gateway';
 
-const doLoginValidate = (idToken, deviceToken, deviceType, tokenType) =>
-  Gateway.post('auth/sign-in/google', {
+const doLoginValidate = (email, password) =>
+  Gateway.post('auth/signin', { email, password });
+
+const googleLoginValidate = (idToken, tokenType) =>
+  Gateway.post('auth/google-signin', {
     idToken,
-    deviceToken,
-    deviceType,
     tokenType,
   });
 
-export default { doLoginValidate };
+export default { doLoginValidate, googleLoginValidate };

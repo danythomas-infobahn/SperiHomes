@@ -17,7 +17,6 @@ function App() {
         theme="light"
       />
       <Toaster />
-
       <Outlet />
     </>
   );
