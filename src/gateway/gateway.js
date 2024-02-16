@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { decryptAccessToken } from '../utils/encryptionUtils';
 
-const url = 'http://spericornhomesapidev.spericorn.com/';
+const url = 'https://spericornhomesapidev.spericorn.com/';
 
 const Gateway = axios.create({
   baseURL: `${url}api`,
