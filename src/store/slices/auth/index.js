@@ -38,7 +38,7 @@ function createInitialState() {
   return {
     authData: null,
     userProfile: null,
-    isLoggedIn: false,
+    isLoggedIn,
     errorMessage: '',
     successMessage: '',
   };
