@@ -1,4 +1,5 @@
 import 'react-toastify/dist/ReactToastify.css';
+import './design/scss/common.scss';
 
 import { Outlet } from 'react-router-dom';
 
@@ -16,7 +17,6 @@ function App() {
         theme="light"
       />
       <Toaster />
-
       <Outlet />
     </>
   );

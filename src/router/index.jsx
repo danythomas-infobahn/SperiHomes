@@ -4,15 +4,16 @@ import PublicRoutes from './PublicRoute';
 import PrivateRoutes from './PrivateRoute';
 import Layout from '../structure/Layout';
 import Dashboard from '../pages/Dashboard';
+import Login from '../pages/Authentication';
 
 const router = createBrowserRouter([
   {
     element: <App />,
-    errorElement: <h1>404</h1>,
+    // errorElement: <h1>404</h1>,
     children: [
       {
         element: <PublicRoutes />,
-        children: [{ path: '/', element: <>Login</> }],
+        children: [{ path: '/', element: <Login /> }],
       },
       {
         element: <PrivateRoutes />,

@@ -1,20 +1,20 @@
-import { createAsyncThunk } from "@reduxjs/toolkit";
-import { authActions } from "../index";
-import { removeItem } from "../../../../helpers/localStorage";
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { loginActions } from '../index';
+import { removeItem } from '../../../../helpers/localStorage';
 
 const auth_doLogout = createAsyncThunk(
-  "auth/logout",
+  'auth/logout',
   function (payload, { dispatch }) {
     dispatch(
-      authActions.setAuth({
+      loginActions.setAuth({
         userProfile: null,
         auth: null,
-        successMessage: "",
+        successMessage: '',
         isLoggedIn: false,
-      }),
+      })
     );
-    removeItem("accessToken");
-  },
+    removeItem('accessToken');
+  }
 );
 
 export { auth_doLogout };

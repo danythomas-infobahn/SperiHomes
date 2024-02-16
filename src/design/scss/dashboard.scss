@@ -1,0 +1,13 @@
+@import "./partials/partials";
+
+.dashboard-wrp{
+    display: flex;
+    width: 100%;
+    .page-cont-wrp{
+        max-width: calc(100% - 300px);
+        @media($sm-1481){
+            max-width: calc(100% - 266px);   
+        }
+        flex: 1;
+    }
+}
