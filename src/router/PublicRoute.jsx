@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
 import { siteConfig } from '../config';
-import useAuthReducer from '../store-new/AuthReducer';
+import useAuthReducer from '../store/AuthReducer';
 
 function PublicRoutes() {
   const isLoggedIn = useAuthReducer((state) => state.isLoggedIn);

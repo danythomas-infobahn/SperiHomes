@@ -6,8 +6,8 @@ import profile from '../../assets/images/Profile_view.svg';
 import changePass from '../../assets/images/change-password.svg';
 import signOut from '../../assets/images/Sign_out.svg';
 import modalsignout from '../../assets/images/signout.svg';
-import useAuthReducer from '../../store-new/AuthReducer';
 import { Link } from 'react-router-dom';
+import useAuthReducer from '../../store/AuthReducer';
 
 function Header() {
   const doLogout = useAuthReducer((state) => state.doLogout);
