@@ -6,7 +6,7 @@ import failedIcon from '../assets/images/toast-fail.svg';
 import infoIcon from '../assets/images/toast-info.svg';
 import warnIcon from '../assets/images/toast-warning.svg';
 import 'react-toastify/dist/ReactToastify.css';
-import useAlertReducer from '../store-new/AlertReducer';
+import useAlertReducer from '../store/AlertReducer';
 
 const icons = {
   success: successIcon,

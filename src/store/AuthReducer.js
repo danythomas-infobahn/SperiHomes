@@ -29,12 +29,14 @@ const useAuthReducer = create((set) => ({
   googleLogin: async ({ token, tokenType }) => {
     try {
       set({ isLoginLoading: true });
-      const response = await authService.googleLoginValidate(
+      const { data } = await authService.googleLoginValidate(
         token.access_token,
         tokenType
       );
-      const authData = response;
-      set({ authData, isLoginLoading: false });
+      const authData = data.data.userData;
+      setItem('accessToken', data.data.token.accessToken);
+      setItem('refreshToken', data.data.token.refreshToken);
+      set({ authData, isLoggedIn: true, isLoginLoading: false });
     } catch (error) {
       set({
         errorMessage: 'Something went wrong fetching user',

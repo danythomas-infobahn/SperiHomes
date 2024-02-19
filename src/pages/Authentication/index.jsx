@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import '../../design/scss/login.scss';
 import { SperiLogo } from './svgIcons';
 import { SperiLogoDark } from './svgIcons';
 import { GoogleIcon } from './svgIcons';
-import useAuthReducer from '../../store-new/AuthReducer';
-import useAlertReducer from '../../store-new/AlertReducer';
+import useAlertReducer from '../../store/AlertReducer';
+import useAuthReducer from '../../store/AuthReducer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -105,7 +105,7 @@ const Login = () => {
                   onClick={signInWithGoogle}
                 >
                   <span className="pe-2">
-                    <GoogleIcon />{' '}
+                    <GoogleIcon />
                   </span>
                   <span>LOGIN WITH GOOGLE</span>
                 </button>
