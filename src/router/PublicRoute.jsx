@@ -3,10 +3,10 @@ import { Suspense } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
 import { siteConfig } from '../config';
-import { useSelector } from 'react-redux';
+import useAuthReducer from '../store/AuthReducer';
 
 function PublicRoutes() {
-  const { isLoggedIn } = useSelector(({ login }) => login);
+  const isLoggedIn = useAuthReducer((state) => state.isLoggedIn);
   return (
     <Suspense fallback={<div />}>
       <GoogleOAuthProvider

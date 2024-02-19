@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import '../../design/scss/login.scss';
 import { SperiLogo } from './svgIcons';
 import { SperiLogoDark } from './svgIcons';
 import { GoogleIcon } from './svgIcons';
-import { loginWithEmailandPass } from '../../store';
-import { useThunk } from '../../hooks/useThunk';
-import { loginWithGoogle } from '../../store/slices/auth/thunks/loginWithGoogle';
+import useAlertReducer from '../../store/AlertReducer';
+import useAuthReducer from '../../store/AuthReducer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [login] = useThunk(loginWithEmailandPass);
-  const [googleLogin] = useThunk(loginWithGoogle);
+  const login = useAuthReducer((state) => state.login);
+  const googleLogin = useAuthReducer((state) => state.googleLogin);
+  const error = useAlertReducer((state) => state.error);
 
   const handleLogin = () => {
     if (!email || !password) {
@@ -30,10 +30,7 @@ const Login = () => {
         tokenType: token_type,
       });
     },
-    onError: () =>
-      dispatch(
-        authActions.setErrorMesage('An error occurred during Google login')
-      ),
+    onError: () => error('An error occurred during Google login'),
   });
 
   return (
@@ -108,7 +105,7 @@ const Login = () => {
                   onClick={signInWithGoogle}
                 >
                   <span className="pe-2">
-                    <GoogleIcon />{' '}
+                    <GoogleIcon />
                   </span>
                   <span>LOGIN WITH GOOGLE</span>
                 </button>

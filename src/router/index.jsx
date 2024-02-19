@@ -6,6 +6,7 @@ import Layout from '../structure/Layout';
 import Dashboard from '../pages/Dashboard';
 import Login from '../pages/Authentication';
 import Prospects from '../pages/Prospects';
+import ChangePassword from '../pages/ChangePassword';
 
 const router = createBrowserRouter([
   {
@@ -62,7 +63,7 @@ const router = createBrowserRouter([
               {
                 path: '/change-password',
                 id: 'change-password',
-                element: <h1>change Password</h1>,
+                element: <ChangePassword />,
               },
             ],
           },

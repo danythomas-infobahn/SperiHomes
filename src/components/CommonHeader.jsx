@@ -1,7 +1,6 @@
 /* eslint-disable react/prop-types */
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
-// import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Spinner } from 'react-bootstrap';
 // import CustomDateRange from './CustomDateRange';

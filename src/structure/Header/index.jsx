@@ -6,11 +6,11 @@ import profile from '../../assets/images/Profile_view.svg';
 import changePass from '../../assets/images/change-password.svg';
 import signOut from '../../assets/images/Sign_out.svg';
 import modalsignout from '../../assets/images/signout.svg';
-import { useDispatch } from 'react-redux';
-import { auth_doLogout } from '../../store/slices/auth/thunks/doLogout';
+import { Link } from 'react-router-dom';
+import useAuthReducer from '../../store/AuthReducer';
 
 function Header() {
-  const dispatch = useDispatch();
+  const doLogout = useAuthReducer((state) => state.doLogout);
   return (
     <div className="container-fluid">
       <div className="row align-items-center">
@@ -56,12 +56,12 @@ function Header() {
                   <hr className="dropdown-divider" />
                 </li>
                 <li className="mob-only-items">
-                  <a className="dropdown-item" href="#">
+                  <Link to="/change-password" className="dropdown-item">
                     <span className="ico">
                       <img src={changePass} alt="Channels" />
                     </span>
                     <span className="txt">Change Password</span>
-                  </a>
+                  </Link>
                 </li>
                 <li className="mob-only-items">
                   <hr className="dropdown-divider" />
@@ -123,7 +123,7 @@ function Header() {
                     type="submit"
                     className="save btn-common green-btn"
                     data-bs-dismiss="modal"
-                    onClick={() => dispatch(auth_doLogout())}
+                    onClick={() => doLogout()}
                   >
                     Submit
                   </button>

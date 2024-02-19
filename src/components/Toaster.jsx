@@ -1,5 +1,4 @@
 import { toast } from 'react-toastify';
-import { useDispatch, useSelector } from 'react-redux';
 import _ from 'lodash';
 import { useEffect } from 'react';
 import successIcon from '../assets/images/toast-success.svg';
@@ -7,7 +6,7 @@ import failedIcon from '../assets/images/toast-fail.svg';
 import infoIcon from '../assets/images/toast-info.svg';
 import warnIcon from '../assets/images/toast-warning.svg';
 import 'react-toastify/dist/ReactToastify.css';
-import { alertActions } from '../store/slices/alert';
+import useAlertReducer from '../store/AlertReducer';
 
 const icons = {
   success: successIcon,
@@ -30,7 +29,7 @@ const messages = {
   info: 'Info',
 };
 
-export const notify = (message, type, toastPosition, dispatch) => {
+export const notify = (message, type, toastPosition, clear) => {
   if (!_.includes(['success', 'error', 'warn', 'info'], type)) return;
   return toast[type](
     <div className={`d-flex align-items-center ${type}`}>
@@ -56,18 +55,18 @@ export const notify = (message, type, toastPosition, dispatch) => {
       draggable: false,
       toastId: message,
       progressStyle: { backgroundColor: colors[type] },
-      onClose: () => dispatch && dispatch(alertActions.clear()),
+      onClose: () => clear(),
     }
   );
 };
 
 const Toaster = () => {
-  const dispatch = useDispatch();
-  const { value } = useSelector(({ alert }) => alert);
+  const value = useAlertReducer((state) => state.value);
+  const clear = useAlertReducer((state) => state.clear);
 
   useEffect(() => {
     if (value?.message) {
-      notify(value?.message, value.type, 'top', dispatch);
+      notify(value?.message, value.type, 'top', clear);
     }
   }, [value]);
 
