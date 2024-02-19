@@ -4,15 +4,13 @@ import '../../design/scss/login.scss';
 import { SperiLogo } from './svgIcons';
 import { SperiLogoDark } from './svgIcons';
 import { GoogleIcon } from './svgIcons';
-import { loginWithEmailandPass } from '../../store';
-import { useThunk } from '../../hooks/useThunk';
-import { loginWithGoogle } from '../../store/slices/auth/thunks/loginWithGoogle';
+import useAuthReducer from '../../store-new/AuthReducer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [login] = useThunk(loginWithEmailandPass);
-  const [googleLogin] = useThunk(loginWithGoogle);
+  const login = useAuthReducer((state) => state.login);
+  const googleLogin = useAuthReducer((state) => state.login);
 
   const handleLogin = () => {
     if (!email || !password) {
