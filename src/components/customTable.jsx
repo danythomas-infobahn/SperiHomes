@@ -1,11 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import CustomLoader from './CustomLoader';
-// // import NoTableData from './NoTableData';
-import '../design/scss/table-common.scss';
-import '../design/scss/dashboard.scss';
-import '../design/scss/sidebar.scss';
-import '../design/scss/prospect-modal.scss';
-import '../design/scss/common.scss';
+import NoTableData from './NoTableData';
 
 import nextIcon from '../assets/images/drop-dwn.svg';
 import prevIcon from '../assets/images/drop-dwn.svg';
@@ -92,80 +87,66 @@ export default function CustomTable({
 
     return (
       <div className="container custom-container">
-        <div className="show-per-page">
-          <span>Rows per page</span>
-          <div className="select-custom">
-            <select
-              className=""
-              value={limit}
-              onChange={(e) => {
-                setLimit(e.target.value);
-              }}
-            >
-              <option value={10}>10</option>
-              <option value={15}>15</option>
-              <option value={25}>25</option>
-              <option value={50}>50</option>
-              <option value={100}>100</option>
-            </select>
-          </div>
-        </div>
-        {!!count && (
-          <div className="result-txt">{`Showing ${renderPageStart()} to ${renderPageEnd()} of ${count} entries`}</div>
-        )}
-        <nav aria-label="page nav" className="pagenationItems">
-          <ul className="pagination">
-            <li
-              className="page-item prevPage"
-              onClick={() => {
-                if (currentPage !== 1) onPrevClicked();
-              }}
-            >
-              <a
-                className={`page-link cursor-pointer ${
-                  currentPage === 1 ? 'link-disabled' : ''
-                }`}
-                aria-label="Previous"
+        <div class="pagination-iiner d-flex">
+          {/* <div className="show-per-page">
+            <span>Rows per page</span>
+            <div className="select-custom">
+              <select
+                className=""
+                value={limit}
+                onChange={(e) => {
+                  setLimit(e.target.value);
+                }}
               >
-                <img src={prevIcon} alt="" />
-              </a>
-            </li>
-            {numbersToShow().map((num) => (
-              <React.Fragment key={`pg${num}`}>
-                {num > 1 && !numbersToShow().includes(num - 1) && (
-                  <a className="page-link cursor-pointer link-dots"> ... </a>
-                )}
-                <li
-                  className="page-item"
-                  onClick={() => onPageNumberClick(num)}
-                >
-                  <a
-                    className={`page-link cursor-pointer ${
-                      num === currentPage ? 'active' : ''
-                    }`}
+                <option value={10}>10</option>
+                <option value={15}>15</option>
+                <option value={25}>25</option>
+                <option value={50}>50</option>
+                <option value={100}>100</option>
+              </select>
+            </div>
+          </div> */}
+          {!!count && (
+            <div className="result-txt">{`Showing ${renderPageStart()} to ${renderPageEnd()} of ${count} entries`}</div>
+          )}
+          <nav aria-label="Page navigation example">
+            <ul className="pagination justify-content-center">
+              <li
+                className="page-item "
+                onClick={() => {
+                  if (currentPage !== 1) onPrevClicked();
+                }}
+              >
+                <a className="page-link" aria-label="Previous">
+                  <img src={prevIcon} alt="" />
+                </a>
+              </li>
+              {numbersToShow().map((num) => (
+                <React.Fragment key={`pg${num}`}>
+                  {num > 1 && !numbersToShow().includes(num - 1) && (
+                    <a className="page-link cursor-pointer link-dots"> ... </a>
+                  )}
+                  <li
+                    className={`page-item ${num === currentPage && 'active'}`}
+                    onClick={() => onPageNumberClick(num)}
                   >
-                    {num}
-                  </a>
-                </li>
-              </React.Fragment>
-            ))}
-            <li
-              className="page-item nextPage"
-              onClick={() => {
-                if (currentPage !== totalPages()) onNextClicked(currentPage);
-              }}
-            >
-              <a
-                className={`page-link cursor-pointer ${
-                  currentPage === totalPages() ? 'link-disabled' : ''
-                }`}
-                aria-label="Next"
+                    <a className="page-link ">{num}</a>
+                  </li>
+                </React.Fragment>
+              ))}
+              <li
+                className="page-item"
+                onClick={() => {
+                  if (currentPage !== totalPages()) onNextClicked(currentPage);
+                }}
               >
-                <img src={nextIcon} alt="" />
-              </a>
-            </li>
-          </ul>
-        </nav>
+                <a className="page-link" aria-label="Next">
+                  <img src={nextIcon} alt="" />
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
     );
   };
@@ -191,9 +172,7 @@ export default function CustomTable({
         {isLoading && !data?.length ? (
           <CustomLoader columns={columns} limit={limit} />
         ) : !data?.length ? (
-          {
-            /* <NoTableData columns={columns} /> */
-          }
+          <NoTableData columns={columns} />
         ) : (
           !showLoader && (
             <tbody>
@@ -245,7 +224,7 @@ export default function CustomTable({
           )
         )}
       </table>
-      {/* {renderPagination() || null} */}
+      {renderPagination() || null}
     </div>
   );
 }

@@ -1,28 +1,30 @@
 import { create } from 'zustand';
 import userService from '../services/userService';
-import { getAuthData } from '../helpers/localStorage';
+import useAlertReducer from './AlertReducer';
 
-const useUserReducer = create((set) => ({
+const useProspectReducer = create((set) => ({
   isLoading: false,
   errorMessage: '',
   successMessage: '',
-  changePassword: async ({ currentPassword, newPassword }) => {
+  createProspect: async ({ currentPassword, newPassword }) => {
     try {
       set({ isLoading: true });
       const { data } = await userService.changePasswordValidate(
         currentPassword,
         newPassword
       );
-      console.log('response', data);
       set({ isLoading: false });
-      alert(data.message);
-    } catch (error) {
+      const success = useAlertReducer.getState().success;
+      success(data && data.message);
+    } catch (err) {
+      const error = useAlertReducer.getState().error;
       set({
         errorMessage: 'Something went wrong fetching user',
         isLoginLoading: false,
       });
+      error(err?.response?.data?.message ?? err.message);
     }
   },
 }));
 
-export default useUserReducer;
+export default useProspectReducer;

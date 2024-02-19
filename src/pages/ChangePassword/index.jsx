@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import '../../design/scss/profile.scss';
-import useUserReducer from '../../store-new/User';
+import useUserReducer from '../../store/User';
+import { Link, useNavigate } from 'react-router-dom';
 
 const ChangePassword = () => {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -9,6 +10,7 @@ const ChangePassword = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const changePassword = useUserReducer((state) => state.changePassword);
   const isLoading = useUserReducer((state) => state.isLoading);
+  const navigate = useNavigate();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -88,7 +90,10 @@ const ChangePassword = () => {
                     </div>
 
                     <div className="two-btn">
-                      <button type="submit" className="btn-common close ">
+                      <button
+                        onClick={() => navigate('/userprofile')}
+                        className="btn-common close "
+                      >
                         Cancel
                       </button>
                       <button

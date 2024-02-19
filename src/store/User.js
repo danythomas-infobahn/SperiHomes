@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import userService from '../services/userService';
-import { getAuthData } from '../helpers/localStorage';
+import useAlertReducer from './AlertReducer';
+import useAuthReducer from './AuthReducer';
 
 const useUserReducer = create((set) => ({
   isLoading: false,
@@ -13,14 +14,20 @@ const useUserReducer = create((set) => ({
         currentPassword,
         newPassword
       );
-      console.log('response', data);
       set({ isLoading: false });
-      alert(data.message);
-    } catch (error) {
+      const success = useAlertReducer.getState().success;
+      success(data && data.message);
+      if (success) {
+        const doLogout = useAuthReducer.getState().doLogout;
+        doLogout();
+      }
+    } catch (err) {
+      const error = useAlertReducer.getState().error;
       set({
         errorMessage: 'Something went wrong fetching user',
         isLoginLoading: false,
       });
+      error(err?.response?.data?.message ?? err.message);
     }
   },
 }));

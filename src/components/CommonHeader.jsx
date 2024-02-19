@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Spinner } from 'react-bootstrap';
 // import CustomDateRange from './CustomDateRange';
-import addIcon from '../../assets/img/icon-add.svg';
-import filterIcon from '../../assets/img/icon-filter.svg';
-import closeFilterIcon from '../../assets/img/close-filter.svg';
-import CustomSelect from './CustomSelect';
+// import CustomSelect from './CustomSelect';
+import drop from '../assets/images/drop-dwn.svg';
+import search from '../assets/images/search-normal.svg';
+import filter from '../assets/images/filter.svg';
+import create from '../assets/images/create.svg';
 
 function CommonHeader({
   onFilterChange,
@@ -25,8 +26,6 @@ function CommonHeader({
   filterValue,
   pageFrom,
   isAddEnabled = true,
-  //   dates,
-  //   handleDateCallback,
   bredcrumpTitle,
   showOnlySort,
   showExport,
@@ -40,12 +39,8 @@ function CommonHeader({
 }) {
   const navigate = useNavigate();
 
-  //   const location = useLocation();
   const [timer, setTimer] = useState(null);
   const [searchValue, setSearchValue] = useState('');
-  //   const { searchValue: proposalSearch } = useSelector(
-  //     (state) => state.getProposalReducer
-  //   );
 
   const renderBreadCrumpTitile = (title) => (
     <>
@@ -55,30 +50,30 @@ function CommonHeader({
       >
         <a>{tableTitle}</a>
       </div>
-      <div className="breadcrumb-item active" aria-current="page">
+      <div className="heading left-sec" aria-current="page">
         {title}
       </div>
     </>
   );
-  //   useEffect(() => {
-  //     if (location.pathname?.includes('proposals'))
-  //       setSearchValue(proposalSearch);
-  //   }, [proposalSearch]);
 
   useEffect(() => {
     if (pageFrom === 'active') setSearchValue('');
   }, []);
 
   return (
-    <>
-      <div className="heading-cvr">
-        <div className="heading ms-1">
-          {bredcrumpTitle ? renderBreadCrumpTitile(bredcrumpTitle) : tableTitle}
+    <div className="row">
+      <div className="top-sec d-flex">
+        <div className="col-md-3">
+          {bredcrumpTitle ? (
+            renderBreadCrumpTitile(bredcrumpTitle)
+          ) : (
+            <div className="heading left-sec">{tableTitle}</div>
+          )}
         </div>
-        <div className="rgt-scnt controls">
-          <form action="#" className="headingForm">
+        <div className="col-md-9">
+          <form action="#" className="right-sec">
             {!hideSearch && (
-              <div className="input-wrp search">
+              <div className="search-group mx-2">
                 <input
                   value={searchValue}
                   onChange={({ target: { value } }) => {
@@ -90,45 +85,56 @@ function CommonHeader({
                     setTimer(timerSet);
                   }}
                   type="text"
-                  className="form-control searchInput"
+                  className="form-control"
                   placeholder={searchPlaceHolder || 'Search'}
                 />
+                <span className="serach-icon">
+                  <img src={search} alt="sch" />
+                </span>
               </div>
             )}
             {showFilter && (
-              <div className="input-wrp dropdown">
-                <button
-                  className="btn btn-filter"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  href="#filter"
-                  aria-expanded="false"
-                  aria-controls="filter"
-                >
-                  <span className="txt">Filter</span>
-                  <span className="ico">
-                    <img src={filterIcon} alt="Filter" />
+              <div className="filter mx-2">
+                <button className="btn-common" type="button">
+                  <span>
+                    <img src={filter} alt="filter" />
                   </span>
+                  <span>Filter</span>
+                </button>
+              </div>
+            )}
+
+            {isAddEnabled && (
+              <div className="create-btn mx-2">
+                <button
+                  className="btn-common green-btn"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#createLeadModal"
+                  onClick={onAddModalClick}
+                >
+                  <span>
+                    <img src={create} alt="img" />
+                  </span>
+                  <span>{addModalLabel}</span>
                 </button>
               </div>
             )}
             {showExport && (
-              <div className="input-wrp">
+              <div className="dropdown d-inline-block mx-2">
                 <button
+                  className="btn-common dropdown-toggle"
                   type="button"
-                  className="btn btn-add"
-                  data-bs-toggle="modal"
-                  data-bs-target="#Add-Employee"
+                  id="actionDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
                   onClick={onExportClick}
                   disabled={exportLoader}
                 >
-                  <span className="txt">{exportTitle}</span>
+                  <span>{exportTitle}</span>
                   {!exportLoader ? (
-                    <span className="ico">
-                      <i
-                        className="fa-solid fa-file-export"
-                        style={{ color: '#fffffff' }}
-                      />
+                    <span>
+                      <img src={drop} alt="drop-dwn" />
                     </span>
                   ) : (
                     <Spinner
@@ -141,109 +147,32 @@ function CommonHeader({
                     />
                   )}
                 </button>
-              </div>
-            )}
-            {isAddEnabled && (
-              <div className="input-wrp">
-                <button
-                  type="button"
-                  className="btn btn-add"
-                  data-bs-toggle="modal"
-                  data-bs-target="#Add-Employee"
-                  onClick={onAddModalClick}
-                >
-                  <span className="txt">{addModalLabel}</span>
-                  <span className="ico">
-                    <img src={addIcon} alt="add" />
-                  </span>
-                </button>
+                <ul className="dropdown-menu" aria-labelledby="actionDropdown">
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      Action 1
+                    </a>
+                  </li>
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      Action 2
+                    </a>
+                  </li>
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
+                  <li>
+                    <a className="dropdown-item" href="#">
+                      Another action
+                    </a>
+                  </li>
+                </ul>
               </div>
             )}
           </form>
         </div>
       </div>
-      {showFilter && (
-        <div className="collapse filter-cover" id="filter">
-          <form action="">
-            <div className="select-otr">
-              {showDateRange && !showOnlySort && (
-                <div className="lft-filter-frm">
-                  <div className="input-holder sm-form-col col">
-                    <div className="select-custom remove-drop">
-                      hello
-                      {/* <CustomDateRange
-                        start={dates.start}
-                        end={dates.end}
-                        change={handleDateCallback}
-                      /> */}
-                    </div>
-                  </div>
-                </div>
-              )}
-              {!showDateRange && !showOnlySort && (
-                <div className="lft-filter-frm">
-                  <div className="input-holder  sm-form-col col">
-                    <div className="select-custom select-custom-react">
-                      <CustomSelect
-                        value={filterValue}
-                        onChange={onFilterChange}
-                        className="form_controler"
-                        options={filterOptions}
-                        placeholder="Select Designation"
-                        isSearchable={false}
-                      />
-                    </div>
-                  </div>
-                  <div className="filter-btns">
-                    <button
-                      className="btn-fltr"
-                      type="button"
-                      onClick={() => {
-                        onFilterChange({ value: '' });
-                      }}
-                    >
-                      <img src={closeFilterIcon} alt="" />
-                    </button>
-                  </div>
-                </div>
-              )}
-              <div className="fltr-right">
-                {showOnlySort && (
-                  <div className="input-holder sm-form-col mb-p">
-                    <div className="select-custom select-custom-react sort-select-box sort-select">
-                      <span className="sort">Sort By </span>
-                      <CustomSelect
-                        className="form_controler"
-                        options={sortByOptions}
-                        placeholder={sortBy}
-                        value={sortBy}
-                        onChange={({ value }) => setSortBy(value)}
-                        isSearchable={false}
-                      />
-                    </div>
-                  </div>
-                )}
-                {sortOrderOptions && (
-                  <div className="input-holder sm-form-col mb-p">
-                    <div className="select-custom select-custom-react sort-select-box sort-select">
-                      <span className="sort">Sort Order </span>
-                      <CustomSelect
-                        className="form_controler"
-                        options={sortOrderOptions}
-                        placeholder={sortOrder}
-                        value={sortOrder}
-                        onChange={({ value }) => setSortOrder(value)}
-                        isSearchable={false}
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </form>
-        </div>
-      )}
-    </>
+    </div>
   );
 }
 
@@ -278,3 +207,86 @@ CommonHeader.propTypes = {
 };
 
 export default CommonHeader;
+//  {
+//    showFilter && (
+//      <div className="collapse filter-cover" id="filter">
+//        <form action="">
+//          <div className="select-otr">
+//            {showDateRange && !showOnlySort && (
+//              <div className="lft-filter-frm">
+//                <div className="input-holder sm-form-col col">
+//                  <div className="select-custom remove-drop">
+//                    hello
+//                    {/* <CustomDateRange
+//                         start={dates.start}
+//                         end={dates.end}
+//                         change={handleDateCallback}
+//                       /> */}
+//                  </div>
+//                </div>
+//              </div>
+//            )}
+//            {!showDateRange && !showOnlySort && (
+//              <div className="lft-filter-frm">
+//                <div className="input-holder  sm-form-col col">
+//                  <div className="select-custom select-custom-react">
+//                    <CustomSelect
+//                      value={filterValue}
+//                      onChange={onFilterChange}
+//                      className="form_controler"
+//                      options={filterOptions}
+//                      placeholder="Select Designation"
+//                      isSearchable={false}
+//                    />
+//                  </div>
+//                </div>
+//                <div className="filter-btns">
+//                  <button
+//                    className="btn-fltr"
+//                    type="button"
+//                    onClick={() => {
+//                      onFilterChange({ value: '' });
+//                    }}
+//                  >
+//                    <img src={closeFilterIcon} alt="" />
+//                  </button>
+//                </div>
+//              </div>
+//            )}
+//            <div className="fltr-right">
+//              {showOnlySort && (
+//                <div className="input-holder sm-form-col mb-p">
+//                  <div className="select-custom select-custom-react sort-select-box sort-select">
+//                    <span className="sort">Sort By </span>
+//                    <CustomSelect
+//                      className="form_controler"
+//                      options={sortByOptions}
+//                      placeholder={sortBy}
+//                      value={sortBy}
+//                      onChange={({ value }) => setSortBy(value)}
+//                      isSearchable={false}
+//                    />
+//                  </div>
+//                </div>
+//              )}
+//              {sortOrderOptions && (
+//                <div className="input-holder sm-form-col mb-p">
+//                  <div className="select-custom select-custom-react sort-select-box sort-select">
+//                    <span className="sort">Sort Order </span>
+//                    <CustomSelect
+//                      className="form_controler"
+//                      options={sortOrderOptions}
+//                      placeholder={sortOrder}
+//                      value={sortOrder}
+//                      onChange={({ value }) => setSortOrder(value)}
+//                      isSearchable={false}
+//                    />
+//                  </div>
+//                </div>
+//              )}
+//            </div>
+//          </div>
+//        </form>
+//      </div>
+//    );
+//  }
