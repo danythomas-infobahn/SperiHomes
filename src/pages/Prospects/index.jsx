@@ -161,20 +161,6 @@ const Prospects = () => {
       planInfo: 'spericorn',
       linksInfo: 5,
     },
-    {
-      name: 'John Doe',
-      phone_number: '+0987654321',
-      email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
   ];
   return (
     <div className="page-body">
@@ -191,26 +177,22 @@ const Prospects = () => {
             exportTitle="Export"
             exportLoader={false}
           />
-          <CustomModal
+
+          <AddEditModal
             show={showAddModal}
+            // isLoading={patchedLoader}
+            // handlePatch={handlePatch}
+            // customerData={EditData}
             closeModal={() => setState({ ...State, showAddModal: false })}
-            body={
-              <AddEditModal
-                // isLoading={patchedLoader}
-                // handlePatch={handlePatch}
-                // customerData={EditData}
-                closeModal={() => setState({ ...State, showAddModal: false })}
-              />
-            }
           />
 
           <CustomTable
             Sl={true}
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
-            count={100}
+            count={20}
             columns={cols}
-            isLoading
+            isLoading={false}
             data={dummyData}
             onPageChange={(currentPage) =>
               setParams({ ...params, page: currentPage })

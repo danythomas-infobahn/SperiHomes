@@ -1,11 +1,8 @@
-const AddEditModal = ({ closeModal }) => {
+import CustomModal from '../../components/CustomModal';
+
+const RenderModalBody = () => {
   return (
     <>
-      <div className="modal-header">
-        <h5 className="modal-title" id="createLeadModalLabel">
-          Create Worker
-        </h5>
-      </div>
       <div className="modal-body">
         <div className="lead-form">
           <form action="#">
@@ -87,27 +84,59 @@ const AddEditModal = ({ closeModal }) => {
                 <div className="col"></div>
               </div>
             </div>
-            <div className="two-btn">
-              <button
-                type="button"
-                onClick={closeModal}
-                className="btn-common close "
-                data-bs-dismiss="modal"
-              >
-                Close
-              </button>
-              <button
-                type="submit"
-                className="save btn-common green-btn"
-                data-bs-dismiss="modal"
-              >
-                Save
-              </button>
-            </div>
           </form>
         </div>
       </div>
     </>
+  );
+};
+
+const RenderModalHeader = () => {
+  return (
+    <h5 className="modal-title" id="createLeadModalLabel">
+      Create Worker
+    </h5>
+  );
+};
+
+const RenderModalFooter = ({ closeModal }) => {
+  return (
+    <div className="two-btn">
+      <button
+        type="button"
+        onClick={closeModal}
+        className="btn-common close "
+        data-bs-dismiss="modal"
+      >
+        Close
+      </button>
+      <button
+        type="submit"
+        className="save btn-common green-btn"
+        data-bs-dismiss="modal"
+      >
+        Save
+      </button>
+    </div>
+  );
+};
+
+const AddEditModal = ({ closeModal, show, Heading }) => {
+  return (
+    <CustomModal
+      show={show}
+      closeModal={closeModal}
+      footer={<RenderModalFooter closeModal={closeModal} />}
+      header={<RenderModalHeader />}
+      body={
+        <RenderModalBody
+          // isLoading={patchedLoader}
+          // handlePatch={handlePatch}
+          // customerData={EditData}
+          closeModal={closeModal}
+        />
+      }
+    />
   );
 };
 
