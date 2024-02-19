@@ -17,7 +17,7 @@ const RenderModalBody = () => {
                       placeholder="Ronald"
                     />
                     <label for="floatingInput">
-                      First Name<span>*</span>
+                      Name<span>*</span>
                     </label>
                   </div>
                 </div>
@@ -30,7 +30,7 @@ const RenderModalBody = () => {
                       placeholder="Cooper"
                     />
                     <label for="floatingPassword">
-                      Last Name<span>*</span>
+                      Company<span>*</span>
                     </label>
                   </div>
                 </div>
@@ -44,10 +44,10 @@ const RenderModalBody = () => {
                       type="text"
                       className="form-control"
                       id="floatingDesc"
-                      placeholder="compan"
+                      placeholder="company"
                     />
                     <label for="floatingPassword">
-                      Company<span>*</span>
+                      Email Address<span>*</span>
                     </label>
                   </div>
                 </div>
@@ -60,28 +60,10 @@ const RenderModalBody = () => {
                       placeholder="email@gmail.com"
                     />
                     <label for="floatingInput">
-                      Email Address<span>*</span>
+                      Phone Number<span>*</span>
                     </label>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div className="mb-3">
-              <div className="permInputs row ">
-                <div className="col">
-                  <div className="form-floating desig-inp">
-                    <input
-                      type="text"
-                      className="form-control"
-                      id="floatingDesc"
-                      placeholder="123456"
-                    />
-                    <label for="floatingPassword">
-                      phone<span>*</span>
-                    </label>
-                  </div>
-                </div>
-                <div className="col"></div>
               </div>
             </div>
           </form>
@@ -94,7 +76,7 @@ const RenderModalBody = () => {
 const RenderModalHeader = () => {
   return (
     <h5 className="modal-title" id="createLeadModalLabel">
-      Create Worker
+      Create Prospect
     </h5>
   );
 };
