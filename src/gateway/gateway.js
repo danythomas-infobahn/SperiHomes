@@ -22,8 +22,7 @@ Gateway.interceptors.response.use(
 Gateway.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('accessToken');
-    const decryptedAccessToken =
-      token && decryptAccessToken(token, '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');
+    const decryptedAccessToken = token;
     if (decryptedAccessToken)
       config.headers = {
         ...config.headers,
