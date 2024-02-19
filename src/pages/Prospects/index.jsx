@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../../design/scss/table-common.scss';
 import '../../design/scss/dashboard.scss';
 import '../../design/scss/sidebar.scss';
@@ -12,6 +12,7 @@ import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import AddEditModal from './EditModal';
 import CustomModal from '../../components/CustomModal';
+import useProspectReducer from '../../store/ProspectReducer';
 
 const Prospects = () => {
   const [params, setParams] = useState({
@@ -21,6 +22,14 @@ const Prospects = () => {
     searchTerm: '',
   });
   const [State, setState] = useState({ showAddModal: false });
+  const getProspects = useProspectReducer((state) => state.getProspects);
+  const prospects = useProspectReducer((state) => state.prospects);
+
+  useEffect(() => {
+    getProspects();
+  }, []);
+
+  console.log('prospects', prospects);
 
   const { showAddModal } = State;
 
@@ -60,14 +69,14 @@ const Prospects = () => {
     {
       name: 'Company',
       alt: '-',
-      selector: 'planInfo',
+      selector: 'company',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',
     },
     {
       name: 'Phone No.',
-      selector: 'phone_number',
+      selector: 'phoneNumber',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',
@@ -90,78 +99,6 @@ const Prospects = () => {
     },
   ];
 
-  let dummyData = [
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+0987654321',
-      email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+0987654321',
-      email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+0987654321',
-      email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
-    },
-    {
-      name: 'John Doe ',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
-    },
-  ];
   return (
     <div className="page-body">
       <div className="prospect employee">
@@ -171,9 +108,9 @@ const Prospects = () => {
             isAddEnabled
             addModalLabel="Add Prospect"
             setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
-            showFilter
+            // showFilter
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
-            showExport
+            // showExport
             exportTitle="Export"
             exportLoader={false}
           />
@@ -193,7 +130,7 @@ const Prospects = () => {
             count={20}
             columns={cols}
             isLoading={false}
-            data={dummyData}
+            data={prospects}
             onPageChange={(currentPage) =>
               setParams({ ...params, page: currentPage })
             }
