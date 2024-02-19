@@ -16,7 +16,7 @@ const Login = () => {
 
   const handleLogin = () => {
     if (!email || !password) {
-      alert('Please enter both email and password');
+      error('Please enter both email and password');
       return;
     }
     login({ email, password });
