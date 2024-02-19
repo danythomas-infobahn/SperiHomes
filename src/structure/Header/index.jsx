@@ -6,12 +6,11 @@ import profile from '../../assets/images/Profile_view.svg';
 import changePass from '../../assets/images/change-password.svg';
 import signOut from '../../assets/images/Sign_out.svg';
 import modalsignout from '../../assets/images/signout.svg';
-import { useDispatch } from 'react-redux';
-import { auth_doLogout } from '../../store/slices/auth/thunks/doLogout';
+import useAuthReducer from '../../store-new/AuthReducer';
 import { Link } from 'react-router-dom';
 
 function Header() {
-  const dispatch = useDispatch();
+  const doLogout = useAuthReducer((state) => state.doLogout);
   return (
     <div className="container-fluid">
       <div className="row align-items-center">
@@ -124,7 +123,7 @@ function Header() {
                     type="submit"
                     className="save btn-common green-btn"
                     data-bs-dismiss="modal"
-                    onClick={() => dispatch(auth_doLogout())}
+                    onClick={() => doLogout()}
                   >
                     Submit
                   </button>

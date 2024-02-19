@@ -3,13 +3,13 @@ export const SperiLogo = () => (
     id="Group_58630"
     data-name="Group 58630"
     xmlns="http://www.w3.org/2000/svg"
-    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlnsXlink="http://www.w3.org/1999/xlink"
     width="165.478"
     height="42.074"
     viewBox="0 0 165.478 42.074"
   >
     <defs>
-      <clipPath id="clip-path">
+      <clipPath id="clipPath">
         <rect
           id="Rectangle_1"
           data-name="Rectangle 1"
@@ -19,7 +19,7 @@ export const SperiLogo = () => (
         />
       </clipPath>
     </defs>
-    <g id="Group_1" data-name="Group 1" clip-path="url(#clip-path)">
+    <g id="Group_1" data-name="Group 1" clipPath="url(#clipPath)">
       <path
         id="Path_1"
         data-name="Path 1"
@@ -183,13 +183,13 @@ export const SperiLogoDark = () => (
     id="Group_58630"
     data-name="Group 58630"
     xmlns="http://www.w3.org/2000/svg"
-    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlnsXlink="http://www.w3.org/1999/xlink"
     width="165.478"
     height="42.074"
     viewBox="0 0 165.478 42.074"
   >
     <defs>
-      <clipPath id="clip-path">
+      <clipPath id="clipPath">
         <rect
           id="Rectangle_1"
           data-name="Rectangle 1"
@@ -199,7 +199,7 @@ export const SperiLogoDark = () => (
         />
       </clipPath>
     </defs>
-    <g id="Group_1" data-name="Group 1" clip-path="url(#clip-path)">
+    <g id="Group_1" data-name="Group 1" clipPath="url(#clipPath)">
       <path
         id="Path_1"
         data-name="Path 1"

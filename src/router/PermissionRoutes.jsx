@@ -1,8 +1,8 @@
 import { Navigate, Outlet, useOutletContext } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import useAuthReducer from '../store-new/AuthReducer';
 
 const PermissionRoutes = ({ to }) => {
-  const { isLoggedIn } = useSelector(({ auth }) => auth);
+  const isLoggedIn = useAuthReducer((state) => state.isLoggedIn);
 
   const context = useOutletContext();
 
