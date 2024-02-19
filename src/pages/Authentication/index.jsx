@@ -5,12 +5,14 @@ import { SperiLogo } from './svgIcons';
 import { SperiLogoDark } from './svgIcons';
 import { GoogleIcon } from './svgIcons';
 import useAuthReducer from '../../store-new/AuthReducer';
+import useAlertReducer from '../../store-new/AlertReducer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const login = useAuthReducer((state) => state.login);
-  const googleLogin = useAuthReducer((state) => state.login);
+  const googleLogin = useAuthReducer((state) => state.googleLogin);
+  const error = useAlertReducer((state) => state.error);
 
   const handleLogin = () => {
     if (!email || !password) {
@@ -28,10 +30,7 @@ const Login = () => {
         tokenType: token_type,
       });
     },
-    onError: () =>
-      dispatch(
-        authActions.setErrorMesage('An error occurred during Google login')
-      ),
+    onError: () => error('An error occurred during Google login'),
   });
 
   return (
