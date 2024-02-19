@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import authService from '../services/authService';
 import { getAuthData, removeItem, setItem } from '../helpers/localStorage';
+import useAlertReducer from './AlertReducer';
 
 const { isLoggedIn } = getAuthData();
 
-const useAuthReducer = create((set) => ({
+const useAuthReducer = create((set, get) => ({
   authData: null,
   userProfile: null,
   isLoginLoading: false,
@@ -19,11 +20,13 @@ const useAuthReducer = create((set) => ({
       setItem('accessToken', data.data.token.accessToken);
       setItem('refreshToken', data.data.token.refreshToken);
       set({ authData, isLoggedIn: true, isLoginLoading: false });
-    } catch (error) {
+    } catch (err) {
+      const error = useAlertReducer.getState().error;
       set({
-        errorMessage: 'Something went wrong fetching user',
+        errorMessage: 'Something went wrong.',
         isLoginLoading: false,
       });
+      error(err?.response?.data?.message ?? err.message);
     }
   },
   googleLogin: async ({ token, tokenType }) => {
@@ -37,7 +40,7 @@ const useAuthReducer = create((set) => ({
       setItem('accessToken', data.data.token.accessToken);
       setItem('refreshToken', data.data.token.refreshToken);
       set({ authData, isLoggedIn: true, isLoginLoading: false });
-    } catch (error) {
+    } catch (err) {
       set({
         errorMessage: 'Something went wrong fetching user',
         isLoginLoading: false,
