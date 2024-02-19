@@ -1,4 +1,4 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 .login-wrp{
     background: #26696E url(../img/bg.png) no-repeat center/cover;
@@ -137,10 +137,10 @@
                 background-size: 15px !important;
             }
             &.username{
-                background:  url(../../assets/images/icon-mail.svg) no-repeat;
+                background:  url(../img/icon-mail.svg) no-repeat;
             }
             &.passw{
-                background:  url(../../assets/images/icon-lock.svg) no-repeat;
+                background:  url(../img/icon-lock.svg) no-repeat;
             }
             &::placeholder{
                 color: #7AB6BA;

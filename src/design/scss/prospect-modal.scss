@@ -1,4 +1,4 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 $primary-font:"Poppins", sans-serif;
  .modal-header{
@@ -103,7 +103,7 @@ $primary-font:"Poppins", sans-serif;
       }
   }
   .btn-close{
-    background-image: url(../img/close.svg);
+    background-image: url(../../assets/images/close.svg);
   }
 
   .two-btn {

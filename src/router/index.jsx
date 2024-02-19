@@ -30,9 +30,7 @@ const router = createBrowserRouter([
               {
                 path: '/prospect',
                 id: 'prospect',
-                element: (
-                  <Prospects title="Prospect List" buttonText="Create Lead" />
-                ),
+                element: <Prospects />,
               },
               {
                 path: '/workers',
