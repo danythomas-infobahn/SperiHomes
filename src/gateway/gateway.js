@@ -1,7 +1,9 @@
 import axios from 'axios';
 import { decryptAccessToken } from '../utils/encryptionUtils';
 
-const url = import.meta.env.VITE_API_ENDPOINT ?? 'http://localhost:8000/';
+const url =
+  import.meta.env.VITE_API_ENDPOINT ??
+  'https://spericornhomesapidev.spericorn.com/';
 
 const Gateway = axios.create({
   baseURL: `${url}api`,
