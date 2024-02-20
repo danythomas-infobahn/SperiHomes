@@ -57,7 +57,7 @@ const router = createBrowserRouter([
               {
                 path: '/userprofile',
                 id: 'userprofile',
-                element: <h1>user Profile</h1>,
+                element: <h1>User Profile</h1>,
               },
               {
                 path: '/change-password',

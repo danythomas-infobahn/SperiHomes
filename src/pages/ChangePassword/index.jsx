@@ -1,6 +1,82 @@
+import { useState } from 'react';
 import '../../design/scss/profile.scss';
+import useUserReducer from '../../store/User';
+import { Link, useNavigate } from 'react-router-dom';
 
 const ChangePassword = () => {
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const changePassword = useUserReducer((state) => state.changePassword);
+  const isLoading = useUserReducer((state) => state.isLoading);
+  const navigate = useNavigate();
+
+  const handleChange = (name, value) => {
+    switch (name) {
+      case 'currentPassword':
+        setCurrentPassword(value);
+        setErrorMessage((prevState) => ({
+          ...prevState,
+          currentPassword: value ? '' : 'Please enter your current password.',
+        }));
+        break;
+      case 'newPassword':
+        setNewPassword(value);
+        setErrorMessage((prevState) => ({
+          ...prevState,
+          newPassword: value ? '' : 'Please enter your new password.',
+        }));
+        break;
+      case 'confirmPassword':
+        setConfirmPassword(value);
+        setErrorMessage((prevState) => ({
+          ...prevState,
+          confirmPassword: value
+            ? value === newPassword
+              ? ''
+              : 'New password and confirm password do not match.'
+            : 'Please confirm your new password.',
+        }));
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const errors = {};
+    if (!currentPassword) {
+      errors.currentPassword = 'Please enter your current password.';
+    }
+    if (!newPassword) {
+      errors.newPassword = 'Please enter your new password.';
+    }
+    if (!confirmPassword) {
+      errors.confirmPassword = 'Please confirm your new password.';
+    } else if (confirmPassword !== newPassword) {
+      errors.confirmPassword =
+        'New password and confirm password do not match.';
+    }
+
+    if (Object.keys(errors).length === 0) {
+      changePassword({ currentPassword, newPassword });
+      if (!isLoading) {
+        setCurrentPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
+      }
+    } else {
+      setErrorMessage(errors);
+    }
+  };
+
   return (
     <div className="page-body">
       <div className="container-fluid">
@@ -10,7 +86,7 @@ const ChangePassword = () => {
             <div className="profile-inner">
               <div className="col-md-12">
                 <div className="lead-form">
-                  <form action="#">
+                  <form onSubmit={handleSubmit}>
                     <div className="mb-3">
                       <div className="permInputs row ">
                         <div className="col">
@@ -20,9 +96,18 @@ const ChangePassword = () => {
                               className="form-control"
                               id="floatingName"
                               placeholder="password"
+                              value={currentPassword}
+                              onChange={(e) =>
+                                handleChange('currentPassword', e.target.value)
+                              }
                             />
                             <label for="floatingInput">Current Password</label>
                           </div>
+                          {errorMessage.currentPassword && (
+                            <span className="error text-danger">
+                              {errorMessage.currentPassword}
+                            </span>
+                          )}
                         </div>
                         <div className="col">
                           <div className="form-floating desc-input">
@@ -31,9 +116,18 @@ const ChangePassword = () => {
                               className="form-control"
                               id="floatingDesc"
                               placeholder="password"
+                              value={newPassword}
+                              onChange={(e) =>
+                                handleChange('newPassword', e.target.value)
+                              }
                             />
                             <label for="floatingPassword">New Password</label>
                           </div>
+                          {errorMessage.newPassword && (
+                            <span className="error text-danger">
+                              {errorMessage.newPassword}
+                            </span>
+                          )}
                         </div>
                         <div className="col">
                           <div className="form-floating desc-input">
@@ -42,24 +136,36 @@ const ChangePassword = () => {
                               className="form-control"
                               id="floatingpas"
                               placeholder="password"
+                              value={confirmPassword}
+                              onChange={(e) =>
+                                handleChange('confirmPassword', e.target.value)
+                              }
                             />
                             <label for="floatingPassword">
                               Confirm Password
                             </label>
                           </div>
+                          {errorMessage.confirmPassword && (
+                            <span className="error text-danger">
+                              {errorMessage.confirmPassword}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
 
                     <div className="two-btn">
-                      <button type="submit" className="btn-common close ">
+                      <button
+                        onClick={() => navigate('/userprofile')}
+                        className="btn-common close "
+                      >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         className="save btn-common green-btn"
                       >
-                        Submit
+                        {isLoading ? 'Loading' : 'Submit'}
                       </button>
                     </div>
                   </form>
