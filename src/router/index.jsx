@@ -7,6 +7,7 @@ import Dashboard from '../pages/Dashboard';
 import Login from '../pages/Authentication';
 import Prospects from '../pages/Prospects';
 import ChangePassword from '../pages/ChangePassword';
+import Worker from '../pages/worker';
 
 const router = createBrowserRouter([
   {
@@ -36,9 +37,7 @@ const router = createBrowserRouter([
               {
                 path: '/workers',
                 id: 'workers',
-                element: (
-                  <Prospects title="Workers List" buttonText="Add Worker" />
-                ),
+                element: <Worker />,
               },
               {
                 path: '/employee',
