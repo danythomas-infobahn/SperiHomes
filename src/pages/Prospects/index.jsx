@@ -29,8 +29,6 @@ const Prospects = () => {
     getProspects();
   }, []);
 
-  console.log('prospects', prospects);
-
   const { showAddModal } = State;
 
   const renderName = (row) => {

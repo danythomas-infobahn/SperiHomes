@@ -1,12 +1,4 @@
-const renderName = (row) => {
-  return (
-    <>
-      <span className="name-letter bg-ltr">JD</span>
-      {row?.firstName}&nbsp;
-      {row?.lastName}
-    </>
-  );
-};
+import { RenderName } from './RenderCells';
 
 export let cols = [
   {
@@ -15,15 +7,7 @@ export let cols = [
     tableClasses: 'table-striped',
     contentClass: 'table-content',
     thclass: 'tb-head',
-    cell: renderName,
-  },
-  {
-    name: 'Last Name',
-    alt: '-',
-    selector: 'lastName',
-    tableClasses: 'table-striped',
-    contentClass: 'table-content',
-    thclass: 'tb-head',
+    cell: RenderName,
   },
   {
     name: 'Category',

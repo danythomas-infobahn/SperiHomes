@@ -186,6 +186,7 @@ export default function CustomTable({
                       colClassName = '',
                       contentClass = '',
                       notView,
+                      ...rest
                     }) =>
                       cell ? (
                         <>
@@ -197,7 +198,7 @@ export default function CustomTable({
                             }}
                           >
                             <div className={contentClass}>
-                              {cell(row, index, selector)}
+                              {cell({ row, ...rest })}
                             </div>
                           </td>
                         </>

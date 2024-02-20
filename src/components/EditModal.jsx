@@ -41,7 +41,7 @@ const RenderModalBody = ({
   handlePost,
 }) => {
   const Fields = {};
-  fieldValues.forEach(({ label, key }) => {
+  fieldValues.forEach(({ key }) => {
     Fields[key] = { value: editData?.[key] || '', error: '' };
   });
 
@@ -125,26 +125,43 @@ const RenderModalBody = ({
     <>
       <div className="modal-body">
         <div className="lead-form">
-          {arrayOfArrays?.map((fieldArray) =>
-            fieldArray?.filter((e) => e !== undefined)?.length > 1 ? (
-              <div className="mb-3">
-                <div className="permInputs row ">
-                  {fieldArray
-                    ?.filter((e) => e !== undefined)
-                    ?.map(({ key, label, ...rest }) => (
+          {arrayOfArrays?.map((fieldArray) => (
+            <div className="mb-3">
+              <div className="permInputs row ">
+                {fieldArray
+                  ?.filter((e) => e !== undefined)
+                  ?.map(({ key, label, options, ...rest }) => (
+                    <>
                       <div className="col">
                         <div className="form-floating desig-inp">
-                          <input
-                            type="text"
-                            className="form-control"
-                            id="floatingName"
-                            placeholder="Ronald"
-                            onChange={({ target: { value } }) =>
-                              handleChange(value, key)
-                            }
-                            value={Data[key]?.value}
-                            {...rest}
-                          />
+                          {options ? (
+                            <select
+                              className="form-control"
+                              id="floatingName"
+                              placeholder="Ronald"
+                              onChange={({ target: { value } }) => {
+                                handleChange(value, key);
+                              }}
+                              value={Data[key]?.value}
+                              {...rest}
+                            >
+                              {options?.map(({ key, value }) => (
+                                <option value={value}>{key}</option>
+                              ))}
+                            </select>
+                          ) : (
+                            <input
+                              type="text"
+                              className="form-control"
+                              id="floatingName"
+                              placeholder="Ronald"
+                              onChange={({ target: { value } }) =>
+                                handleChange(value, key)
+                              }
+                              value={Data[key]?.value}
+                              {...rest}
+                            />
+                          )}
                           <label for="floatingInput">
                             {label}
                             <span>*</span>
@@ -157,46 +174,13 @@ const RenderModalBody = ({
                           </small>
                         )}
                       </div>
-                    ))}
-                </div>
+                      {fieldArray?.filter((e) => e !== undefined)?.length <=
+                        1 && <div class="col"></div>}
+                    </>
+                  ))}
               </div>
-            ) : (
-              fieldArray
-                ?.filter((e) => e !== undefined)
-                ?.map(({ key, label, ...rest }) => (
-                  <div className="mb-3">
-                    <div className="permInputs row ">
-                      <div className="col">
-                        <div className="form-floating desig-inp">
-                          <input
-                            type="text"
-                            className="form-control"
-                            id="floatingName"
-                            placeholder="Ronald"
-                            onChange={({ target: { value } }) =>
-                              handleChange(value, key)
-                            }
-                            value={Data[key]?.value}
-                            {...rest}
-                          />
-                          <label for="floatingInput">
-                            {label}
-                            <span>*</span>
-                          </label>
-                        </div>
-
-                        {Data?.[key]?.error && (
-                          <small className="text-danger ms-1">
-                            {Data?.[key]?.error}
-                          </small>
-                        )}
-                      </div>
-                      <div class="col"></div>
-                    </div>
-                  </div>
-                ))
-            )
-          )}
+            </div>
+          ))}
           <RenderModalFooter
             closeModal={closeModal}
             handleSubmit={handleClick}
