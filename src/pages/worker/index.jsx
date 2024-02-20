@@ -10,7 +10,9 @@ import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
-import AddEditModal from './EditModal';
+import AddEditModal from '../../components/EditModal.jsx';
+import { isEmpty, validateEmail, validatePhone } from '../../components/Regex';
+import { cols } from './TableConfig.jsx';
 
 const Worker = () => {
   const [params, setParams] = useState({
@@ -19,26 +21,71 @@ const Worker = () => {
     limit: 10,
     searchTerm: '',
   });
-  const [State, setState] = useState({ showAddModal: false });
+  const [State, setState] = useState({ showAddModal: false, editData: {} });
 
-  const { showAddModal } = State;
+  const { showAddModal, editData } = State;
 
-  const renderName = (row) => {
-    return (
-      <>
-        <span className="name-letter bg-ltr">JD</span>
-        {row.name}
-      </>
-    );
+  const fieldValues = [
+    { label: 'First Name', key: 'firstName' },
+    { label: 'Last Name', key: 'lastName' },
+    { label: 'Category', key: 'category' },
+    { label: 'Email', key: 'email' },
+    { label: 'Phone', key: 'phoneNumber' },
+  ];
+
+  const ValidationSchema = {
+    firstName: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
+    lastName: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
+    category: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
+    email: (value, label) => {
+      if (isEmpty(value, label)) {
+        return isEmpty(value, label);
+      }
+      if (!validateEmail(value)) {
+        return `Enter a valid ${label}`;
+      }
+      return false;
+    },
+    phoneNumber: (value, label) => {
+      if (isEmpty(value, label)) {
+        return isEmpty(value, label);
+      }
+      if (!validatePhone(value)) {
+        return `Enter a valid ${label}`;
+      }
+      return false;
+    },
   };
 
-  const renderAction = () => {
+  const handlePatch = ({ id, value }) => {
+    console.log({ id, value });
+  };
+
+  const handlePost = ({ value }) => {
+    console.log({ value });
+  };
+
+  const renderAction = (row) => {
     return (
       <div className="actions">
         <span className="view">
           <img src={eye} alt="eye" />
         </span>
-        <span className="edit">
+        <span
+          onClick={() =>
+            setState({ ...State, editData: row, showAddModal: true })
+          }
+          className="edit"
+        >
           <img src={edit} alt="edit" />
         </span>
         <span className="delete">
@@ -47,38 +94,9 @@ const Worker = () => {
       </div>
     );
   };
-  let cols = [
-    {
-      name: 'Lead Name',
-      selector: 'name',
-      tableClasses: 'table-striped',
-      contentClass: 'table-content',
-      thclass: 'tb-head',
-      cell: renderName,
-    },
-    {
-      name: 'Company',
-      alt: '-',
-      selector: 'planInfo',
-      tableClasses: 'table-striped',
-      contentClass: 'table-content',
-      thclass: 'tb-head',
-    },
-    {
-      name: 'Phone No.',
-      selector: 'phone_number',
-      tableClasses: 'table-striped',
-      contentClass: 'table-content',
-      thclass: 'tb-head',
-    },
-    {
-      name: 'Email',
-      selector: 'email',
-      tableClasses: 'table-striped',
-      contentClass: 'table-content',
-      thclass: 'tb-head',
-    },
 
+  let columnConfig = [
+    ...cols,
     {
       name: 'Actions',
       selector: 'linksInfo',
@@ -88,79 +106,30 @@ const Worker = () => {
       cell: renderAction,
     },
   ];
-
   let dummyData = [
     {
-      name: 'John Doe',
-      phone_number: '+1234567890',
+      firstName: 'John',
+      lastName: 'Doe',
+      category: 'Developer',
+      phoneNumber: '123-456-7890',
       email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
     },
     {
-      name: 'John Doe',
-      phone_number: '+0987654321',
+      firstName: 'Jane',
+      lastName: 'Smith',
+      category: 'Designer',
+      phoneNumber: '987-654-3210',
       email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
     },
     {
-      name: 'John Doe',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+0987654321',
-      email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+0987654321',
-      email: 'jane.smith@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 3,
-    },
-    {
-      name: 'John Doe ',
-      phone_number: '+1122334455',
-      email: 'alice.johnson@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 7,
-    },
-    {
-      name: 'John Doe',
-      phone_number: '+1234567890',
-      email: 'john.doe@example.com',
-      planInfo: 'spericorn',
-      linksInfo: 5,
+      firstName: 'Michael',
+      lastName: 'Johnson',
+      category: 'Manager',
+      phoneNumber: '555-555-5555',
+      email: 'michael.johnson@example.com',
     },
   ];
+
   return (
     <div className="page-body">
       <div className="prospect employee">
@@ -178,11 +147,16 @@ const Worker = () => {
           />
 
           <AddEditModal
+            fieldValues={fieldValues}
             show={showAddModal}
+            ValidationSchema={ValidationSchema}
             // isLoading={patchedLoader}
-            // handlePatch={handlePatch}
-            // customerData={EditData}
-            closeModal={() => setState({ ...State, showAddModal: false })}
+            handlePost={handlePost}
+            handlePatch={handlePatch}
+            editData={editData}
+            closeModal={() =>
+              setState({ ...State, showAddModal: false, editData: {} })
+            }
           />
 
           <CustomTable
@@ -190,7 +164,7 @@ const Worker = () => {
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
             count={20}
-            columns={cols}
+            columns={columnConfig}
             isLoading={false}
             data={dummyData}
             onPageChange={(currentPage) =>
