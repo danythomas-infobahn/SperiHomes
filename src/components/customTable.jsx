@@ -138,7 +138,7 @@ export default function CustomTable({
     );
   };
   return (
-    <div className="table-wrapper table-responsive prospect-table">
+    <div className="table-wrapper table-responsive ">
       <table className="table table-striped">
         {data?.length > 0 && (
           <thead>
@@ -155,8 +155,7 @@ export default function CustomTable({
             </tr>
           </thead>
         )}
-        {showLoader ||
-          (isLoading && <CustomLoader columns={columns} limit={limit} />)}
+        {showLoader && <CustomLoader columns={columns} limit={limit} />}
         {isLoading && !data?.length ? (
           <CustomLoader columns={columns} limit={limit} />
         ) : !data?.length ? (
