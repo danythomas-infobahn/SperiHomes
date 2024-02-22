@@ -97,7 +97,9 @@ const Login = () => {
                     setTogglePasswordVisibility(!togglePasswordVisibility)
                   }
                   type="button"
-                  className="eye-icon"
+                  className={
+                    togglePasswordVisibility ? 'eye-icon show' : 'eye-icon'
+                  }
                 >
                   {!togglePasswordVisibility ? (
                     <EyeCloseIcon />
