@@ -11,6 +11,10 @@ import useAuthReducer from '../../store/AuthReducer';
 
 function Header() {
   const doLogout = useAuthReducer((state) => state.doLogout);
+  const profileData = useAuthReducer((state) => state.profileData);
+
+  const { firstName = '', lastName = '' } = profileData ?? {};
+
   return (
     <div className="container-fluid">
       <div className="row align-items-center">
@@ -39,7 +43,9 @@ function Header() {
                 aria-expanded="false"
               >
                 <div className="user-detai">
-                  <span className="user-name">Stephen Harli</span>
+                  <span className="user-name">
+                    {firstName} {lastName}
+                  </span>
                   <span className="user-position">Oceanwoods</span>
                 </div>
               </a>

@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import '../../design/scss/login.scss';
-import { SperiLogo } from './svgIcons';
-import { SperiLogoDark } from './svgIcons';
-import { GoogleIcon } from './svgIcons';
+import { SperiLogo, GoogleIcon, SperiLogoDark } from './svgIcons';
 import useAlertReducer from '../../store/AlertReducer';
 import useAuthReducer from '../../store/AuthReducer';
 
@@ -12,6 +10,7 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const login = useAuthReducer((state) => state.login);
   const googleLogin = useAuthReducer((state) => state.googleLogin);
+  const isLoginLoading = useAuthReducer((state) => state.isLoginLoading);
   const error = useAlertReducer((state) => state.error);
 
   const handleLogin = () => {
@@ -86,21 +85,32 @@ const Login = () => {
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
-              <a href="#" className="forgotpw mb-5">
+              <a href="# " className="forgotpw mb-5">
                 Forgot Password ?
               </a>
 
               <div className="inp-wrp">
                 <button
+                  type="button"
                   className="btn btn-primary btn-login"
                   onClick={handleLogin}
                 >
-                  LOGIN
+                  {isLoginLoading ? (
+                    <div
+                      className="spinner-border spinner-border-sm"
+                      role="status"
+                    >
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                  ) : (
+                    'LOGIN'
+                  )}
                 </button>
               </div>
 
               <div className="inp-wrp">
                 <button
+                  type="button"
                   className="btn btn-outline  btn-login"
                   onClick={signInWithGoogle}
                 >
