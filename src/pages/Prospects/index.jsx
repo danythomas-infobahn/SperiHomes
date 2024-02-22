@@ -24,6 +24,7 @@ const Prospects = () => {
   const createProspect = useProspectReducer((state) => state.createProspect);
   const editProspect = useProspectReducer((state) => state.editProspect);
   const deleteProspect = useProspectReducer((state) => state.deleteProspect);
+  const isBeingUpdated = useProspectReducer((state) => state.isBeingUpdated);
 
   const prospects = useProspectReducer((state) => state.prospects);
 
@@ -130,6 +131,7 @@ const Prospects = () => {
         show={selectedIdForDelete}
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}
+        isLoading={isBeingUpdated}
       />
       <div className="page-body">
         <div className="prospect employee">
@@ -152,6 +154,7 @@ const Prospects = () => {
               handlePost={handlePost}
               handlePatch={handlePatch}
               closeModal={() => setState({ ...State, showAddModal: false })}
+              isLoading={isBeingUpdated}
             />
 
             <CustomTable

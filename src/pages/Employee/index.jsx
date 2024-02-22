@@ -27,6 +27,7 @@ const Employee = () => {
   const addEmployee = useEmployeeReducer((state) => state.addEmployee);
   const updateEmployee = useEmployeeReducer((state) => state.updateEmployee);
   const deleteEmployee = useEmployeeReducer((state) => state.deleteEmployee);
+  const isBeingUpdated = useEmployeeReducer((state) => state.isBeingUpdated);
 
   const { showAddModal, editData, selectedIdForDelete } = state;
 
@@ -113,6 +114,7 @@ const Employee = () => {
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}
         deleteText="Are you sure you want to delete this employee?"
+        isLoading={isBeingUpdated}
       />
       <div className="page-body">
         <div className="prospect employee">
@@ -135,6 +137,7 @@ const Employee = () => {
               closeModal={() =>
                 setState({ ...state, showAddModal: false, editData: null })
               }
+              isLoading={isBeingUpdated}
             />
 
             <CustomTable

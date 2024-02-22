@@ -36,12 +36,13 @@ const DeleteConfirmationModal = ({
               className="save btn-common green-btn"
               onClick={onConfirm}
             >
-              {isLoading && (
+              {isLoading ? (
                 <div className="spinner-border spinner-border-sm" role="status">
                   <span className="visually-hidden">Loading...</span>
                 </div>
+              ) : (
+                'Confirm'
               )}
-              Confirm
             </button>
           </div>
         </div>
