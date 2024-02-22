@@ -8,6 +8,7 @@ import Login from '../pages/Authentication';
 import Prospects from '../pages/Prospects';
 import ChangePassword from '../pages/ChangePassword';
 import Worker from '../pages/worker';
+import Employee from '../pages/Employee';
 
 const router = createBrowserRouter([
   {
@@ -42,7 +43,7 @@ const router = createBrowserRouter([
               {
                 path: '/employee',
                 id: 'employee',
-                element: <h1>Employee</h1>,
+                element: <Employee />,
               },
               {
                 path: '/permission',

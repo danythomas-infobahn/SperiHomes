@@ -1,17 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import '../../design/scss/table-common.scss';
-import '../../design/scss/dashboard.scss';
-import '../../design/scss/sidebar.scss';
-import '../../design/scss/prospect-modal.scss';
-import '../../design/scss/form-designs.scss';
-import '../../design/scss/common.scss';
+import { useEffect, useState } from 'react';
+import '../../design/scss/employee.scss';
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import AddEditModal from './EditModal';
-import CustomModal from '../../components/CustomModal';
 import useProspectReducer from '../../store/ProspectReducer';
 
 const Prospects = () => {

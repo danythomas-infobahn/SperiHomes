@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
-import AddEditModal from '../../components/EditModal.jsx';
-import { cols } from './TableConfig.jsx';
+import AddEditModal from '../../components/EditModal';
+import { cols } from './TableConfig';
 import { formConfig } from './formConfig.js';
 import { RenderAction } from './RenderCells.jsx';
 import useWorkerReducer from '../../store/WorkerReducer.js';
@@ -37,6 +37,27 @@ const Worker = () => {
 
   const handlePost = ({ value }) => {
     console.log({ value });
+  };
+
+  const renderAction = (row) => {
+    return (
+      <div className="actions">
+        <span className="view">
+          <img src={eye} alt="eye" />
+        </span>
+        <span
+          onClick={() =>
+            setState({ ...State, editData: row, showAddModal: true })
+          }
+          className="edit"
+        >
+          <img src={edit} alt="edit" />
+        </span>
+        <span className="delete">
+          <img src={trash} alt="delete" />
+        </span>
+      </div>
+    );
   };
 
   let columnConfig = [
@@ -82,7 +103,7 @@ const Worker = () => {
           />
 
           <CustomTable
-            Sl={true}
+            Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
             count={20}
