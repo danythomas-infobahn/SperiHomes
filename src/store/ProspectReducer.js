@@ -51,13 +51,14 @@ const useProspectReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  deleteProspect: async (id) => {
+  deleteProspect: async ({ id, cb }) => {
     try {
       set({ isBeingUpdated: true });
       const { data } = await prospectservice.deleteProspect(id);
       set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({

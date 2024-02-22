@@ -51,13 +51,14 @@ const useEmployeeReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  deleteEmployee: async (id) => {
+  deleteEmployee: async ({ id, cb }) => {
     try {
       set({ isBeingUpdated: true });
       const { data } = await employeeService.deleteEmployee(id);
       set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({

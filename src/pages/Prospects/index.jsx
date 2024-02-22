@@ -23,6 +23,7 @@ const Prospects = () => {
   const getProspects = useProspectReducer((state) => state.getProspects);
   const createProspect = useProspectReducer((state) => state.createProspect);
   const editProspect = useProspectReducer((state) => state.editProspect);
+  const deleteProspect = useProspectReducer((state) => state.deleteProspect);
 
   const prospects = useProspectReducer((state) => state.prospects);
 
@@ -113,7 +114,13 @@ const Prospects = () => {
     setState({ ...State, selectedIdForDelete: null });
 
   const confirmDelete = () => {
-    console.log(selectedIdForDelete);
+    deleteProspect({
+      id: selectedIdForDelete,
+      cb: () => {
+        closeDeleteModal();
+        getProspects({ params });
+      },
+    });
   };
 
   return (

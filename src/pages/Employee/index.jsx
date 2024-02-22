@@ -26,6 +26,7 @@ const Employee = () => {
   const employees = useEmployeeReducer((state) => state.employees);
   const addEmployee = useEmployeeReducer((state) => state.addEmployee);
   const updateEmployee = useEmployeeReducer((state) => state.updateEmployee);
+  const deleteEmployee = useEmployeeReducer((state) => state.deleteEmployee);
 
   const { showAddModal, editData, selectedIdForDelete } = state;
 
@@ -96,7 +97,13 @@ const Employee = () => {
     setState({ ...state, selectedIdForDelete: null });
 
   const confirmDelete = () => {
-    console.log(selectedIdForDelete);
+    deleteEmployee({
+      id: selectedIdForDelete,
+      cb: () => {
+        closeDeleteModal();
+        fetchEmployee();
+      },
+    });
   };
 
   return (
