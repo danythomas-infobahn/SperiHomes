@@ -1,22 +1,21 @@
+/* eslint-disable react/prop-types */
 import React, { useEffect, useState } from 'react';
 import CustomLoader from './CustomLoader';
 import NoTableData from './NoTableData';
 
 import '../design/scss/table-common.scss';
 
-import nextIcon from '../assets/images/drop-dwn.svg';
-import prevIcon from '../assets/images/drop-dwn.svg';
+import nextIcon from '../assets/images/right.svg';
+import prevIcon from '../assets/images/left.svg';
 import sort from '../assets/images/sort.svg';
 
 export default function CustomTable({
   data = [],
   columns = [],
-  tableClasses = '',
   pagination: { currentPage = 1, limit = 10 },
   onPageChange,
   count,
   isLoading,
-  setLimit,
   showLoader,
   onView,
   Sl,
@@ -88,26 +87,8 @@ export default function CustomTable({
     if (!data?.length && !isLoading) return null;
 
     return (
-      <div className="container custom-container">
-        <div class="pagination-iiner d-flex">
-          {/* <div className="show-per-page">
-            <span>Rows per page</span>
-            <div className="select-custom">
-              <select
-                className=""
-                value={limit}
-                onChange={(e) => {
-                  setLimit(e.target.value);
-                }}
-              >
-                <option value={10}>10</option>
-                <option value={15}>15</option>
-                <option value={25}>25</option>
-                <option value={50}>50</option>
-                <option value={100}>100</option>
-              </select>
-            </div>
-          </div> */}
+      <div className="container-fluid">
+        <div className="pagination-iiner d-flex">
           {!!count && (
             <div className="result-txt">{`Showing ${renderPageStart()} to ${renderPageEnd()} of ${count} entries`}</div>
           )}
@@ -119,20 +100,24 @@ export default function CustomTable({
                   if (currentPage !== 1) onPrevClicked();
                 }}
               >
-                <a className="page-link" aria-label="Previous">
+                <a className="page-link" href="# " aria-label="Previous">
                   <img src={prevIcon} alt="" />
                 </a>
               </li>
               {numbersToShow().map((num) => (
                 <React.Fragment key={`pg${num}`}>
                   {num > 1 && !numbersToShow().includes(num - 1) && (
-                    <a className="page-link cursor-pointer link-dots"> ... </a>
+                    <a href="# " className="page-link cursor-pointer link-dots">
+                      ...
+                    </a>
                   )}
                   <li
                     className={`page-item ${num === currentPage && 'active'}`}
                     onClick={() => onPageNumberClick(num)}
                   >
-                    <a className="page-link ">{num}</a>
+                    <a href="# " className="page-link ">
+                      {num}
+                    </a>
                   </li>
                 </React.Fragment>
               ))}
@@ -142,7 +127,7 @@ export default function CustomTable({
                   if (currentPage !== totalPages()) onNextClicked(currentPage);
                 }}
               >
-                <a className="page-link" aria-label="Next">
+                <a href="# " className="page-link" aria-label="Next">
                   <img src={nextIcon} alt="" />
                 </a>
               </li>
@@ -154,15 +139,15 @@ export default function CustomTable({
   };
   return (
     <div className="table-wrapper table-responsive prospect-table">
-      <table className={`table table-striped`}>
+      <table className="table table-striped">
         {data?.length > 0 && (
           <thead>
             <tr>
               {Sl && <th width="100">Sl.No</th>}
-              {columns?.map(({ thclass, name, titleClasses = '', thProps }) => (
+              {columns?.map(({ thclass, name, thProps }) => (
                 <th scope="col" key={`head${name}`} {...thProps}>
                   <div className={`${thclass} d-inline`}>{name}</div>
-                  <span class="sort">
+                  <span className="sort">
                     <img src={sort} alt="sort" />
                   </span>
                 </th>
@@ -170,7 +155,8 @@ export default function CustomTable({
             </tr>
           </thead>
         )}
-        {showLoader && <CustomLoader columns={columns} limit={limit} />}
+        {showLoader ||
+          (isLoading && <CustomLoader columns={columns} limit={limit} />)}
         {isLoading && !data?.length ? (
           <CustomLoader columns={columns} limit={limit} />
         ) : !data?.length ? (
@@ -191,34 +177,30 @@ export default function CustomTable({
                       ...rest
                     }) =>
                       cell ? (
-                        <>
-                          <td
-                            key={`cell${selector}`}
-                            onClick={() => {
-                              if (notView || !onView) return;
-                              onView(row);
-                            }}
-                          >
-                            <div className={contentClass}>
-                              {cell({ row, ...rest })}
-                            </div>
-                          </td>
-                        </>
+                        <td
+                          key={`cell${selector}`}
+                          onClick={() => {
+                            if (notView || !onView) return;
+                            onView(row);
+                          }}
+                        >
+                          <div className={contentClass}>
+                            {cell({ row, ...rest })}
+                          </div>
+                        </td>
                       ) : (
-                        <>
-                          <td
-                            className={`${colClassName}${
-                              !notView && onView ? ' cursor-pointer' : ''
-                            }`}
-                            key={`cell${selector}`}
-                            onClick={() => {
-                              if (notView || !onView) return;
-                              onView(row);
-                            }}
-                          >
-                            {row[selector]}
-                          </td>
-                        </>
+                        <td
+                          className={`${colClassName}${
+                            !notView && onView ? ' cursor-pointer' : ''
+                          }`}
+                          key={`cell${selector}`}
+                          onClick={() => {
+                            if (notView || !onView) return;
+                            onView(row);
+                          }}
+                        >
+                          {row[selector]}
+                        </td>
                       ),
                   )}
                 </tr>

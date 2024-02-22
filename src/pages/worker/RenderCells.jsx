@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
@@ -22,8 +23,8 @@ export const RenderName = ({ row }) => {
   return (
     <>
       <span className="name-letter bg-ltr">
-        {row?.firstName?.slice(0, 1)}
-        {row?.lastName?.slice(0, 1)}
+        {row?.firstName?.slice(0, 1)?.toUpperCase()}
+        {row?.lastName?.slice(0, 1)?.toUpperCase()}
       </span>
       {row?.firstName}&nbsp;
       {row?.lastName}

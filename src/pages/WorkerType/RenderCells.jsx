@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';

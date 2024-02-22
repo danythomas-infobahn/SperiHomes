@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useEffect, useState } from 'react';
+import '../../design/scss/employee.scss';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
-import AddEditModal from '../../components/EditModal';
+import AddEditModal from '../../components/CommomForm';
 import { cols } from './TableConfig';
-import { formConfig } from './formConfig.js';
-import { RenderAction } from './RenderCells.jsx';
-import useWorkerReducer from '../../store/WorkerReducer.js';
-import '../../design/scss/employee.scss';
-import useWorkerTypeReducer from '../../store/WorkerTypeReducer.js';
+import { formConfig } from './formConfig';
+import { RenderAction } from './RenderCells';
+import useWorkerReducer from '../../store/WorkerReducer';
+import useWorkerTypeReducer from '../../store/WorkerTypeReducer';
 
 const Worker = () => {
   const {
@@ -17,7 +18,8 @@ const Worker = () => {
     editWorker,
     getWorkers,
     isLoading,
-    // workerCount,
+    workerCount,
+    addEditLoader,
   } = useWorkerReducer((state) => state);
   const { getWorkerType, WorkerTypes } = useWorkerTypeReducer((state) => state);
 
@@ -35,15 +37,24 @@ const Worker = () => {
     getWorkerType({});
   }, [params]);
 
+  const closeModal = () => {
+    setState({ ...State, showAddModal: false, editData: null });
+  };
+
+  const actionCallback = () => {
+    closeModal();
+    getWorkers({ params });
+  };
+
   const handlePatch = ({ id, value }) => {
-    editWorker({ id, formData: value });
+    editWorker({ id, formData: value, cb: actionCallback });
   };
 
   const handlePost = ({ value }) => {
-    createWorker({ formData: value });
+    createWorker({ formData: value, cb: actionCallback });
   };
 
-  let columnConfig = [
+  const columnConfig = [
     ...cols,
     {
       name: 'Actions',
@@ -66,16 +77,17 @@ const Worker = () => {
             tableTitle="Worker List"
             isAddEnabled
             addModalLabel="Add Worker"
-            setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
-            showFilter
+            setSearch={(e) => setParams({ ...params, searchTerm: e })}
+            // showFilter
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
-            showExport
+            // showExport
             exportTitle="Export"
             exportLoader={false}
           />
 
           <AddEditModal
             ModalHeading="Create Worker"
+            isLoading={addEditLoader}
             show={showAddModal}
             formConfig={formConfig?.map((e) => {
               if (e.label === 'Type')
@@ -88,16 +100,14 @@ const Worker = () => {
             handlePost={handlePost}
             handlePatch={handlePatch}
             editData={editData}
-            closeModal={() =>
-              setState({ ...State, showAddModal: false, editData: null })
-            }
+            closeModal={closeModal}
           />
 
           <CustomTable
             Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
-            count={20}
+            count={workerCount}
             columns={columnConfig}
             isLoading={isLoading}
             data={Workers}

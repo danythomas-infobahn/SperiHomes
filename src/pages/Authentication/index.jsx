@@ -1,17 +1,24 @@
 import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import '../../design/scss/login.scss';
-import { SperiLogo } from './svgIcons';
-import { SperiLogoDark } from './svgIcons';
-import { GoogleIcon } from './svgIcons';
+import {
+  SperiLogo,
+  GoogleIcon,
+  SperiLogoDark,
+  EyeCloseIcon,
+  EyeOpenIcon,
+} from './svgIcons';
 import useAlertReducer from '../../store/AlertReducer';
 import useAuthReducer from '../../store/AuthReducer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [togglePasswordVisibility, setTogglePasswordVisibility] =
+    useState(false);
   const login = useAuthReducer((state) => state.login);
   const googleLogin = useAuthReducer((state) => state.googleLogin);
+  const isLoginLoading = useAuthReducer((state) => state.isLoginLoading);
   const error = useAlertReducer((state) => state.error);
 
   const handleLogin = () => {
@@ -79,28 +86,54 @@ const Login = () => {
 
               <div className="inp-wrp mb-3">
                 <input
-                  type="password"
+                  type={togglePasswordVisibility ? 'text' : 'password'}
                   className="form-control passw"
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <button
+                  onClick={() =>
+                    setTogglePasswordVisibility(!togglePasswordVisibility)
+                  }
+                  type="button"
+                  className={
+                    togglePasswordVisibility ? 'eye-icon show' : 'eye-icon'
+                  }
+                >
+                  {!togglePasswordVisibility ? (
+                    <EyeCloseIcon />
+                  ) : (
+                    <EyeOpenIcon />
+                  )}
+                </button>
               </div>
-              <a href="#" className="forgotpw mb-5">
+              <a href="# " className="forgotpw mb-5">
                 Forgot Password ?
               </a>
 
               <div className="inp-wrp">
                 <button
+                  type="button"
                   className="btn btn-primary btn-login"
                   onClick={handleLogin}
                 >
-                  LOGIN
+                  {isLoginLoading ? (
+                    <div
+                      className="spinner-border spinner-border-sm"
+                      role="status"
+                    >
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                  ) : (
+                    'LOGIN'
+                  )}
                 </button>
               </div>
 
               <div className="inp-wrp">
                 <button
+                  type="button"
                   className="btn btn-outline  btn-login"
                   onClick={signInWithGoogle}
                 >

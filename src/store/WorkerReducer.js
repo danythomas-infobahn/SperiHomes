@@ -8,18 +8,24 @@ const useWorkerReducer = create((set) => ({
   successMessage: '',
   Workers: null,
   workerCount: null,
-  createWorker: async ({ formData }) => {
+  addEditLoader: false,
+  createWorker: async ({ formData, cb }) => {
     try {
-      set({ isLoading: true });
+      set({ addEditLoader: true });
       const { data } = await Workerservice.postWorker(formData);
-      set({ successMessage: data.message, isLoading: false });
-      const success = useAlertReducer.getState().success;
+      set({
+        successMessage: data.message,
+        addEditLoader: false,
+        workerCount: data.totalCount,
+      });
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong fetching user',
-        isLoading: false,
+        addEditLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
@@ -37,34 +43,35 @@ const useWorkerReducer = create((set) => ({
       set({ errorMessage: error.message, isLoading: false });
     }
   },
-  editWorker: async ({ id, formData }) => {
+  editWorker: async ({ id, formData, cb }) => {
     try {
-      set({ isLoading: true });
+      set({ addEditLoader: true });
       const { data } = await Workerservice.editWorker(id, formData);
-      set({ successMessage: data.message, isLoading: false });
-      const success = useAlertReducer.getState().success;
+      set({ successMessage: data.message, addEditLoader: false });
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong editing the Worker',
-        isLoading: false,
+        addEditLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
   },
   deleteWorker: async ({ id }) => {
     try {
-      set({ isLoading: true });
+      set({ addEditLoader: true });
       const { data } = await Workerservice.deleteWorker(id);
-      set({ successMessage: data.message, isLoading: false });
-      const success = useAlertReducer.getState().success;
+      set({ successMessage: data.message, addEditLoader: false });
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong deleting the Worker',
-        isLoading: false,
+        addEditLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }

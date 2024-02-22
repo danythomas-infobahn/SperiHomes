@@ -3,7 +3,7 @@ import '../../design/scss/employee.scss';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import useEmployeeReducer from '../../store/EmployeeReducer';
-import AddEditModal from '../../components/EditModal';
+import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
 import { RenderAction, RenderName } from './RenderCells';
 

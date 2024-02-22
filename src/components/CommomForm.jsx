@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import CustomModal from './CustomModal';
 import '../design/scss/prospect-modal.scss';
@@ -12,7 +14,7 @@ const RenderModalHeader = ({ ModalHeading }) => {
   );
 };
 
-const RenderModalFooter = ({ closeModal, handleSubmit }) => {
+const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
   return (
     <div className="two-btn">
       <button
@@ -29,7 +31,12 @@ const RenderModalFooter = ({ closeModal, handleSubmit }) => {
         data-bs-dismiss="modal"
         onClick={handleSubmit}
       >
-        Save
+        {isLoading && (
+          <div className="spinner-border spinner-border-sm" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        )}
+        Submit
       </button>
     </div>
   );
@@ -40,6 +47,7 @@ const RenderModalBody = ({
   closeModal,
   formConfig,
   handlePatch,
+  isLoading,
   handlePost,
 }) => {
   const Fields = {};
@@ -57,6 +65,7 @@ const RenderModalBody = ({
     let isErrorOccurred = false;
 
     const currentDetails = { ...Data };
+
     const valueValidation = formConfig
       ?.find((e) => e?.key === field)
       ?.handleValidation(
@@ -94,9 +103,11 @@ const RenderModalBody = ({
 
     let newData = {};
 
-    Object.keys(Data)?.map(
-      (Key) => (newData = { ...newData, [Key]: Data[Key]?.value }),
-    );
+    Object.keys(Data)?.map((Key) => {
+      newData = { ...newData, [Key]: Data[Key]?.value };
+
+      return newData;
+    });
 
     if (editData) {
       handlePatch({ id: editData?._id, value: newData });
@@ -187,7 +198,11 @@ const RenderModalBody = ({
             </div>
           ))}
         </form>
-        <RenderModalFooter closeModal={closeModal} handleSubmit={handleClick} />
+        <RenderModalFooter
+          closeModal={closeModal}
+          handleSubmit={handleClick}
+          isLoading={isLoading}
+        />
       </div>
     </div>
   );
@@ -201,6 +216,7 @@ const AddEditModal = ({
   handlePatch,
   handlePost,
   ModalHeading,
+  isLoading,
 }) => {
   return (
     <CustomModal
@@ -214,6 +230,7 @@ const AddEditModal = ({
           handlePost={handlePost}
           handlePatch={handlePatch}
           closeModal={closeModal}
+          isLoading={isLoading}
         />
       }
     />

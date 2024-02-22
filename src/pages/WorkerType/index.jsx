@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import { useEffect, useState } from 'react';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
-import AddEditModal from '../../components/EditModal';
+import AddEditModal from '../../components/CommomForm';
 import { cols } from './TableConfig';
-import { formConfig } from './formConfig.js';
-import { RenderAction } from './RenderCells.jsx';
-import useWorkerTypeReducer from '../../store/WorkerTypeReducer.js';
+import { formConfig } from './formConfig';
+import { RenderAction } from './RenderCells';
+import useWorkerTypeReducer from '../../store/WorkerTypeReducer';
 
 const WorkerTypes = () => {
   const {
@@ -15,7 +16,8 @@ const WorkerTypes = () => {
     editWorkerType,
     getWorkerType,
     isLoading,
-    // WorkerTypeCount,
+    workerTypeCount,
+    addEditLoader,
   } = useWorkerTypeReducer((state) => state);
 
   const [params, setParams] = useState({
@@ -31,15 +33,26 @@ const WorkerTypes = () => {
     getWorkerType({ params });
   }, [params]);
 
+  const closeModal = () => {
+    setState({ ...State, showAddModal: false, editData: null });
+  };
+
+  const actionCallback = () => {
+    closeModal();
+    getWorkerType({ params });
+  };
+
   const handlePatch = ({ id, value }) => {
-    editWorkerType({ id, formData: value });
+    editWorkerType({ id, formData: value, cb: actionCallback });
   };
 
   const handlePost = ({ value }) => {
-    createWorkerType({ formData: { ...value, isVisible: true } });
+    createWorkerType({
+      formData: { ...value, isVisible: true, cb: actionCallback },
+    });
   };
 
-  let columnConfig = [
+  const columnConfig = [
     ...cols,
     {
       name: 'Actions',
@@ -62,31 +75,30 @@ const WorkerTypes = () => {
             tableTitle="WorkerType List"
             isAddEnabled
             addModalLabel="Add WorkerType"
-            setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
-            showFilter
+            setSearch={(e) => setParams({ ...params, searchTerm: e })}
+            // showFilter
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
-            showExport
+            // showExport
             exportTitle="Export"
             exportLoader={false}
           />
 
           <AddEditModal
+            isLoading={addEditLoader}
             ModalHeading="Create WorkerType"
             show={showAddModal}
             formConfig={formConfig}
             handlePost={handlePost}
             handlePatch={handlePatch}
             editData={editData}
-            closeModal={() =>
-              setState({ ...State, showAddModal: false, editData: null })
-            }
+            closeModal={closeModal}
           />
 
           <CustomTable
             Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
-            count={20}
+            count={workerTypeCount}
             columns={columnConfig}
             isLoading={isLoading}
             data={WorkerTypes}

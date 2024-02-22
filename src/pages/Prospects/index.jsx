@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import '../../design/scss/employee.scss';
-import eye from '../../assets/images/eye.svg';
-import edit from '../../assets/images/edit.svg';
-import trash from '../../assets/images/delete.svg';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
-import AddEditModal from './EditModal';
 import useProspectReducer from '../../store/ProspectReducer';
+import AddEditModal from '../../components/CommomForm';
+import { formConfig } from './formConfig';
+import { RenderAction } from './RenderCells';
 
 const Prospects = () => {
   const [params, setParams] = useState({
@@ -15,17 +14,20 @@ const Prospects = () => {
     limit: 10,
     searchTerm: '',
   });
-  const [State, setState] = useState({ showAddModal: false });
+  const [State, setState] = useState({ showAddModal: false, editData: null });
   const getProspects = useProspectReducer((state) => state.getProspects);
+  const createProspect = useProspectReducer((state) => state.createProspect);
+  const editProspect = useProspectReducer((state) => state.editProspect);
+
   const prospects = useProspectReducer((state) => state.prospects);
 
   useEffect(() => {
     getProspects();
   }, []);
 
-  const { showAddModal } = State;
+  const { showAddModal, editData } = State;
 
-  const renderName = (row) => {
+  const renderName = ({ row }) => {
     return (
       <>
         <span className="name-letter bg-ltr">JD</span>
@@ -34,22 +36,7 @@ const Prospects = () => {
     );
   };
 
-  const renderAction = () => {
-    return (
-      <div className="actions">
-        <span className="view">
-          <img src={eye} alt="eye" />
-        </span>
-        <span className="edit">
-          <img src={edit} alt="edit" />
-        </span>
-        <span className="delete">
-          <img src={trash} alt="delete" />
-        </span>
-      </div>
-    );
-  };
-  let cols = [
+  const cols = [
     {
       name: 'Lead Name',
       selector: 'name',
@@ -87,9 +74,20 @@ const Prospects = () => {
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',
-      cell: renderAction,
+      onEditClick: (row) => {
+        setState({ ...State, editData: row, showAddModal: true });
+      },
+      cell: RenderAction,
     },
   ];
+
+  const handlePatch = ({ id, value }) => {
+    editProspect({ id, formData: value });
+  };
+
+  const handlePost = ({ value }) => {
+    createProspect({ formData: value });
+  };
 
   return (
     <div className="page-body">
@@ -108,15 +106,16 @@ const Prospects = () => {
           />
 
           <AddEditModal
+            editData={editData}
             show={showAddModal}
-            // isLoading={patchedLoader}
-            // handlePatch={handlePatch}
-            // customerData={EditData}
+            formConfig={formConfig}
+            handlePost={handlePost}
+            handlePatch={handlePatch}
             closeModal={() => setState({ ...State, showAddModal: false })}
           />
 
           <CustomTable
-            Sl={true}
+            Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
             count={20}
