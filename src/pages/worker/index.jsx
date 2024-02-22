@@ -6,6 +6,7 @@ import { cols } from './TableConfig';
 import { formConfig } from './formConfig.js';
 import { RenderAction } from './RenderCells.jsx';
 import useWorkerReducer from '../../store/WorkerReducer.js';
+import '../../design/scss/employee.scss';
 
 const Worker = () => {
   const {

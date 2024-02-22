@@ -153,7 +153,7 @@ export default function CustomTable({
     );
   };
   return (
-    <div className="table-wrapper table-responsive">
+    <div className="table-wrapper table-responsive prospect-table">
       <table className={`table table-striped`}>
         {data?.length > 0 && (
           <thead>

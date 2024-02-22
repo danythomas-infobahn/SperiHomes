@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import CustomModal from './CustomModal';
+import '../design/scss/prospect-modal.scss';
+import '../design/scss/modal-designs.scss';
+import '../design/scss/form-designs.scss';
 
 const RenderModalHeader = () => {
   return (
@@ -61,7 +64,7 @@ const RenderModalBody = ({
 
         formConfig.find(({ key }) => key === field)?.label ||
           field.toLowerCase().charAt(0).toUpperCase() +
-            field.toLowerCase().slice(1)
+            field.toLowerCase().slice(1),
       );
 
     if (valueValidation) {
@@ -92,7 +95,7 @@ const RenderModalBody = ({
     let newData = {};
 
     Object.keys(Data)?.map(
-      (Key) => (newData = { ...newData, [Key]: Data[Key]?.value })
+      (Key) => (newData = { ...newData, [Key]: Data[Key]?.value }),
     );
 
     if (editData) {
@@ -123,11 +126,11 @@ const RenderModalBody = ({
   }
 
   return (
-    <>
-      <div className="modal-body">
-        <div className="lead-form">
+    <div className="modal-body">
+      <div className="lead-form">
+        <form>
           {arrayOfArrays?.map((fieldArray) => (
-            <div className="mb-3">
+            <div className="mb-5">
               <div className="permInputs row ">
                 {fieldArray
                   ?.filter((e) => e !== undefined)
@@ -163,32 +166,29 @@ const RenderModalBody = ({
                               {...rest}
                             />
                           )}
-                          <label for="floatingInput">
+                          <label htmlFor="floatingInput">
                             {label}
                             <span>*</span>
                           </label>
                         </div>
 
                         {Data?.[key]?.error && (
-                          <small className="text-danger ms-1">
+                          <span className="error text-danger">
                             {Data?.[key]?.error}
-                          </small>
+                          </span>
                         )}
                       </div>
                       {fieldArray?.filter((e) => e !== undefined)?.length <=
-                        1 && <div class="col"></div>}
+                        1 && <div className="col" />}
                     </>
                   ))}
               </div>
             </div>
           ))}
-          <RenderModalFooter
-            closeModal={closeModal}
-            handleSubmit={handleClick}
-          />
-        </div>
+        </form>
+        <RenderModalFooter closeModal={closeModal} handleSubmit={handleClick} />
       </div>
-    </>
+    </div>
   );
 };
 
