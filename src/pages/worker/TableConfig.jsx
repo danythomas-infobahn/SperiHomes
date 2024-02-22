@@ -8,7 +8,7 @@ const renderName = (row) => {
   );
 };
 
-export let cols = [
+export const cols = [
   {
     name: 'First Name',
     selector: 'firstName',

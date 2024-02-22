@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { Modal } from 'react-bootstrap';
+import '../design/scss/prospect-modal.scss';
 
 export default function CustomModal({
   className,

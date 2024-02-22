@@ -12,10 +12,10 @@ const useProspectReducer = create((set) => ({
       set({ isLoading: true });
       const { data } = await prospectservice.prospectValidate(formData);
       set({ successMessage: data.message, isLoading: false });
-      const success = useAlertReducer.getState().success;
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong fetching user',
         isLoading: false,
@@ -37,10 +37,10 @@ const useProspectReducer = create((set) => ({
       set({ isLoading: true });
       const { data } = await prospectservice.editProspect(id, formData);
       set({ successMessage: data.message, isLoading: false });
-      const success = useAlertReducer.getState().success;
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong editing the prospect',
         isLoading: false,
@@ -53,10 +53,10 @@ const useProspectReducer = create((set) => ({
       set({ isLoading: true });
       const { data } = await prospectservice.deleteProspect(id);
       set({ successMessage: data.message, isLoading: false });
-      const success = useAlertReducer.getState().success;
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong deleting the prospect',
         isLoading: false,

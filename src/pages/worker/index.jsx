@@ -1,18 +1,12 @@
-import React, { useState } from 'react';
-import '../../design/scss/table-common.scss';
-import '../../design/scss/dashboard.scss';
-import '../../design/scss/sidebar.scss';
-import '../../design/scss/prospect-modal.scss';
-import '../../design/scss/form-designs.scss';
-import '../../design/scss/common.scss';
+import { useState } from 'react';
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
-import AddEditModal from '../../components/EditModal.jsx';
+import AddEditModal from '../../components/EditModal';
 import { isEmpty, validateEmail, validatePhone } from '../../components/Regex';
-import { cols } from './TableConfig.jsx';
+import { cols } from './TableConfig';
 
 const Worker = () => {
   const [params, setParams] = useState({
@@ -95,7 +89,7 @@ const Worker = () => {
     );
   };
 
-  let columnConfig = [
+  const columnConfig = [
     ...cols,
     {
       name: 'Actions',
@@ -106,7 +100,7 @@ const Worker = () => {
       cell: renderAction,
     },
   ];
-  let dummyData = [
+  const dummyData = [
     {
       firstName: 'John',
       lastName: 'Doe',
@@ -160,7 +154,7 @@ const Worker = () => {
           />
 
           <CustomTable
-            Sl={true}
+            Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
             count={20}
