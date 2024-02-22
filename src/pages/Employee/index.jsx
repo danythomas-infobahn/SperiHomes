@@ -6,6 +6,7 @@ import useEmployeeReducer from '../../store/EmployeeReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
 import { RenderAction, RenderName } from './RenderCells';
+import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Employee = () => {
   const [params, setParams] = useState({
@@ -15,12 +16,18 @@ const Employee = () => {
     searchTerm: '',
   });
 
-  const [state, setState] = useState({ showAddModal: false, editData: null });
+  const [state, setState] = useState({
+    showAddModal: false,
+    editData: null,
+    selectedIdForDelete: null,
+  });
 
   const fetchEmployee = useEmployeeReducer((state) => state.fetchEmployee);
   const employees = useEmployeeReducer((state) => state.employees);
   const addEmployee = useEmployeeReducer((state) => state.addEmployee);
   const updateEmployee = useEmployeeReducer((state) => state.updateEmployee);
+
+  const { showAddModal, editData, selectedIdForDelete } = state;
 
   useEffect(() => {
     fetchEmployee();
@@ -58,6 +65,8 @@ const Employee = () => {
       onEditClick: (row) => {
         setState({ ...state, editData: row, showAddModal: true });
       },
+      onDeleteClick: (row) =>
+        setState({ ...state, selectedIdForDelete: row._id }),
       cell: RenderAction,
     },
   ];
@@ -70,48 +79,61 @@ const Employee = () => {
     addEmployee({ formData: value });
   };
 
-  const { showAddModal, editData } = state;
+  const closeDeleteModal = () =>
+    setState({ ...state, selectedIdForDelete: null });
+
+  const confirmDelete = () => {
+    console.log(selectedIdForDelete);
+  };
 
   return (
-    <div className="page-body">
-      <div className="prospect employee">
-        <div className="container-fluid">
-          <CommonHeader
-            tableTitle="Employee List"
-            isAddEnabled
-            addModalLabel="Add Employee"
-            setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
-            onAddModalClick={() => setState({ ...state, showAddModal: true })}
-            exportTitle="Export"
-            exportLoader={false}
-          />
-          <AddEditModal
-            show={showAddModal}
-            formConfig={formConfig}
-            handlePost={handlePost}
-            handlePatch={handlePatch}
-            editData={editData}
-            closeModal={() =>
-              setState({ ...state, showAddModal: false, editData: null })
-            }
-          />
+    <>
+      <DeleteConfirmationModal
+        show={selectedIdForDelete}
+        onCancel={closeDeleteModal}
+        onConfirm={confirmDelete}
+        deleteText="Are you sure you want to delete this employee?"
+      />
+      <div className="page-body">
+        <div className="prospect employee">
+          <div className="container-fluid">
+            <CommonHeader
+              tableTitle="Employee List"
+              isAddEnabled
+              addModalLabel="Add Employee"
+              setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
+              onAddModalClick={() => setState({ ...state, showAddModal: true })}
+              exportTitle="Export"
+              exportLoader={false}
+            />
+            <AddEditModal
+              show={showAddModal}
+              formConfig={formConfig}
+              handlePost={handlePost}
+              handlePatch={handlePatch}
+              editData={editData}
+              closeModal={() =>
+                setState({ ...state, showAddModal: false, editData: null })
+              }
+            />
 
-          <CustomTable
-            Sl
-            pagination={{ currentPage: params?.page, limit: params?.limit }}
-            tableClasses="px-start"
-            count={20}
-            columns={cols}
-            isLoading={false}
-            data={employees ?? []}
-            onPageChange={(currentPage) =>
-              setParams({ ...params, page: currentPage })
-            }
-            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
-          />
+            <CustomTable
+              Sl
+              pagination={{ currentPage: params?.page, limit: params?.limit }}
+              tableClasses="px-start"
+              count={20}
+              columns={cols}
+              isLoading={false}
+              data={employees ?? []}
+              onPageChange={(currentPage) =>
+                setParams({ ...params, page: currentPage })
+              }
+              setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

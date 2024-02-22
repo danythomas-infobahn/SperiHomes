@@ -6,6 +6,7 @@ import useProspectReducer from '../../store/ProspectReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
 import { RenderAction } from './RenderCells';
+import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Prospects = () => {
   const [params, setParams] = useState({
@@ -14,7 +15,11 @@ const Prospects = () => {
     limit: 10,
     searchTerm: '',
   });
-  const [State, setState] = useState({ showAddModal: false, editData: null });
+  const [State, setState] = useState({
+    showAddModal: false,
+    editData: null,
+    selectedIdForDelete: null,
+  });
   const getProspects = useProspectReducer((state) => state.getProspects);
   const createProspect = useProspectReducer((state) => state.createProspect);
   const editProspect = useProspectReducer((state) => state.editProspect);
@@ -25,7 +30,7 @@ const Prospects = () => {
     getProspects();
   }, []);
 
-  const { showAddModal, editData } = State;
+  const { showAddModal, editData, selectedIdForDelete } = State;
 
   const renderName = ({ row }) => {
     return (
@@ -77,6 +82,8 @@ const Prospects = () => {
       onEditClick: (row) => {
         setState({ ...State, editData: row, showAddModal: true });
       },
+      onDeleteClick: (row) =>
+        setState({ ...State, selectedIdForDelete: row._id }),
       cell: RenderAction,
     },
   ];
@@ -89,47 +96,61 @@ const Prospects = () => {
     createProspect({ formData: value });
   };
 
+  const closeDeleteModal = () =>
+    setState({ ...State, selectedIdForDelete: null });
+
+  const confirmDelete = () => {
+    console.log(selectedIdForDelete);
+  };
+
   return (
-    <div className="page-body">
-      <div className="prospect employee">
-        <div className="container-fluid">
-          <CommonHeader
-            tableTitle="Prospect List"
-            isAddEnabled
-            addModalLabel="Add Prospect"
-            setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
-            // showFilter
-            onAddModalClick={() => setState({ ...State, showAddModal: true })}
-            // showExport
-            exportTitle="Export"
-            exportLoader={false}
-          />
+    <>
+      <DeleteConfirmationModal
+        deleteText="Are you sure you want to delete this prospect?"
+        show={selectedIdForDelete}
+        onCancel={closeDeleteModal}
+        onConfirm={confirmDelete}
+      />
+      <div className="page-body">
+        <div className="prospect employee">
+          <div className="container-fluid">
+            <CommonHeader
+              tableTitle="Prospect List"
+              isAddEnabled
+              addModalLabel="Add Prospect"
+              setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
+              // showFilter
+              onAddModalClick={() => setState({ ...State, showAddModal: true })}
+              // showExport
+              exportTitle="Export"
+              exportLoader={false}
+            />
+            <AddEditModal
+              editData={editData}
+              show={showAddModal}
+              formConfig={formConfig}
+              handlePost={handlePost}
+              handlePatch={handlePatch}
+              closeModal={() => setState({ ...State, showAddModal: false })}
+            />
 
-          <AddEditModal
-            editData={editData}
-            show={showAddModal}
-            formConfig={formConfig}
-            handlePost={handlePost}
-            handlePatch={handlePatch}
-            closeModal={() => setState({ ...State, showAddModal: false })}
-          />
-
-          <CustomTable
-            Sl
-            pagination={{ currentPage: params?.page, limit: params?.limit }}
-            tableClasses="px-start"
-            count={20}
-            columns={cols}
-            isLoading={false}
-            data={prospects}
-            onPageChange={(currentPage) =>
-              setParams({ ...params, page: currentPage })
-            }
-            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
-          />
+            <CustomTable
+              Sl
+              pagination={{ currentPage: params?.page, limit: params?.limit }}
+              tableClasses="px-start"
+              count={20}
+              columns={cols}
+              isLoading={false}
+              data={prospects}
+              onPageChange={(currentPage) =>
+                setParams({ ...params, page: currentPage })
+              }
+              setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

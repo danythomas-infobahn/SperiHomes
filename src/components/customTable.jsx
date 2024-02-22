@@ -88,51 +88,57 @@ export default function CustomTable({
 
     return (
       <div className="container-fluid">
-        <div className="pagination-iiner d-flex">
-          {!!count && (
-            <div className="result-txt">{`Showing ${renderPageStart()} to ${renderPageEnd()} of ${count} entries`}</div>
-          )}
-          <nav aria-label="Page navigation example">
-            <ul className="pagination justify-content-center">
-              <li
-                className="page-item "
-                onClick={() => {
-                  if (currentPage !== 1) onPrevClicked();
-                }}
-              >
-                <a className="page-link" href="# " aria-label="Previous">
-                  <img src={prevIcon} alt="" />
-                </a>
-              </li>
-              {numbersToShow().map((num) => (
-                <React.Fragment key={`pg${num}`}>
-                  {num > 1 && !numbersToShow().includes(num - 1) && (
-                    <a href="# " className="page-link cursor-pointer link-dots">
-                      ...
-                    </a>
-                  )}
-                  <li
-                    className={`page-item ${num === currentPage && 'active'}`}
-                    onClick={() => onPageNumberClick(num)}
-                  >
-                    <a href="# " className="page-link ">
-                      {num}
-                    </a>
-                  </li>
-                </React.Fragment>
-              ))}
-              <li
-                className="page-item"
-                onClick={() => {
-                  if (currentPage !== totalPages()) onNextClicked(currentPage);
-                }}
-              >
-                <a href="# " className="page-link" aria-label="Next">
-                  <img src={nextIcon} alt="" />
-                </a>
-              </li>
-            </ul>
-          </nav>
+        <div className="row">
+          <div className="pagination-iiner d-flex">
+            {!!count && (
+              <div className="result-txt">{`Showing ${renderPageStart()} to ${renderPageEnd()} of ${count} entries`}</div>
+            )}
+            <nav aria-label="Page navigation example">
+              <ul className="pagination justify-content-center">
+                <li
+                  className="page-item "
+                  onClick={() => {
+                    if (currentPage !== 1) onPrevClicked();
+                  }}
+                >
+                  <a className="page-link" href="# " aria-label="Previous">
+                    <img src={prevIcon} alt="" />
+                  </a>
+                </li>
+                {numbersToShow().map((num) => (
+                  <React.Fragment key={`pg${num}`}>
+                    {num > 1 && !numbersToShow().includes(num - 1) && (
+                      <a
+                        href="# "
+                        className="page-link cursor-pointer link-dots"
+                      >
+                        ...
+                      </a>
+                    )}
+                    <li
+                      className={`page-item ${num === currentPage && 'active'}`}
+                      onClick={() => onPageNumberClick(num)}
+                    >
+                      <a href="# " className="page-link ">
+                        {num}
+                      </a>
+                    </li>
+                  </React.Fragment>
+                ))}
+                <li
+                  className="page-item"
+                  onClick={() => {
+                    if (currentPage !== totalPages())
+                      onNextClicked(currentPage);
+                  }}
+                >
+                  <a href="# " className="page-link" aria-label="Next">
+                    <img src={nextIcon} alt="" />
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </div>
     );

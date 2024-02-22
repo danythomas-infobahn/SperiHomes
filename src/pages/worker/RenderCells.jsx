@@ -3,7 +3,7 @@ import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
 
-export const RenderAction = ({ onEditClick, row }) => {
+export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
   return (
     <div className="actions">
       <span type="button" className="view">
@@ -12,7 +12,7 @@ export const RenderAction = ({ onEditClick, row }) => {
       <span type="button" onClick={() => onEditClick(row)} className="edit">
         <img src={edit} alt="edit" />
       </span>
-      <span type="button" className="delete">
+      <span type="button" className="delete" onClick={() => onDeleteClick(row)}>
         <img src={trash} alt="delete" />
       </span>
     </div>
