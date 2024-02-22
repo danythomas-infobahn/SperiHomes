@@ -9,4 +9,6 @@ const googleLoginValidate = (idToken, tokenType) =>
     tokenType,
   });
 
-export default { doLoginValidate, googleLoginValidate };
+const getUserProfile = () => Gateway.get('user/profile');
+
+export default { doLoginValidate, googleLoginValidate, getUserProfile };

@@ -88,8 +88,8 @@ export default function CustomTable({
     if (!data?.length && !isLoading) return null;
 
     return (
-      <div className="container custom-container">
-        <div class="pagination-iiner d-flex">
+      <div className="container-fluid">
+        <div className="pagination-iiner d-flex">
           {/* <div className="show-per-page">
             <span>Rows per page</span>
             <div className="select-custom">
