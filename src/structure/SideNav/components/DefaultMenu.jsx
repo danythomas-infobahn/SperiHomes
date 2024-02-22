@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 
-const DefaultMenu = ({ menu, subMenus, to, icon }) => {
+const DefaultMenu = ({ menu, subMenus, to, icon, isOpen, toggleCollapse }) => {
   const { pathname } = useLocation();
   return !subMenus ? (
     <li className="menu-link">
@@ -15,12 +15,10 @@ const DefaultMenu = ({ menu, subMenus, to, icon }) => {
   ) : (
     <li className="menu-link">
       <a
-        className="link submenu collapsed"
-        data-bs-toggle="collapse"
-        href="#collapseExample"
+        onClick={() => toggleCollapse(menu)}
+        className={isOpen ? 'link submenu' : 'link submenu collapsed'}
+        href="# "
         role="button"
-        aria-expanded="false"
-        aria-controls="collapseExample"
       >
         <span className="ico">
           <img src={icon} alt="usr manage" />
@@ -31,7 +29,7 @@ const DefaultMenu = ({ menu, subMenus, to, icon }) => {
       {subMenus
         ?.filter((e) => e.hasPermission === true)
         ?.map(({ menu, to }) => (
-          <div className="collapse" id="collapseExample">
+          <div className={!isOpen ? 'collapse' : 'show'}>
             <Link to={to} className="link">
               <ul>
                 <li>{menu}</li>
@@ -48,6 +46,8 @@ DefaultMenu.propTypes = {
   to: PropTypes.string,
   icon: PropTypes.func,
   subMenus: PropTypes.arrayOf(),
+  isOpen: PropTypes.bool,
+  toggleCollapse: PropTypes.func,
 };
 
 export default DefaultMenu;

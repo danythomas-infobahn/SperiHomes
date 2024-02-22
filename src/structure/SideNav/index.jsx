@@ -36,6 +36,7 @@ function SideNav() {
       menu: 'User Management',
       isDefaultMenu: true,
       hasPermission: true,
+      isOpen: false,
       subMenus: [
         {
           menu: 'Employee',
@@ -54,18 +55,34 @@ function SideNav() {
     {
       menu: 'Settings',
       isDefaultMenu: true,
-      to: '/settings',
       icon: settingsIcon,
       hasPermission: true,
+      isOpen: false,
+      subMenus: [
+        {
+          menu: 'Worker Tyoe',
+          to: '/worker-type',
+          hasPermission: true,
+        },
+      ],
     },
   ];
 
   const [menuState, setMenuState] = useState(menus);
 
+  const toggleCollapse = (menu) => {
+    setMenuState(
+      menuState.map((e) => ({
+        ...e,
+        isOpen: e.menu === menu ? !e.isOpen : e.isOpen,
+      })),
+    );
+  };
+
   return (
     <div className="sidebar">
       <div className="logoWrp">
-        <a href="#" className="logo">
+        <a href="# " className="logo">
           <img src={logo} alt="dashboard" />
         </a>
       </div>
@@ -74,7 +91,7 @@ function SideNav() {
         <ul className="menu">
           {menuState
             .filter((e) => e.hasPermission === true)
-            .map(({ menu, subMenus, to, isDefaultMenu, icon }) => {
+            .map(({ menu, subMenus, to, isDefaultMenu, icon, isOpen }) => {
               if (isDefaultMenu)
                 return (
                   <DefaultMenu
@@ -83,12 +100,15 @@ function SideNav() {
                     to={to}
                     key={menu}
                     icon={icon}
+                    isOpen={isOpen}
+                    toggleCollapse={toggleCollapse}
                   />
                 );
+              return null;
             })}
 
           <li className="menu-link">
-            <a href="#" className="link darkmode-toggle">
+            <a href="# " className="link darkmode-toggle">
               <span className="ico">
                 <img src={darkModeIcon} alt="darkmode" />
               </span>
@@ -96,15 +116,14 @@ function SideNav() {
               <span className="toggleSwitch">
                 <span className="togglerCheckbox">
                   <input type="checkbox" name="toggleD" id="toggleD" />
-                  <label for="toggleD" className="checkLabel"></label>
+                  <label htmlFor="toggleD" className="checkLabel" />
                 </span>
               </span>
             </a>
           </li>
         </ul>
       </div>
-
-      <div className="toggleDark"></div>
+      <div className="toggleDark" />
     </div>
   );
 }
