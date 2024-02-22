@@ -4,8 +4,8 @@ import NoTableData from './NoTableData';
 
 import '../design/scss/table-common.scss';
 
-import nextIcon from '../assets/images/drop-dwn.svg';
-import prevIcon from '../assets/images/drop-dwn.svg';
+import nextIcon from '../assets/images/right.svg';
+import prevIcon from '../assets/images/left.svg';
 import sort from '../assets/images/sort.svg';
 
 export default function CustomTable({
