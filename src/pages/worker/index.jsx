@@ -3,7 +3,7 @@ import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import AddEditModal from '../../components/EditModal.jsx';
 import { cols } from './TableConfig.jsx';
-import { ValidationSchema } from './ValidationSchema.js';
+import { formConfig } from './formConfig.js';
 import { RenderAction } from './RenderCells.jsx';
 import useWorkerReducer from '../../store/WorkerReducer.js';
 
@@ -14,7 +14,7 @@ const Worker = () => {
     // deleteWorker,
     // editWorker,
     getWorkers,
-    // isLoading,
+    isLoading,
     // workerCount,
   } = useWorkerReducer((state) => state);
 
@@ -30,23 +30,6 @@ const Worker = () => {
   useEffect(() => {
     getWorkers({ params });
   }, [params]);
-
-  const fieldValues = [
-    { label: 'First Name', key: 'firstName' },
-    { label: 'Last Name', key: 'lastName' },
-    {
-      label: 'Catagory',
-      key: 'catagory',
-      options: [
-        { value: '', key: 'Select Catagory' },
-        { value: 'Dummy1', key: 'Dummy1' },
-        { value: 'Dummy2', key: 'Dummy2' },
-        { value: 'Dummy3', key: 'Dummy3' },
-      ],
-    },
-    { label: 'Email', key: 'email' },
-    { label: 'Phone', key: 'phoneNumber' },
-  ];
 
   const handlePatch = ({ id, value }) => {
     console.log({ id, value });
@@ -88,10 +71,8 @@ const Worker = () => {
           />
 
           <AddEditModal
-            fieldValues={fieldValues}
             show={showAddModal}
-            ValidationSchema={ValidationSchema}
-            // isLoading={patchedLoader}
+            formConfig={formConfig}
             handlePost={handlePost}
             handlePatch={handlePatch}
             editData={editData}
@@ -106,7 +87,7 @@ const Worker = () => {
             tableClasses="px-start"
             count={20}
             columns={columnConfig}
-            isLoading={false}
+            isLoading={isLoading}
             data={Workers}
             onPageChange={(currentPage) =>
               setParams({ ...params, page: currentPage })

@@ -35,13 +35,12 @@ const RenderModalFooter = ({ closeModal, handleSubmit }) => {
 const RenderModalBody = ({
   editData,
   closeModal,
-  fieldValues,
-  ValidationSchema,
+  formConfig,
   handlePatch,
   handlePost,
 }) => {
   const Fields = {};
-  fieldValues.forEach(({ key }) => {
+  formConfig.forEach(({ key }) => {
     Fields[key] = { value: editData?.[key] || '', error: '' };
   });
 
@@ -55,13 +54,15 @@ const RenderModalBody = ({
     let isErrorOccurred = false;
 
     const currentDetails = { ...Data };
-    const valueValidation = ValidationSchema[field](
-      currentDetails[field]?.value,
+    const valueValidation = formConfig
+      ?.find((e) => e?.key === field)
+      ?.handleValidation(
+        currentDetails[field]?.value,
 
-      fieldValues.find(({ key }) => key === field)?.label ||
-        field.toLowerCase().charAt(0).toUpperCase() +
-          field.toLowerCase().slice(1)
-    );
+        formConfig.find(({ key }) => key === field)?.label ||
+          field.toLowerCase().charAt(0).toUpperCase() +
+            field.toLowerCase().slice(1)
+      );
 
     if (valueValidation) {
       currentDetails[field].error = valueValidation;
@@ -78,7 +79,7 @@ const RenderModalBody = ({
   const handleClick = () => {
     let isErrorOccurred;
 
-    Object.keys(ValidationSchema).forEach((key) => {
+    formConfig?.forEach(({ key }) => {
       if (validate(key)) {
         isErrorOccurred = validate(key);
       }
@@ -117,8 +118,8 @@ const RenderModalBody = ({
 
   const arrayOfArrays = [];
 
-  for (let i = 0; i < fieldValues.length; i += 2) {
-    arrayOfArrays.push([fieldValues[i], fieldValues[i + 1]]);
+  for (let i = 0; i < formConfig.length; i += 2) {
+    arrayOfArrays.push([formConfig[i], formConfig[i + 1]]);
   }
 
   return (
@@ -194,8 +195,7 @@ const RenderModalBody = ({
 const AddEditModal = ({
   closeModal,
   show,
-  fieldValues,
-  ValidationSchema,
+  formConfig,
   editData,
   handlePatch,
   handlePost,
@@ -207,10 +207,8 @@ const AddEditModal = ({
       header={<RenderModalHeader />}
       body={
         <RenderModalBody
-          fieldValues={fieldValues}
-          ValidationSchema={ValidationSchema}
+          formConfig={formConfig}
           editData={editData}
-          // isLoading={patchedLoader}
           handlePost={handlePost}
           handlePatch={handlePatch}
           closeModal={closeModal}
