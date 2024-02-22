@@ -7,18 +7,20 @@ const useEmployeeReducer = create((set) => ({
   errorMessage: '',
   successMessage: '',
   employees: null,
-  addEmployee: async ({ formData }) => {
+  isBeingUpdated: false,
+  addEmployee: async ({ formData, cb }) => {
     try {
-      set({ isLoading: true });
+      set({ isBeingUpdated: true });
       const { data } = await employeeService.addEmployee(formData);
-      set({ successMessage: data.message, isLoading: false });
+      set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong with adding an employee',
-        isLoading: false,
+        isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
@@ -32,34 +34,35 @@ const useEmployeeReducer = create((set) => ({
       set({ errorMessage: error.message, isLoading: false });
     }
   },
-  updateEmployee: async ({ id, formData }) => {
+  updateEmployee: async ({ id, formData, cb }) => {
     try {
-      set({ isLoading: true });
+      set({ isBeingUpdated: true });
       const { data } = await employeeService.updateEmployee(id, formData);
-      set({ successMessage: data.message, isLoading: false });
+      set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong editing the employee',
-        isLoading: false,
+        isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  deleteProspect: async (id) => {
+  deleteEmployee: async (id) => {
     try {
-      set({ isLoading: true });
+      set({ isBeingUpdated: true });
       const { data } = await employeeService.deleteEmployee(id);
-      set({ successMessage: data.message, isLoading: false });
+      set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong deleting the employee',
-        isLoading: false,
+        isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }

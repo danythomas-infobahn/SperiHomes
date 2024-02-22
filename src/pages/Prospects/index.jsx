@@ -89,11 +89,24 @@ const Prospects = () => {
   ];
 
   const handlePatch = ({ id, value }) => {
-    editProspect({ id, formData: value });
+    editProspect({
+      id,
+      formData: value,
+      cb: () => {
+        setState({ ...State, editData: null, showAddModal: false });
+        getProspects({ params });
+      },
+    });
   };
 
   const handlePost = ({ value }) => {
-    createProspect({ formData: value });
+    createProspect({
+      formData: value,
+      cb: () => {
+        setState({ ...State, showAddModal: false });
+        getProspects({ params });
+      },
+    });
   };
 
   const closeDeleteModal = () =>
