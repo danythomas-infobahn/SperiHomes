@@ -148,40 +148,41 @@ const RenderModalBody = ({
                   ?.map(({ key, label, options, ...rest }) => (
                     <>
                       <div className="col">
+                        {options && (
+                          <select
+                            className="form-control"
+                            onChange={({ target: { value } }) => {
+                              handleChange(value, key);
+                            }}
+                            value={Data[key]?.value}
+                            {...rest}
+                          >
+                            <option value="">Select type</option>
+                            {options?.map(({ label, value }) => (
+                              <option value={value}>{label}</option>
+                            ))}
+                          </select>
+                        )}
                         <div className="form-floating desig-inp">
-                          {options ? (
-                            <select
-                              className="form-control"
-                              id="floatingName"
-                              placeholder="Ronald"
-                              onChange={({ target: { value } }) => {
-                                handleChange(value, key);
-                              }}
-                              value={Data[key]?.value}
-                              {...rest}
-                            >
-                              <option value="">Select</option>
-                              {options?.map(({ label, value }) => (
-                                <option value={value}>{label}</option>
-                              ))}
-                            </select>
-                          ) : (
-                            <input
-                              type="text"
-                              className="form-control"
-                              id="floatingName"
-                              placeholder="Ronald"
-                              onChange={({ target: { value } }) =>
-                                handleChange(value, key)
-                              }
-                              value={Data[key]?.value}
-                              {...rest}
-                            />
+                          {!options && (
+                            <>
+                              <input
+                                type="text"
+                                className="form-control"
+                                id="floatingName"
+                                placeholder="Ronald"
+                                onChange={({ target: { value } }) =>
+                                  handleChange(value, key)
+                                }
+                                value={Data[key]?.value}
+                                {...rest}
+                              />
+                              <label htmlFor="floatingInput">
+                                {label}
+                                <span>*</span>
+                              </label>
+                            </>
                           )}
-                          <label htmlFor="floatingInput">
-                            {label}
-                            <span>*</span>
-                          </label>
                         </div>
 
                         {Data?.[key]?.error && (

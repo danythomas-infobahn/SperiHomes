@@ -6,13 +6,13 @@ import trash from '../../assets/images/delete.svg';
 export const RenderAction = ({ onEditClick, row }) => {
   return (
     <div className="actions">
-      <span className="view">
+      <span type="button" className="view">
         <img src={eye} alt="eye" />
       </span>
-      <span onClick={() => onEditClick(row)} className="edit">
+      <span type="button" onClick={() => onEditClick(row)} className="edit">
         <img src={edit} alt="edit" />
       </span>
-      <span className="delete">
+      <span type="button" className="delete">
         <img src={trash} alt="delete" />
       </span>
     </div>
