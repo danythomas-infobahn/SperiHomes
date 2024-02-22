@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import CustomLoader from './CustomLoader';
 import NoTableData from './NoTableData';
 
+import '../design/scss/table-common.scss';
+
 import nextIcon from '../assets/images/drop-dwn.svg';
 import prevIcon from '../assets/images/drop-dwn.svg';
 import sort from '../assets/images/sort.svg';
@@ -216,7 +218,7 @@ export default function CustomTable({
                             {row[selector]}
                           </td>
                         </>
-                      )
+                      ),
                   )}
                 </tr>
               ))}
