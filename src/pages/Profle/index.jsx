@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import '../../design/scss/profile.scss';
 import FirstNameIcon from '../../assets/images/first_name.svg';
 import LastNameIcon from '../../assets/images/last_name.svg';
@@ -9,6 +10,8 @@ import DummyPic from '../../assets/images/Profile-pic.png';
 import useAuthReducer from '../../store/AuthReducer';
 
 const Profile = () => {
+  const navigate = useNavigate();
+
   const profileData = useAuthReducer((state) => state.profileData);
   const {
     firstName = '',
@@ -58,7 +61,11 @@ const Profile = () => {
                   </div>
                 </div>
               </div>
-              <div className="edit-sec col-md-1">
+              <div
+                className="edit-sec col-md-1"
+                type="button"
+                onClick={() => navigate('/userprofile-edit')}
+              >
                 <div className="btn-common edit-btn">
                   <span>
                     <img src={EditIcon} alt="edit" />

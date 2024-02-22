@@ -10,6 +10,7 @@ import ChangePassword from '../pages/ChangePassword';
 import Worker from '../pages/worker';
 import Employee from '../pages/Employee';
 import Profile from '../pages/Profle';
+import EditProfile from '../pages/Profle/EditProfile';
 
 const router = createBrowserRouter([
   {
@@ -60,6 +61,11 @@ const router = createBrowserRouter([
                 path: '/userprofile',
                 id: 'userprofile',
                 element: <Profile />,
+              },
+              {
+                path: '/userprofile-edit',
+                id: 'userprofile-edit',
+                element: <EditProfile />,
               },
               {
                 path: '/change-password',
