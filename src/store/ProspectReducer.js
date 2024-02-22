@@ -7,18 +7,20 @@ const useProspectReducer = create((set) => ({
   errorMessage: '',
   successMessage: '',
   prospects: null,
-  createProspect: async ({ formData }) => {
+  isBeingUpdated: false,
+  createProspect: async ({ formData, cb }) => {
     try {
-      set({ isLoading: true });
+      set({ isBeingUpdated: true });
       const { data } = await prospectservice.prospectValidate(formData);
-      set({ successMessage: data.message, isLoading: false });
+      set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong fetching user',
-        isLoading: false,
+        isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
@@ -32,34 +34,35 @@ const useProspectReducer = create((set) => ({
       set({ errorMessage: error.message, isLoading: false });
     }
   },
-  editProspect: async ({ id, formData }) => {
+  editProspect: async ({ id, formData, cb }) => {
     try {
-      set({ isLoading: true });
+      set({ isBeingUpdated: true });
       const { data } = await prospectservice.editProspect(id, formData);
-      set({ successMessage: data.message, isLoading: false });
+      set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong editing the prospect',
-        isLoading: false,
+        isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
   },
   deleteProspect: async (id) => {
     try {
-      set({ isLoading: true });
+      set({ isBeingUpdated: true });
       const { data } = await prospectservice.deleteProspect(id);
-      set({ successMessage: data.message, isLoading: false });
+      set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong deleting the prospect',
-        isLoading: false,
+        isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }

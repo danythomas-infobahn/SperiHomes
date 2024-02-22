@@ -72,11 +72,24 @@ const Employee = () => {
   ];
 
   const handlePatch = ({ id, value }) => {
-    updateEmployee({ id, formData: value });
+    updateEmployee({
+      id,
+      formData: value,
+      cb: () => {
+        setState({ ...state, editData: null, showAddModal: false });
+        fetchEmployee();
+      },
+    });
   };
 
   const handlePost = ({ value }) => {
-    addEmployee({ formData: value });
+    addEmployee({
+      formData: value,
+      cb: () => {
+        setState({ ...state, showAddModal: false });
+        fetchEmployee();
+      },
+    });
   };
 
   const closeDeleteModal = () =>

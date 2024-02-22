@@ -71,6 +71,7 @@
     ],
     "react/no-array-index-key": ["off"],
     "quotes": "off",
-    "no-nested-ternary": "off"
+    "no-nested-ternary": "off",
+    "no-unused-expressions": "off"
   }
 }

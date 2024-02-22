@@ -12,17 +12,17 @@ const useUserReducer = create((set) => ({
       set({ isLoading: true });
       const { data } = await userService.changePasswordValidate(
         currentPassword,
-        newPassword
+        newPassword,
       );
       set({ isLoading: false });
-      const success = useAlertReducer.getState().success;
+      const { success } = useAlertReducer.getState();
       success(data && data.message);
       if (success) {
-        const doLogout = useAuthReducer.getState().doLogout;
+        const { doLogout } = useAuthReducer.getState();
         doLogout();
       }
     } catch (err) {
-      const error = useAlertReducer.getState().error;
+      const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong fetching user',
         isLoginLoading: false,
