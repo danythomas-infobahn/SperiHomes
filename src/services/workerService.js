@@ -1,9 +1,9 @@
 import Gateway from '../gateway/gateway';
 
-const postWorker = (data) => Gateway.post('/worker', { data });
+const postWorker = (data) => Gateway.post('/worker', data);
 const getWorker = (params) => Gateway.get('/worker', { params });
-const editWorker = (id, data) => Gateway.patch(`${id}/worker`, { data });
-const deleteWorker = (id, data) => Gateway.patch(`${id}/worker`, { data });
+const editWorker = (id, data) => Gateway.patch(`worker/${id}`, data);
+const deleteWorker = (id) => Gateway.patch(`worker/${id}`);
 
 export default {
   postWorker,

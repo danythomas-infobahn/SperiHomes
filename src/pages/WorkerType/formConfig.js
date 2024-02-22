@@ -1,0 +1,12 @@
+import { isEmpty } from '../../components/Regex';
+
+export const formConfig = [
+  {
+    label: 'Worker Type',
+    key: 'name',
+    handleValidation: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
+  },
+];

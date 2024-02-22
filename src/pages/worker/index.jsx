@@ -10,9 +10,9 @@ import useWorkerReducer from '../../store/WorkerReducer.js';
 const Worker = () => {
   const {
     Workers,
-    // createWorker,
+    createWorker,
     // deleteWorker,
-    // editWorker,
+    editWorker,
     getWorkers,
     isLoading,
     // workerCount,
@@ -23,7 +23,7 @@ const Worker = () => {
     limit: 10,
     searchTerm: '',
   });
-  const [State, setState] = useState({ showAddModal: false, editData: {} });
+  const [State, setState] = useState({ showAddModal: false, editData: null });
 
   const { showAddModal, editData } = State;
 
@@ -32,32 +32,11 @@ const Worker = () => {
   }, [params]);
 
   const handlePatch = ({ id, value }) => {
-    console.log({ id, value });
+    editWorker({ id, formData: value });
   };
 
   const handlePost = ({ value }) => {
-    console.log({ value });
-  };
-
-  const renderAction = (row) => {
-    return (
-      <div className="actions">
-        <span className="view">
-          <img src={eye} alt="eye" />
-        </span>
-        <span
-          onClick={() =>
-            setState({ ...State, editData: row, showAddModal: true })
-          }
-          className="edit"
-        >
-          <img src={edit} alt="edit" />
-        </span>
-        <span className="delete">
-          <img src={trash} alt="delete" />
-        </span>
-      </div>
-    );
+    createWorker({ formData: value });
   };
 
   let columnConfig = [
@@ -92,13 +71,14 @@ const Worker = () => {
           />
 
           <AddEditModal
+            ModalHeading="Create Worker"
             show={showAddModal}
             formConfig={formConfig}
             handlePost={handlePost}
             handlePatch={handlePatch}
             editData={editData}
             closeModal={() =>
-              setState({ ...State, showAddModal: false, editData: {} })
+              setState({ ...State, showAddModal: false, editData: null })
             }
           />
 

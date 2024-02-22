@@ -23,7 +23,7 @@ const useWorkerTypeReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  getWorkerTypes: async ({ params }) => {
+  getWorkerType: async ({ params }) => {
     try {
       set({ isLoading: true });
       const { data } = await WorkerTypeservice.getWorkerType(params);

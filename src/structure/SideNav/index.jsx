@@ -54,9 +54,20 @@ function SideNav() {
     {
       menu: 'Settings',
       isDefaultMenu: true,
-      to: '/settings',
       icon: settingsIcon,
       hasPermission: true,
+      subMenus: [
+        {
+          menu: 'WorkerTypes',
+          to: '/workers-types',
+          hasPermission: true,
+        },
+        // {
+        //   menu: 'Permission',
+        //   to: '/permission',
+        //   hasPermission: true,
+        // },
+      ],
     },
   ];
 

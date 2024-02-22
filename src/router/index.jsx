@@ -9,6 +9,7 @@ import Prospects from '../pages/Prospects';
 import ChangePassword from '../pages/ChangePassword';
 import Worker from '../pages/worker';
 import Employee from '../pages/Employee';
+import WorkerTypes from '../pages/WorkerType';
 
 const router = createBrowserRouter([
   {
@@ -39,6 +40,11 @@ const router = createBrowserRouter([
                 path: '/workers',
                 id: 'workers',
                 element: <Worker />,
+              },
+              {
+                path: '/workers-types',
+                id: 'workers-types',
+                element: <WorkerTypes />,
               },
               {
                 path: '/employee',

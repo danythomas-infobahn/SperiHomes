@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import CustomModal from './CustomModal';
 
-const RenderModalHeader = () => {
+const RenderModalHeader = ({ ModalHeading }) => {
   return (
     <h5 className="modal-title" id="createLeadModalLabel">
-      Create Worker
+      {ModalHeading}
     </h5>
   );
 };
@@ -61,7 +61,7 @@ const RenderModalBody = ({
 
         formConfig.find(({ key }) => key === field)?.label ||
           field.toLowerCase().charAt(0).toUpperCase() +
-            field.toLowerCase().slice(1)
+            field.toLowerCase().slice(1),
       );
 
     if (valueValidation) {
@@ -92,7 +92,7 @@ const RenderModalBody = ({
     let newData = {};
 
     Object.keys(Data)?.map(
-      (Key) => (newData = { ...newData, [Key]: Data[Key]?.value })
+      (Key) => (newData = { ...newData, [Key]: Data[Key]?.value }),
     );
 
     if (editData) {
@@ -199,12 +199,13 @@ const AddEditModal = ({
   editData,
   handlePatch,
   handlePost,
+  ModalHeading,
 }) => {
   return (
     <CustomModal
       show={show}
       closeModal={closeModal}
-      header={<RenderModalHeader />}
+      header={<RenderModalHeader ModalHeading={ModalHeading} />}
       body={
         <RenderModalBody
           formConfig={formConfig}
