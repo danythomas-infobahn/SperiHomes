@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import '../../design/scss/login.scss';
-import { SperiLogo, GoogleIcon, SperiLogoDark } from './svgIcons';
+import { SperiLogo, GoogleIcon, SperiLogoDark, EyeIcon } from './svgIcons';
 import useAlertReducer from '../../store/AlertReducer';
 import useAuthReducer from '../../store/AuthReducer';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [togglePasswordVisibility, setTogglePasswordVisibility] =
+    useState(false);
   const login = useAuthReducer((state) => state.login);
   const googleLogin = useAuthReducer((state) => state.googleLogin);
   const isLoginLoading = useAuthReducer((state) => state.isLoginLoading);
@@ -78,12 +80,21 @@ const Login = () => {
 
               <div className="inp-wrp mb-3">
                 <input
-                  type="password"
+                  type={togglePasswordVisibility ? 'text' : 'password'}
                   className="form-control passw"
                   placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                <button
+                  onClick={() =>
+                    setTogglePasswordVisibility(!togglePasswordVisibility)
+                  }
+                  type="button"
+                  className="eye-icon"
+                >
+                  <EyeIcon />
+                </button>
               </div>
               <a href="# " className="forgotpw mb-5">
                 Forgot Password ?
