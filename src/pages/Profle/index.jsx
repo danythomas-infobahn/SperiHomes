@@ -6,8 +6,16 @@ import CallIcon from '../../assets/images/call.svg';
 import EditIcon from '../../assets/images/edit1.svg';
 import EachDetail from './EachDetail';
 import DummyPic from '../../assets/images/Profile-pic.png';
+import useAuthReducer from '../../store/AuthReducer';
 
 const Profile = () => {
+  const profileData = useAuthReducer((state) => state.profileData);
+  const {
+    firstName = '',
+    lastName = '',
+    email = '',
+    phoneNumber = '',
+  } = profileData ?? {};
   return (
     <div className="page-body">
       <div className="container-fluid">
@@ -25,18 +33,18 @@ const Profile = () => {
                   <div className="profile-name">
                     <EachDetail
                       icon={FirstNameIcon}
-                      label="First name"
-                      value="Ronald"
+                      label="First Name"
+                      value={firstName}
                     />
                     <EachDetail
                       icon={LastNameIcon}
-                      label="LastName"
-                      value="Cooper"
+                      label="Last Name"
+                      value={lastName}
                     />
                     <EachDetail
                       icon={EmailIcon}
                       label="Email ID"
-                      value="Rronaldcooper@mail.com"
+                      value={email}
                     />
                   </div>
                 </div>
@@ -44,8 +52,8 @@ const Profile = () => {
                   <div className="profile-name">
                     <EachDetail
                       icon={CallIcon}
-                      key="Phone number"
-                      value="(055)353-9638"
+                      label="Phone number"
+                      value={phoneNumber}
                     />
                   </div>
                 </div>
