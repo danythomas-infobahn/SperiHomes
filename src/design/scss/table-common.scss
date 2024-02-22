@@ -1,4 +1,4 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 $table-bg-odd: #f8f9fc;
 $table-bg-even: #fff;
@@ -52,16 +52,32 @@ line-height: 22px;
     }
     .search-group{
         position: relative;
+        .input-group{
+ 
+            border: 1px solid #CCCCCC;
+            border-radius: 8px;
+        }
+        .input-group-text{
+            border: none;
+            background-color: transparent;
+        }
         input{
-            padding:10px 18px 11px 18px;
+            padding:10px 0px 11px 0px;
             position: relative;
-            width: 338px;
+           
+            width: 289px;
+            border: none;
+            &:focus{
+                border: none;
+                outline: none !important;
+                box-shadow: none;
+            }
             &::-webkit-input-placeholder {
                 padding-left: 20px;
                 font-size: 17px;
                 line-height: 24px;
                 letter-spacing: 0px;
-                color: #767B82;
+                color: #767B82 !important;
 
                 @media($sm-1679){
                     font-size: 15px;
@@ -75,7 +91,7 @@ line-height: 22px;
             }
 
             &::placeholder{
-                padding-left: 20px;
+                padding-left: 0px;
             }
         }
         .serach-icon{
@@ -292,3 +308,33 @@ line-height: 22px;
     
 
 }
+
+.prospect-table{
+    .table {
+       
+        th{
+            text-align:left;
+            padding: 18px 60px;
+            @media($sm-1679){
+                padding: 18px 55px;  
+            }
+            @media($sm-1481){
+                padding: 18px 50px;  
+            }
+        }
+
+        td {
+         text-align: left;
+         padding: 18px 60px;
+         @media($sm-1679){
+            padding: 18px 55px;  
+        }
+        @media($sm-1481){
+            padding: 18px 50px;  
+        }
+        @media($sm-1281){
+            padding: 18px 30px;  
+        }
+        }
+    }
+    }

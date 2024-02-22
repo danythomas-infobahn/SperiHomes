@@ -21,7 +21,10 @@ export const RenderAction = ({ onEditClick, row }) => {
 export const RenderName = ({ row }) => {
   return (
     <>
-      <span className="name-letter bg-ltr">JD</span>
+      <span className="name-letter bg-ltr">
+        {row?.firstName?.slice(0, 1)}
+        {row?.lastName?.slice(0, 1)}
+      </span>
       {row?.firstName}&nbsp;
       {row?.lastName}
     </>

@@ -42,8 +42,8 @@ const router = createBrowserRouter([
                 element: <Worker />,
               },
               {
-                path: '/workers-types',
-                id: 'workers-types',
+                path: '/workers-type',
+                id: 'workers-type',
                 element: <WorkerTypes />,
               },
               {

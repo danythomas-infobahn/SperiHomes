@@ -74,23 +74,25 @@ function CommonHeader({
           <form action="#" className="right-sec">
             {!hideSearch && (
               <div className="search-group mx-2">
-                <input
-                  value={searchValue}
-                  onChange={({ target: { value } }) => {
-                    setSearchValue(value.trimStart());
-                    clearTimeout(timer);
-                    const timerSet = setTimeout(() => {
-                      setSearch(value?.trimStart());
-                    }, 500);
-                    setTimer(timerSet);
-                  }}
-                  type="text"
-                  className="form-control"
-                  placeholder={searchPlaceHolder || 'Search'}
-                />
-                <span className="serach-icon">
-                  <img src={search} alt="sch" />
-                </span>
+                <div className="input-group">
+                  <span className="input-group-text">
+                    <img src={search} alt="sch" />
+                  </span>
+                  <input
+                    value={searchValue}
+                    onChange={({ target: { value } }) => {
+                      setSearchValue(value.trimStart());
+                      clearTimeout(timer);
+                      const timerSet = setTimeout(() => {
+                        setSearch(value?.trimStart());
+                      }, 500);
+                      setTimer(timerSet);
+                    }}
+                    type="text"
+                    className="form-control"
+                    placeholder={searchPlaceHolder || 'Search...'}
+                  />
+                </div>
               </div>
             )}
             {showFilter && (

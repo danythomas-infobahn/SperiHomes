@@ -7,7 +7,7 @@ import { formConfig } from './formConfig.js';
 import { RenderAction } from './RenderCells.jsx';
 import useWorkerTypeReducer from '../../store/WorkerTypeReducer.js';
 
-const WorkerTypeTypes = () => {
+const WorkerTypes = () => {
   const {
     WorkerTypes,
     createWorkerType,
@@ -101,4 +101,4 @@ const WorkerTypeTypes = () => {
   );
 };
 
-export default WorkerTypeTypes;
+export default WorkerTypes;

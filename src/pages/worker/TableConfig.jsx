@@ -11,7 +11,7 @@ export const cols = [
   },
   {
     name: 'Category',
-    selector: 'category',
+    selector: 'workerTypeName',
     tableClasses: 'table-striped',
     contentClass: 'table-content',
     thclass: 'tb-head',

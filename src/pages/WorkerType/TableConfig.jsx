@@ -1,3 +1,11 @@
+import moment from 'moment';
+
+export const DateFormat = ({ row, index, selector }) => {
+  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
+
+  return formattedDate;
+};
+
 export const cols = [
   {
     name: 'Worker Type',
@@ -12,10 +20,11 @@ export const cols = [
     tableClasses: 'table-striped',
     contentClass: 'table-content',
     thclass: 'tb-head',
+    cell: DateFormat,
   },
   {
     name: 'Worker Count',
-    selector: 'workerCount',
+    selector: 'workersCount',
     tableClasses: 'table-striped',
     contentClass: 'table-content',
     thclass: 'tb-head',

@@ -6,6 +6,8 @@ import { cols } from './TableConfig';
 import { formConfig } from './formConfig.js';
 import { RenderAction } from './RenderCells.jsx';
 import useWorkerReducer from '../../store/WorkerReducer.js';
+import '../../design/scss/employee.scss';
+import useWorkerTypeReducer from '../../store/WorkerTypeReducer.js';
 
 const Worker = () => {
   const {
@@ -17,6 +19,7 @@ const Worker = () => {
     isLoading,
     // workerCount,
   } = useWorkerReducer((state) => state);
+  const { getWorkerType, WorkerTypes } = useWorkerTypeReducer((state) => state);
 
   const [params, setParams] = useState({
     page: 1,
@@ -29,6 +32,7 @@ const Worker = () => {
 
   useEffect(() => {
     getWorkers({ params });
+    getWorkerType({});
   }, [params]);
 
   const handlePatch = ({ id, value }) => {
@@ -73,7 +77,14 @@ const Worker = () => {
           <AddEditModal
             ModalHeading="Create Worker"
             show={showAddModal}
-            formConfig={formConfig}
+            formConfig={formConfig?.map((e) => {
+              if (e.label === 'Type')
+                e.options = WorkerTypes?.map((f) => ({
+                  label: f.name,
+                  value: f._id,
+                }));
+              return e;
+            })}
             handlePost={handlePost}
             handlePatch={handlePatch}
             editData={editData}

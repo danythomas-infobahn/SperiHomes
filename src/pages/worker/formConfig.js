@@ -18,14 +18,8 @@ export const formConfig = [
     },
   },
   {
-    label: 'Catagory',
-    key: 'catagory',
-    options: [
-      { value: '', key: 'Select Catagory' },
-      { value: 'Dummy1', key: 'Dummy1' },
-      { value: 'Dummy2', key: 'Dummy2' },
-      { value: 'Dummy3', key: 'Dummy3' },
-    ],
+    label: 'Type',
+    key: 'workerTypeId',
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) return isEmpty(value, label);
       return false;
@@ -54,14 +48,6 @@ export const formConfig = [
       if (!validatePhone(value)) {
         return `Enter a valid ${label}`;
       }
-      return false;
-    },
-  },
-  {
-    label: 'Dummy',
-    key: 'Dummy',
-    handleValidation: (value, label) => {
-      if (isEmpty(value, label)) return isEmpty(value, label);
       return false;
     },
   },

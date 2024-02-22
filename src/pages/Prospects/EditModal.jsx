@@ -13,7 +13,7 @@ const RenderModalBody = ({
       <div className="modal-body">
         <div className="lead-form">
           <form onSubmit={handleSubmit}>
-            <div className="mb-3">
+            <div className="mb-5">
               <div className="permInputs row ">
                 <div className="col">
                   <div className="form-floating desig-inp">
@@ -59,7 +59,7 @@ const RenderModalBody = ({
                 </div>
               </div>
             </div>
-            <div className="mb-3">
+            <div className="mb-5">
               <div className="permInputs row ">
                 <div className="col">
                   <div className="form-floating desig-inp">
