@@ -21,7 +21,7 @@ line-height: 22px;
 @media($sm-1481){
     font-size: 12px;
     line-height: 20px;   
-}
+} 
 
 }
 .prospect{
@@ -29,7 +29,19 @@ line-height: 22px;
     justify-content: space-between;
     align-items: center;
     padding: 25px 10px;
-
+    @media($sm-1199){
+        flex-direction: column;
+    }
+    .col-lg-2{
+        @media($sm-1199){
+            width: 100%;
+        }
+    }
+    .col-lg-10{
+        @media($sm-1199){
+            width: 100%;
+        }
+    }
     .heading{
         color: #226166;
         font: normal normal 600 24px/34px Poppins;
@@ -49,9 +61,39 @@ line-height: 22px;
         display: flex;
         justify-content: end;
         align-items: center;
+        .filter-items {
+            display: flex;
+        }
+       
+        @media($sm-991){
+            flex-wrap: wrap;
+            justify-content: start;
+        }
+        .create-btn , .filter{
+            .btn-common{
+                span{
+
+                    @media($sm-1281){
+                        &:last-child{
+                            display: none;
+                        }
+                    }
+                   
+                }
+            }
+        }
+       
+    }
+    .mx-2{
+        margin-left: 0px !important;
     }
     .search-group{
         position: relative;
+        @media($sm-1199){
+            width: 100%; 
+            margin: 20px 0px;
+        }
+       
         .input-group{
  
             border: 1px solid #CCCCCC;
@@ -67,6 +109,9 @@ line-height: 22px;
            
             width: 289px;
             border: none;
+            @media($sm-991){
+                width: unset;
+            }
             &:focus{
                 border: none;
                 outline: none !important;
@@ -79,14 +124,10 @@ line-height: 22px;
                 letter-spacing: 0px;
                 color: #767B82 !important;
 
-                @media($sm-1679){
-                    font-size: 15px;
-                    line-height: 22px;
-                }
-                @media($sm-1481){
+              
                     font-size: 13px;
                     line-height: 20px;   
-                }
+                
                
             }
 
@@ -121,20 +162,9 @@ line-height: 22px;
     border: 1px solid #DBE7E8;
     border-radius: 8px;
     display: flex;
-    font-size: 17px;
-    line-height: 20px;
-    @media($sm-1679){
-        font-size: 15px;
-        line-height: 24px;
-    }
-    @media($sm-1481){
-        font-size: 13px;
-        line-height: 20px;   
-    }
-    @media($sm-1281){
-        font-size: 12px;
-        line-height: 20px;   
-    }
+    font-size: 13px;
+    line-height: 20px;  
+ 
 
     letter-spacing: 0px;
     color: #767B82;
@@ -149,12 +179,18 @@ line-height: 22px;
 .custom-container{
     max-width: 1600px;
 }
+
 .table {
   width: 100%;
   border-collapse: collapse;
   border-radius: 0.5rem;
   overflow: hidden;
   margin-top: 0px;
+
+  @media($sm-1199){
+    width: 1200px;
+    overflow: scroll;
+  }
   th,
   td {
     padding: 18px;
@@ -167,15 +203,15 @@ line-height: 22px;
         padding: 18px 10px;
     }
     border-bottom: none;
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 12px;
+    line-height: 18px;
     @media($sm-1679){
-        font-size: 14px;
-        line-height: 24px;
+        // font-size: 14px;
+        // line-height: 24px;
     }
     @media($sm-1481){
-        font-size: 12px;
-        line-height: 18px;   
+        // font-size: 12px;
+        // line-height: 18px;   
     }
     letter-spacing: 0.06px;
     color: #646464;
@@ -187,7 +223,13 @@ line-height: 22px;
         color:#2D8F98 ;
     }
     .actions{
-      
+        .btn{
+            padding: 0;
+            margin-right: 13px;
+            &:last-child{
+                margin-right: 0;
+            }
+        }
         span{
             margin-right: 10px;
             &:last-child{
@@ -254,7 +296,9 @@ line-height: 22px;
     align-items: center;
     background-color: $table-bg-odd;
     padding: 10px 10px;
-
+    @media($sm-767){
+        flex-direction: column;
+    }
     .result-txt{
         letter-spacing: 0.05px;
         color: #646464;
@@ -314,34 +358,54 @@ line-height: 22px;
        
         th{
             text-align:left;
-            padding: 18px 60px;
+            padding: 23px 60px 18px 60px;
             @media($sm-1679){
-                padding: 18px 55px;  
-            }
-            @media($sm-1481){
-                padding: 18px 50px;  
-            }
+               padding: 23px 55px 18px 55px;  
+           }
+           @media($sm-1481){
+               padding: 23px 50px 18px 50px;  
+           }
+           @media($sm-1281){
+               padding: 23px 30px 18px 30px;  
+           }
         }
 
         td {
          text-align: left;
-         padding: 18px 60px;
+         padding: 23px 40px 18px 40px;  
          @media($sm-1679){
-            padding: 18px 55px;  
+            padding: 23px 40px 18px 40px;   
         }
         @media($sm-1481){
-            padding: 18px 50px;  
+            padding: 23px 40px 18px 40px;   
+        }
+        @media($sm-1367){
+            padding: 23px 40px 18px 40px;  
         }
         @media($sm-1281){
-            padding: 18px 30px;  
+            padding: 23px 30px 18px 30px;  
         }
         }
     }
     }
 
-    .employee-modal{
-        .profile-img{
-            width: 100%;
-            height: 100%;
+    .import{
+        .btn-common{
+            background: transparent linear-gradient(180deg, #EFF6F7 0%, #F8F9FC 100%) 0% 0% no-repeat padding-box;
+            border: 1px solid #DBE7E8;
         }
     }
+
+    .export{
+        .btn-common{
+            background: #D6F0F0 0% 0% no-repeat padding-box;
+border: 1px solid #DBE7E8;
+        }
+    }
+.employee-modal{
+    .profile-img{
+        width: 100%;
+        height: 100%;
+    }
+}
+   
