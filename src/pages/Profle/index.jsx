@@ -1,0 +1,69 @@
+import '../../design/scss/profile.scss';
+import FirstNameIcon from '../../assets/images/first_name.svg';
+import LastNameIcon from '../../assets/images/last_name.svg';
+import EmailIcon from '../../assets/images/email_id.svg';
+import CallIcon from '../../assets/images/call.svg';
+import EditIcon from '../../assets/images/edit1.svg';
+import EachDetail from './EachDetail';
+import DummyPic from '../../assets/images/Profile-pic.png';
+
+const Profile = () => {
+  return (
+    <div className="page-body">
+      <div className="container-fluid">
+        <div className="row">
+          <div className="profile-sec">
+            <div className="top-head">Profile</div>
+            <div className="profile-inner">
+              <div className="col-md-2">
+                <div className="profile-img ">
+                  <img src={DummyPic} alt="profile-pic" />
+                </div>
+              </div>
+              <div className="profile-details col-md-9">
+                <div className="row">
+                  <div className="profile-name">
+                    <EachDetail
+                      icon={FirstNameIcon}
+                      label="First name"
+                      value="Ronald"
+                    />
+                    <EachDetail
+                      icon={LastNameIcon}
+                      label="LastName"
+                      value="Cooper"
+                    />
+                    <EachDetail
+                      icon={EmailIcon}
+                      label="Email ID"
+                      value="Rronaldcooper@mail.com"
+                    />
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="profile-name">
+                    <EachDetail
+                      icon={CallIcon}
+                      key="Phone number"
+                      value="(055)353-9638"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="edit-sec col-md-1">
+                <div className="btn-common edit-btn">
+                  <span>
+                    <img src={EditIcon} alt="edit" />
+                  </span>
+                  <span>Edit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Profile;
