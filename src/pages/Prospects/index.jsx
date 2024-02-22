@@ -25,7 +25,7 @@ const Prospects = () => {
 
   const { showAddModal } = State;
 
-  const renderName = (row) => {
+  const renderName = ({ row }) => {
     return (
       <>
         <span className="name-letter bg-ltr">JD</span>
@@ -49,7 +49,7 @@ const Prospects = () => {
       </div>
     );
   };
-  let cols = [
+  const cols = [
     {
       name: 'Lead Name',
       selector: 'name',
@@ -116,7 +116,7 @@ const Prospects = () => {
           />
 
           <CustomTable
-            Sl={true}
+            Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}
             tableClasses="px-start"
             count={20}
