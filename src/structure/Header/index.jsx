@@ -1,3 +1,4 @@
+import { Link, NavLink } from 'react-router-dom';
 import '../../design/scss/header.scss';
 import message from '../../assets/images/message.svg';
 import noti from '../../assets/images/notification.svg';
@@ -6,7 +7,6 @@ import profile from '../../assets/images/Profile_view.svg';
 import changePass from '../../assets/images/change-password.svg';
 import signOut from '../../assets/images/Sign_out.svg';
 import modalsignout from '../../assets/images/signout.svg';
-import { Link } from 'react-router-dom';
 import useAuthReducer from '../../store/AuthReducer';
 
 function Header() {
@@ -14,16 +14,16 @@ function Header() {
   return (
     <div className="container-fluid">
       <div className="row align-items-center">
-        <div className="col-md-2"></div>
+        <div className="col-md-2" />
         <div className="col-md-10 actn-col">
           <ul className="navbar-nav">
             <li className="nav-item">
-              <a className="nav-link user-drop" href="#" role="button">
+              <a className="nav-link user-drop" href="# " role="button">
                 <img src={noti} alt="notification" />
               </a>
             </li>
             <li className="nav-item">
-              <a className="nav-link user-drop" href="#" role="button">
+              <a className="nav-link user-drop" href="# " role="button">
                 <img src={message} alt="msg" />
               </a>
             </li>
@@ -33,7 +33,7 @@ function Header() {
               </div>
               <a
                 className="nav-link dropdown-toggle"
-                href="#"
+                href="# "
                 role="button"
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
@@ -45,12 +45,17 @@ function Header() {
               </a>
               <ul className="dropdown-menu">
                 <li>
-                  <div className="dropdown-item">
-                    <span className="img">
-                      <img src={profile} alt="profile" />
-                    </span>
-                    <span className="name">My Profile</span>
-                  </div>
+                  <NavLink
+                    to="/userprofile"
+                    style={{ all: 'unset', cursor: 'pointer' }}
+                  >
+                    <div className="dropdown-item">
+                      <span className="img">
+                        <img src={profile} alt="profile" />
+                      </span>
+                      <span className="name">My Profile</span>
+                    </div>
+                  </NavLink>
                 </li>
                 <li className="mob-only-items">
                   <hr className="dropdown-divider" />
@@ -69,7 +74,7 @@ function Header() {
                 <li className="mob-only-items">
                   <a
                     className="dropdown-toggle1 dropdown-item"
-                    href="#"
+                    href="# "
                     id="logoutDropdown"
                     role="button"
                     data-bs-toggle="modal"
@@ -90,7 +95,7 @@ function Header() {
         <div
           className="modal change-pass fade employee-modal"
           id="logoutModal"
-          tabindex="-1"
+          tabIndex="-1"
           aria-labelledby="logoutModalLabel"
           aria-hidden="true"
         >
@@ -102,7 +107,7 @@ function Header() {
                   className="btn-close"
                   data-bs-dismiss="modal"
                   aria-label="Close"
-                ></button>
+                />
               </div>
               <div className="modal-body">
                 <div className="profile-img">
