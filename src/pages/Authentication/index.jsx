@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import '../../design/scss/login.scss';
-import { SperiLogo, GoogleIcon, SperiLogoDark, EyeIcon } from './svgIcons';
+import {
+  SperiLogo,
+  GoogleIcon,
+  SperiLogoDark,
+  EyeCloseIcon,
+  EyeOpenIcon,
+} from './svgIcons';
 import useAlertReducer from '../../store/AlertReducer';
 import useAuthReducer from '../../store/AuthReducer';
 
@@ -93,7 +99,11 @@ const Login = () => {
                   type="button"
                   className="eye-icon"
                 >
-                  <EyeIcon />
+                  {!togglePasswordVisibility ? (
+                    <EyeCloseIcon />
+                  ) : (
+                    <EyeOpenIcon />
+                  )}
                 </button>
               </div>
               <a href="# " className="forgotpw mb-5">
