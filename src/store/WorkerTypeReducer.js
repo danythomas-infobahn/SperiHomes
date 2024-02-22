@@ -59,13 +59,14 @@ const useWorkerTypeReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  deleteWorkerType: async ({ id }) => {
+  deleteWorkerType: async ({ id, cb }) => {
     try {
       set({ addEditLoader: true });
       const { data } = await WorkerTypeservice.deleteWorkerType(id);
       set({ successMessage: data.message, addEditLoader: false });
       const { success } = useAlertReducer.getState();
       success(data && data.message);
+      cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({

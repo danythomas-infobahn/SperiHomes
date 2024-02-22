@@ -15,7 +15,7 @@ const Worker = () => {
   const {
     Workers,
     createWorker,
-    // deleteWorker,
+    deleteWorker,
     editWorker,
     getWorkers,
     isLoading,
@@ -43,7 +43,12 @@ const Worker = () => {
   }, [params]);
 
   const closeModal = () => {
-    setState({ ...State, showAddModal: false, editData: null });
+    setState({
+      ...State,
+      showAddModal: false,
+      editData: null,
+      selectedIdForDelete: null,
+    });
   };
 
   const actionCallback = () => {
@@ -63,7 +68,7 @@ const Worker = () => {
     setState({ ...State, selectedIdForDelete: null });
 
   const confirmDelete = () => {
-    console.log(selectedIdForDelete);
+    deleteWorker({ id: selectedIdForDelete, cb: actionCallback });
   };
 
   const columnConfig = [
@@ -89,6 +94,7 @@ const Worker = () => {
         show={selectedIdForDelete}
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}
+        isLoading={addEditLoader}
         deleteText="Are you sure you want to delete this worker?"
       />
       <div className="page-body">
@@ -99,9 +105,7 @@ const Worker = () => {
               isAddEnabled
               addModalLabel="Add Worker"
               setSearch={(e) => setParams({ ...params, searchTerm: e })}
-              // showFilter
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
-              // showExport
               exportTitle="Export"
               exportLoader={false}
             />

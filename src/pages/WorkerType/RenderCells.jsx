@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
-import trash from '../../assets/images/delete.svg';
+// import trash from '../../assets/images/delete.svg';
 
 export const RenderAction = ({ onEditClick, row }) => {
   return (
@@ -12,9 +12,9 @@ export const RenderAction = ({ onEditClick, row }) => {
       <span type="button" onClick={() => onEditClick(row)} className="edit">
         <img src={edit} alt="edit" />
       </span>
-      <span type="button" className="delete">
+      {/* <span type="button" onClick={() => onDeleteClick(row)} className="delete">
         <img src={trash} alt="delete" />
-      </span>
+      </span> */}
     </div>
   );
 };

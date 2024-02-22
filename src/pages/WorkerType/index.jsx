@@ -12,7 +12,6 @@ const WorkerTypes = () => {
   const {
     WorkerTypes,
     createWorkerType,
-    // deleteWorkerType,
     editWorkerType,
     getWorkerType,
     isLoading,
@@ -48,7 +47,8 @@ const WorkerTypes = () => {
 
   const handlePost = ({ value }) => {
     createWorkerType({
-      formData: { ...value, isVisible: true, cb: actionCallback },
+      formData: { ...value, isVisible: true },
+      cb: actionCallback,
     });
   };
 
@@ -63,6 +63,7 @@ const WorkerTypes = () => {
       onEditClick: (row) => {
         setState({ ...State, editData: row, showAddModal: true });
       },
+
       cell: RenderAction,
     },
   ];
@@ -76,9 +77,7 @@ const WorkerTypes = () => {
             isAddEnabled
             addModalLabel="Add WorkerType"
             setSearch={(e) => setParams({ ...params, searchTerm: e })}
-            // showFilter
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
-            // showExport
             exportTitle="Export"
             exportLoader={false}
           />
