@@ -30,6 +30,7 @@ const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
         className="save btn-common green-btn"
         data-bs-dismiss="modal"
         onClick={handleSubmit}
+        disabled={isLoading}
       >
         {isLoading ? (
           <div className="spinner-border spinner-border-sm" role="status">
@@ -146,56 +147,59 @@ const RenderModalBody = ({
               <div className="permInputs row ">
                 {fieldArray
                   ?.filter((e) => e !== undefined)
-                  ?.map(({ key, label, options, ...rest }) => (
-                    <>
-                      <div className="col">
-                        {options && (
-                          <select
-                            className="form-control"
-                            onChange={({ target: { value } }) => {
-                              handleChange(value, key);
-                            }}
-                            value={Data[key]?.value}
-                            {...rest}
-                          >
-                            <option value="">Select type</option>
-                            {options?.map(({ label, value }) => (
-                              <option value={value}>{label}</option>
-                            ))}
-                          </select>
-                        )}
-                        <div className="form-floating desig-inp">
-                          {!options && (
-                            <>
-                              <input
-                                type="text"
-                                className="form-control"
-                                id="floatingName"
-                                placeholder="Ronald"
-                                onChange={({ target: { value } }) =>
-                                  handleChange(value, key)
-                                }
-                                value={Data[key]?.value}
-                                {...rest}
-                              />
-                              <label htmlFor="floatingInput">
-                                {label}
-                                <span>*</span>
-                              </label>
-                            </>
+                  ?.map(
+                    ({ key, label, options, isDisabledOnEdit, ...rest }) => (
+                      <>
+                        <div className="col">
+                          {options && (
+                            <select
+                              className="form-control"
+                              onChange={({ target: { value } }) => {
+                                handleChange(value, key);
+                              }}
+                              value={Data[key]?.value}
+                              {...rest}
+                            >
+                              <option value="">Select type</option>
+                              {options?.map(({ label, value }) => (
+                                <option value={value}>{label}</option>
+                              ))}
+                            </select>
+                          )}
+                          <div className="form-floating desig-inp">
+                            {!options && (
+                              <>
+                                <input
+                                  type="text"
+                                  className="form-control"
+                                  id="floatingName"
+                                  placeholder="Ronald"
+                                  onChange={({ target: { value } }) =>
+                                    handleChange(value, key)
+                                  }
+                                  value={Data[key]?.value}
+                                  disabled={editData && isDisabledOnEdit}
+                                  {...rest}
+                                />
+                                <label htmlFor="floatingInput">
+                                  {label}
+                                  <span>*</span>
+                                </label>
+                              </>
+                            )}
+                          </div>
+
+                          {Data?.[key]?.error && (
+                            <span className="error text-danger">
+                              {Data?.[key]?.error}
+                            </span>
                           )}
                         </div>
-
-                        {Data?.[key]?.error && (
-                          <span className="error text-danger">
-                            {Data?.[key]?.error}
-                          </span>
-                        )}
-                      </div>
-                      {fieldArray?.filter((e) => e !== undefined)?.length <=
-                        1 && <div className="col" />}
-                    </>
-                  ))}
+                        {fieldArray?.filter((e) => e !== undefined)?.length <=
+                          1 && <div className="col" />}
+                      </>
+                    ),
+                  )}
               </div>
             </div>
           ))}

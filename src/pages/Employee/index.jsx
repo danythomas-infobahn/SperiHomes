@@ -22,18 +22,21 @@ const Employee = () => {
     selectedIdForDelete: null,
   });
 
-  const fetchEmployee = useEmployeeReducer((state) => state.fetchEmployee);
-  const employees = useEmployeeReducer((state) => state.employees);
-  const addEmployee = useEmployeeReducer((state) => state.addEmployee);
-  const updateEmployee = useEmployeeReducer((state) => state.updateEmployee);
-  const deleteEmployee = useEmployeeReducer((state) => state.deleteEmployee);
-  const isBeingUpdated = useEmployeeReducer((state) => state.isBeingUpdated);
+  const {
+    fetchEmployee,
+    employees,
+    addEmployee,
+    updateEmployee,
+    deleteEmployee,
+    isBeingUpdated,
+    totalEmployeeCount,
+  } = useEmployeeReducer((state) => state);
 
   const { showAddModal, editData, selectedIdForDelete } = state;
 
   useEffect(() => {
-    fetchEmployee();
-  }, []);
+    fetchEmployee({ params });
+  }, [params]);
 
   const cols = [
     {
@@ -82,7 +85,7 @@ const Employee = () => {
       formData: value,
       cb: () => {
         setState({ ...state, editData: null, showAddModal: false });
-        fetchEmployee();
+        fetchEmployee({ params });
       },
     });
   };
@@ -92,7 +95,7 @@ const Employee = () => {
       formData: value,
       cb: () => {
         setState({ ...state, showAddModal: false });
-        fetchEmployee();
+        fetchEmployee({ params });
       },
     });
   };
@@ -105,7 +108,7 @@ const Employee = () => {
       id: selectedIdForDelete,
       cb: () => {
         closeDeleteModal();
-        fetchEmployee();
+        fetchEmployee({ params });
       },
     });
   };
@@ -126,7 +129,9 @@ const Employee = () => {
               tableTitle="Employee List"
               isAddEnabled
               addModalLabel="Add Employee"
-              setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
+              setSearch={(e) =>
+                setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
+              }
               onAddModalClick={() => setState({ ...state, showAddModal: true })}
               exportTitle="Export"
               exportLoader={false}
@@ -141,13 +146,14 @@ const Employee = () => {
                 setState({ ...state, showAddModal: false, editData: null })
               }
               isLoading={isBeingUpdated}
+              ModalHeading={`${editData ? 'Update' : 'Create'} Employee`}
             />
 
             <CustomTable
               Sl
               pagination={{ currentPage: params?.page, limit: params?.limit }}
               tableClasses="px-start"
-              count={20}
+              count={totalEmployeeCount ?? 10}
               columns={cols}
               isLoading={false}
               data={employees ?? []}

@@ -20,6 +20,7 @@ export const formConfig = [
   {
     label: 'Email',
     key: 'email',
+    isDisabledOnEdit: true,
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) {
         return isEmpty(value, label);

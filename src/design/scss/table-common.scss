@@ -1,4 +1,4 @@
-@import "partials/partials";
+@import "./partials/partials";
 
 $table-bg-odd: #f8f9fc;
 $table-bg-even: #fff;
@@ -196,7 +196,7 @@ line-height: 22px;
     padding: 18px;
     @media($sm-1679)
     {
-        padding: 18px 10px;
+        padding: 18px 20px;
     }
     @media($sm-1481)
     {
@@ -358,16 +358,19 @@ line-height: 22px;
        
         th{
             text-align:left;
-            padding: 23px 40px 18px 40px;
-            @media($sm-1679){
-                padding: 23px 40px 18px 40px; 
-           }
-           @media($sm-1481){
-            padding: 23px 40px 18px 40px; 
-           }
-           @media($sm-1281){
-            padding: 23px 40px 18px 40px;
-           }
+            padding: 23px 40px 18px 40px;  
+         @media($sm-1679){
+            padding: 23px 40px 18px 40px;   
+        }
+        @media($sm-1481){
+            padding: 23px 40px 18px 40px;  
+        }
+        @media($sm-1367){
+            padding: 23px 40px 18px 40px;   
+        }
+        @media($sm-1281){
+            padding: 23px 20px 18px 20px;  
+        }
         }
 
         td {
@@ -377,13 +380,13 @@ line-height: 22px;
             padding: 23px 40px 18px 40px;   
         }
         @media($sm-1481){
-            padding: 23px 40px 18px 40px;   
-        }
-        @media($sm-1367){
             padding: 23px 40px 18px 40px;  
         }
+        @media($sm-1367){
+            padding: 23px 40px 18px 40px;   
+        }
         @media($sm-1281){
-            padding: 23px 30px 18px 30px;  
+            padding: 23px 20px 18px 20px;  
         }
         }
     }
