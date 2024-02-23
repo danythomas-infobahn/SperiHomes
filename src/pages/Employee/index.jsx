@@ -126,7 +126,9 @@ const Employee = () => {
               tableTitle="Employee List"
               isAddEnabled
               addModalLabel="Add Employee"
-              setSearch={(e) => setParams({ ...params, searchTerm: e })}
+              setSearch={(e) =>
+                setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
+              }
               onAddModalClick={() => setState({ ...state, showAddModal: true })}
               exportTitle="Export"
               exportLoader={false}
