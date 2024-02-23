@@ -11,4 +11,11 @@ const googleLoginValidate = (idToken, tokenType) =>
 
 const getUserProfile = () => Gateway.get('user/profile');
 
-export default { doLoginValidate, googleLoginValidate, getUserProfile };
+const editUserProfile = (value) => Gateway.patch('user/profile', value);
+
+export default {
+  doLoginValidate,
+  googleLoginValidate,
+  getUserProfile,
+  editUserProfile,
+};

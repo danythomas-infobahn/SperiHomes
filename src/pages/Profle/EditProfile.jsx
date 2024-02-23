@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-
+import { useNavigate, useLocation } from 'react-router-dom';
 import '../../design/scss/profile.scss';
 import UploadIcon from '../../assets/images/upload.svg';
-import EachInputField from './EachInputField';
 import useAuthReducer from '../../store/AuthReducer';
+import AddEditModal from '../../components/CommomForm';
+import { formConfig } from './formConfig';
 
 const EditProfile = () => {
-  const profileData = useAuthReducer((state) => state.profileData);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const { profileData, profileEditLoader, patchUserProfile } = useAuthReducer(
+    (state) => state,
+  );
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -17,22 +21,17 @@ const EditProfile = () => {
     email: '',
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
-
   useEffect(() => {
-    if (profileData) {
-      const {
-        firstName = '',
-        lastName = '',
-        email = '',
-        phoneNumber = '',
-      } = profileData;
-      setFormData({ firstName, lastName, email, phoneNumber });
-    }
+    if (profileData) setFormData(profileData);
   }, [profileData]);
+
+  const closeModal = () => navigate('/userprofile');
+
+  const actionCallback = () => closeModal();
+
+  const handlePatch = ({ value }) => {
+    patchUserProfile({ value, cb: actionCallback });
+  };
 
   return (
     <div className="page-body">
@@ -58,59 +57,16 @@ const EditProfile = () => {
                 </div>
               </div>
               <div className="profile-details col-md-10">
-                <div className="lead-form">
-                  <form action="#">
-                    <div className="mb-5">
-                      <div className="permInputs row ">
-                        <EachInputField
-                          handleChange={handleChange}
-                          label="First Name"
-                          fieldKey="firstName"
-                          value={formData.firstName}
-                        />
-
-                        <EachInputField
-                          handleChange={handleChange}
-                          label="Last Name"
-                          fieldKey="lastName"
-                          value={formData.lastName}
-                        />
-
-                        <EachInputField
-                          handleChange={handleChange}
-                          label="Email ID"
-                          fieldKey="email"
-                          value={formData.email}
-                        />
-                      </div>
-                    </div>
-                    <div className="mb-5">
-                      <div className="permInputs row ">
-                        <EachInputField
-                          handleChange={handleChange}
-                          label="Phone Number"
-                          fieldKey="phoneNumber"
-                          value={formData.phoneNumber}
-                        />
-                      </div>
-                    </div>
-                    <div className="two-btn ">
-                      <button
-                        type="button"
-                        onClick={() => navigate('/userprofile')}
-                        className="btn-common close "
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        className="save btn-common green-btn"
-                      >
-                        Submit
-                      </button>
-                    </div>
-                  </form>
-                </div>
+                <AddEditModal
+                  isLoading={profileEditLoader}
+                  groupInputBy={3}
+                  needModal={false}
+                  show={pathname === '/userprofile-edit'}
+                  formConfig={formConfig}
+                  handlePatch={handlePatch}
+                  editData={formData}
+                  closeModal={closeModal}
+                />
               </div>
             </div>
           </div>

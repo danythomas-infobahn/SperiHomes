@@ -45,6 +45,7 @@ const Profile = () => {
                       value={lastName}
                     />
                     <EachDetail
+                      disabled
                       icon={EmailIcon}
                       label="Email ID"
                       value={email}

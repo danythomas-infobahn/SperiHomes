@@ -20,7 +20,7 @@ const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
       <button
         type="button"
         onClick={closeModal}
-        className="btn-common close "
+        className="btn-common close"
         data-bs-dismiss="modal"
       >
         Close
@@ -51,6 +51,7 @@ const RenderModalBody = ({
   handlePatch,
   isLoading,
   handlePost,
+  groupInputBy,
 }) => {
   const Fields = {};
   formConfig.forEach(({ key }) => {
@@ -63,54 +64,36 @@ const RenderModalBody = ({
     setData(Fields);
   }, [editData]);
 
-  const validate = (field) => {
+  const validate = ({ field, handleValidation }) => {
     let isErrorOccurred = false;
-
     const currentDetails = { ...Data };
-
-    const valueValidation = formConfig
-      ?.find((e) => e?.key === field)
-      ?.handleValidation(
-        currentDetails[field]?.value,
-
-        formConfig.find(({ key }) => key === field)?.label ||
-          field.toLowerCase().charAt(0).toUpperCase() +
-            field.toLowerCase().slice(1),
-      );
-
+    const valueValidation = handleValidation(
+      currentDetails[field]?.value,
+      field,
+    );
     if (valueValidation) {
       currentDetails[field].error = valueValidation;
-
       isErrorOccurred = true;
     } else {
       currentDetails[field].error = '';
     }
-
     setData(currentDetails);
     return isErrorOccurred;
   };
 
   const handleClick = () => {
     let isErrorOccurred;
-
-    formConfig?.forEach(({ key }) => {
-      if (validate(key)) {
-        isErrorOccurred = validate(key);
+    formConfig?.forEach(({ key, handleValidation }) => {
+      if (handleValidation && validate({ field: key, handleValidation })) {
+        isErrorOccurred = validate({ field: key, handleValidation });
       }
     });
-
-    if (isErrorOccurred) {
-      return;
-    }
-
+    if (isErrorOccurred) return;
     let newData = {};
-
     Object.keys(Data)?.map((Key) => {
       newData = { ...newData, [Key]: Data[Key]?.value };
-
       return newData;
     });
-
     if (editData) {
       handlePatch({ id: editData?._id, value: newData });
     } else {
@@ -118,24 +101,19 @@ const RenderModalBody = ({
     }
   };
 
-  const handleChange = (value, field) => {
+  const handleChange = ({ value, key, handleValidation }) => {
     const currentData = { ...Data };
-
-    currentData[field].value = value;
-
-    currentData[field].error = '';
-
-    const isErrorOccurred = validate(field);
-
+    currentData[key].value = value;
+    currentData[key].error = '';
+    const isErrorOccurred = validate({ field: key, handleValidation });
     if (isErrorOccurred) return;
-
     setData(currentData);
   };
 
   const arrayOfArrays = [];
 
-  for (let i = 0; i < formConfig.length; i += 2) {
-    arrayOfArrays.push([formConfig[i], formConfig[i + 1]]);
+  for (let i = 0; i < formConfig.length; i += groupInputBy) {
+    arrayOfArrays.push(formConfig.slice(i, i + groupInputBy));
   }
 
   return (
@@ -145,61 +123,69 @@ const RenderModalBody = ({
           {arrayOfArrays?.map((fieldArray) => (
             <div className="mb-5">
               <div className="permInputs row ">
-                {fieldArray
-                  ?.filter((e) => e !== undefined)
-                  ?.map(
-                    ({ key, label, options, isDisabledOnEdit, ...rest }) => (
-                      <>
-                        <div className="col">
-                          {options && (
-                            <select
-                              className="form-control"
-                              onChange={({ target: { value } }) => {
-                                handleChange(value, key);
-                              }}
-                              value={Data[key]?.value}
-                              {...rest}
-                            >
-                              <option value="">Select type</option>
-                              {options?.map(({ label, value }) => (
-                                <option value={value}>{label}</option>
-                              ))}
-                            </select>
-                          )}
-                          <div className="form-floating desig-inp">
-                            {!options && (
-                              <>
-                                <input
-                                  type="text"
-                                  className="form-control"
-                                  id="floatingName"
-                                  placeholder="Ronald"
-                                  onChange={({ target: { value } }) =>
-                                    handleChange(value, key)
-                                  }
-                                  value={Data[key]?.value}
-                                  disabled={editData && isDisabledOnEdit}
-                                  {...rest}
-                                />
-                                <label htmlFor="floatingInput">
-                                  {label}
-                                  <span>*</span>
-                                </label>
-                              </>
-                            )}
-                          </div>
-
-                          {Data?.[key]?.error && (
-                            <span className="error text-danger">
-                              {Data?.[key]?.error}
-                            </span>
+                {fieldArray?.map(
+                  ({
+                    key,
+                    label,
+                    options,
+                    handleValidation,
+                    isDisabledOnEdit,
+                    ...rest
+                  }) => (
+                    <>
+                      <div className="col">
+                        {options && (
+                          <select
+                            className="form-control"
+                            onChange={({ target: { value } }) => {
+                              handleChange({ value, key, handleValidation });
+                            }}
+                            disabled={editData && isDisabledOnEdit}
+                            value={Data[key]?.value}
+                            {...rest}
+                          >
+                            <option value="">Select type</option>
+                            {options?.map(({ label, value }) => (
+                              <option value={value}>{label}</option>
+                            ))}
+                          </select>
+                        )}
+                        <div className="form-floating desig-inp">
+                          {!options && (
+                            <>
+                              <input
+                                type="text"
+                                className="form-control"
+                                id="floatingName"
+                                placeholder="Ronald"
+                                onChange={({ target: { value } }) =>
+                                  handleChange({ value, key, handleValidation })
+                                }
+                                value={Data[key]?.value}
+                                disabled={editData && isDisabledOnEdit}
+                                {...rest}
+                              />
+                              <label htmlFor="floatingInput">
+                                {label}
+                                <span>*</span>
+                              </label>
+                            </>
                           )}
                         </div>
-                        {fieldArray?.filter((e) => e !== undefined)?.length <=
-                          1 && <div className="col" />}
-                      </>
-                    ),
-                  )}
+
+                        {Data?.[key]?.error && (
+                          <span className="error text-danger">
+                            {Data?.[key]?.error}
+                          </span>
+                        )}
+                      </div>
+                      {fieldArray?.length < groupInputBy &&
+                        Array.from({
+                          length: groupInputBy - fieldArray.length,
+                        }).map(() => <div className="col" />)}
+                    </>
+                  ),
+                )}
               </div>
             </div>
           ))}
@@ -223,8 +209,10 @@ const AddEditModal = ({
   handlePost,
   ModalHeading,
   isLoading,
+  needModal = true,
+  groupInputBy = 2,
 }) => {
-  return (
+  return needModal ? (
     <CustomModal
       show={show}
       closeModal={closeModal}
@@ -240,6 +228,19 @@ const AddEditModal = ({
         />
       }
     />
+  ) : (
+    <>
+      <RenderModalHeader ModalHeading={ModalHeading} />
+      <RenderModalBody
+        formConfig={formConfig}
+        editData={editData}
+        handlePost={handlePost}
+        handlePatch={handlePatch}
+        closeModal={closeModal}
+        isLoading={isLoading}
+        groupInputBy={groupInputBy}
+      />
+    </>
   );
 };
 

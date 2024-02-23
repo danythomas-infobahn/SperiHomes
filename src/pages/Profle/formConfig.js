@@ -1,0 +1,34 @@
+import { isEmpty, validatePhone } from '../../components/Regex';
+
+export const formConfig = [
+  {
+    label: 'First Name',
+    key: 'firstName',
+    handleValidation: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
+  },
+  {
+    label: 'Last Name',
+    key: 'lastName',
+    handleValidation: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
+  },
+  { label: 'Email', key: 'email', isDisabledOnEdit: true },
+  {
+    label: 'Phone',
+    key: 'phoneNumber',
+    handleValidation: (value, label) => {
+      if (isEmpty(value, label)) {
+        return isEmpty(value, label);
+      }
+      if (!validatePhone(value)) {
+        return `Enter a valid ${label}`;
+      }
+      return false;
+    },
+  },
+];

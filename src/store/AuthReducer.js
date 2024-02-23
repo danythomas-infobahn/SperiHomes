@@ -13,6 +13,7 @@ const useAuthReducer = create((set) => ({
   errorMessage: '',
   successMessage: '',
   profileData: null,
+  profileEditLoader: null,
   login: async ({ email, password }) => {
     try {
       set({ isLoginLoading: true });
@@ -75,6 +76,23 @@ const useAuthReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
       removeItem('accessToken');
       removeItem('refreshToken');
+    }
+  },
+
+  patchUserProfile: async ({ value, cb }) => {
+    try {
+      set({ profileEditLoader: true });
+      const { data } = await authService.editUserProfile(value);
+      const profileData = data.data;
+      set({ profileData, profileEditLoader: false });
+      cb && cb();
+    } catch (err) {
+      const { error } = useAlertReducer.getState();
+      set({
+        errorMessage: 'Something went wrong updating user profile',
+        profileEditLoader: false,
+      });
+      error(err?.response?.data?.message ?? err.message);
     }
   },
 }));
