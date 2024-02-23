@@ -30,13 +30,14 @@ export const notify = (message, type, toastPosition, clear) => {
     position: toastPosition
       ? toast.POSITION[toastPosition]
       : toast.POSITION.TOP_RIGHT,
-    autoClose: 1000000,
+    autoClose: 2000,
     pauseOnFocusLoss: true,
     hideProgressBar: false,
     closeOnClick: true,
     pauseOnHover: true,
     draggable: false,
-    toastId: message,
+    toastId: type,
+    className: type,
     progressStyle: { backgroundColor: colors[type] },
     onClose: () => clear(),
   });
