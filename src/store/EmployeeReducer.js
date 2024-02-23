@@ -8,6 +8,7 @@ const useEmployeeReducer = create((set) => ({
   successMessage: '',
   employees: null,
   isBeingUpdated: false,
+  totalEmployeeCount: null,
   addEmployee: async ({ formData, cb }) => {
     try {
       set({ isBeingUpdated: true });
@@ -25,11 +26,15 @@ const useEmployeeReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  fetchEmployee: async () => {
+  fetchEmployee: async ({ params }) => {
     try {
       set({ isLoading: true });
-      const { data } = await employeeService.fetchEmployee();
-      set({ employees: data.data, isLoading: false });
+      const { data } = await employeeService.fetchEmployee({ params });
+      set({
+        employees: data.data.data,
+        totalEmployeeCount: data.data.totalCount,
+        isLoading: false,
+      });
     } catch (error) {
       set({ errorMessage: error.message, isLoading: false });
     }
