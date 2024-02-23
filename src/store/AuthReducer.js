@@ -85,6 +85,8 @@ const useAuthReducer = create((set) => ({
       const { data } = await authService.editUserProfile(value);
       const profileData = data.data;
       set({ profileData, profileEditLoader: false });
+      const { success } = useAlertReducer.getState();
+      success(data && data.message);
       cb && cb();
     } catch (err) {
       const { error } = useAlertReducer.getState();
