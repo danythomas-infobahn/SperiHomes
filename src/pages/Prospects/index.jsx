@@ -125,7 +125,6 @@ const Prospects = () => {
       },
     });
   };
-  console.log('totalProspectCount', totalProspectCount);
 
   return (
     <>
@@ -143,7 +142,9 @@ const Prospects = () => {
               tableTitle="Prospect List"
               isAddEnabled
               addModalLabel="Add Prospect"
-              setSearch={(e) => setParams({ ...params, searchTerm: e })}
+              setSearch={(e) =>
+                setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
+              }
               // showFilter
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               // showExport
