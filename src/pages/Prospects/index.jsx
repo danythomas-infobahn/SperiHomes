@@ -49,6 +49,7 @@ const Prospects = () => {
       selector: 'name',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
+      sort: true,
       thclass: 'tb-head',
       cell: renderName,
     },
@@ -58,6 +59,7 @@ const Prospects = () => {
       selector: 'company',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
+      sort: true,
       thclass: 'tb-head',
     },
     {
@@ -65,6 +67,7 @@ const Prospects = () => {
       selector: 'phoneNumber',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
+      sort: true,
       thclass: 'tb-head',
     },
     {
@@ -73,6 +76,7 @@ const Prospects = () => {
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',
+      sort: true,
     },
 
     {

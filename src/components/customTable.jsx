@@ -7,7 +7,7 @@ import '../design/scss/table-common.scss';
 
 import nextIcon from '../assets/images/right.svg';
 import prevIcon from '../assets/images/left.svg';
-import sort from '../assets/images/sort.svg';
+import sortSvg from '../assets/images/sort.svg';
 
 export default function CustomTable({
   data = [],
@@ -18,6 +18,7 @@ export default function CustomTable({
   isLoading,
   showLoader,
   onView,
+  onSorting,
   Sl,
 }) {
   const [tempCount, setTempCount] = useState(0);
@@ -150,12 +151,14 @@ export default function CustomTable({
           <thead>
             <tr>
               {Sl && <th width="100">Sl.No</th>}
-              {columns?.map(({ thclass, name, thProps }) => (
+              {columns?.map(({ thclass, sort, selector, name, thProps }) => (
                 <th scope="col" key={`head${name}`} {...thProps}>
                   <div className={`${thclass} d-inline`}>{name}</div>
-                  <span className="sort">
-                    <img src={sort} alt="sort" />
-                  </span>
+                  {sort && (
+                    <span className="sort" onClick={() => onSorting(selector)}>
+                      <img src={sortSvg} alt="sort" />
+                    </span>
+                  )}
                 </th>
               ))}
             </tr>
@@ -190,7 +193,7 @@ export default function CustomTable({
                           }}
                         >
                           <div className={contentClass}>
-                            {cell({ row, ...rest })}
+                            {cell({ row, selector, ...rest })}
                           </div>
                         </td>
                       ) : (

@@ -28,14 +28,16 @@ const Worker = () => {
     page: 1,
     limit: 10,
     searchTerm: '',
+    sortBy: 'createdAt',
+    sortOrder: -1,
   });
   const [State, setState] = useState({
     showAddModal: false,
     editData: null,
-    selectedIdForDelete: null,
+    selectedForDelete: null,
   });
 
-  const { showAddModal, editData, selectedIdForDelete } = State;
+  const { showAddModal, editData, selectedForDelete } = State;
 
   useEffect(() => {
     getWorkers({ params });
@@ -47,7 +49,7 @@ const Worker = () => {
       ...State,
       showAddModal: false,
       editData: null,
-      selectedIdForDelete: null,
+      selectedForDelete: null,
     });
   };
 
@@ -65,10 +67,10 @@ const Worker = () => {
   };
 
   const closeDeleteModal = () =>
-    setState({ ...State, selectedIdForDelete: null });
+    setState({ ...State, selectedForDelete: null });
 
   const confirmDelete = () => {
-    deleteWorker({ id: selectedIdForDelete, cb: actionCallback });
+    deleteWorker({ id: selectedForDelete?._id, cb: actionCallback });
   };
 
   const columnConfig = [
@@ -82,8 +84,7 @@ const Worker = () => {
       onEditClick: (row) => {
         setState({ ...State, editData: row, showAddModal: true });
       },
-      onDeleteClick: (row) =>
-        setState({ ...State, selectedIdForDelete: row._id }),
+      onDeleteClick: (row) => setState({ ...State, selectedForDelete: row }),
       cell: RenderAction,
     },
   ];
@@ -91,11 +92,11 @@ const Worker = () => {
   return (
     <>
       <DeleteConfirmationModal
-        show={selectedIdForDelete}
+        show={selectedForDelete}
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}
         isLoading={addEditLoader}
-        deleteText="Are you sure you want to delete this worker?"
+        deleteText={`Are you sure you want to delete this worker ${selectedForDelete?.firstName} ${selectedForDelete?.lastName}?`}
       />
       <div className="page-body">
         <div className="prospect employee">
@@ -140,6 +141,13 @@ const Worker = () => {
                 setParams({ ...params, page: currentPage })
               }
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+              onSorting={(sortBy) =>
+                setParams({
+                  ...params,
+                  sortBy,
+                  sortOrder: params?.sortOrder === -1 ? 1 : -1,
+                })
+              }
             />
           </div>
         </div>

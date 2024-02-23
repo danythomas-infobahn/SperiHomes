@@ -23,6 +23,8 @@ const WorkerTypes = () => {
     page: 1,
     limit: 10,
     searchTerm: '',
+    sortBy: 'createdAt',
+    sortOrder: -1,
   });
   const [State, setState] = useState({ showAddModal: false, editData: null });
 
@@ -105,6 +107,13 @@ const WorkerTypes = () => {
               setParams({ ...params, page: currentPage })
             }
             setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            onSorting={(sortBy) =>
+              setParams({
+                ...params,
+                sortBy,
+                sortOrder: params?.sortOrder === -1 ? 1 : -1,
+              })
+            }
           />
         </div>
       </div>

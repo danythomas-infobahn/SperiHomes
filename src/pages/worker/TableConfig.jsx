@@ -7,6 +7,7 @@ export const cols = [
     tableClasses: 'table-striped',
     contentClass: 'table-content',
     thclass: 'tb-head',
+    sort: true,
     cell: RenderName,
   },
   {
@@ -14,6 +15,7 @@ export const cols = [
     selector: 'workerTypeName',
     tableClasses: 'table-striped',
     contentClass: 'table-content',
+    sort: true,
     thclass: 'tb-head',
   },
   {
@@ -21,6 +23,7 @@ export const cols = [
     selector: 'phoneNumber',
     tableClasses: 'table-striped',
     contentClass: 'table-content',
+    sort: true,
     thclass: 'tb-head',
   },
   {
@@ -28,6 +31,7 @@ export const cols = [
     selector: 'email',
     tableClasses: 'table-striped',
     contentClass: 'table-content',
+    sort: true,
     thclass: 'tb-head',
   },
 ];
