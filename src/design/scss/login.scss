@@ -77,11 +77,11 @@
         background-color: #ffffff;
         border-radius: 56px;
         max-width: 595px;
-        @media($sm-1481){
-            max-width: 580px;
+        @media($sm-1679){
+            max-width: 520px;
         }
         @media($sm-1481){
-            max-width: 560px;
+            max-width: 480px;
         }
         color: #103134;
         position: relative;
@@ -95,10 +95,10 @@
             }
         }
         @media ($sm-1679){
-            padding: 60px 80px;
+            padding: 80px 80px;
         }
         @media ($sm-1481){
-            padding: 50px 60px;
+            padding: 60px 70px;
         }
         @media ($sm-1199){
              margin: auto;
@@ -194,14 +194,14 @@
             background-position: 20px center !important;
             background-size: 20px;
             @media ($sm-1679){
-                padding: 16px 24px;
+                padding: 12px 24px;
                 padding-left: 50px;
                 background-size: 16px !important;
             }
             @media ($sm-1481){
-                padding: 14px 24px;
+                padding: 10px 24px;
                 padding-left: 40px;
-                background-size: 15px !important;
+                background-size: 13px !important;
             }
             &.username{
                 background:  url(../../assets/images/icon-mail.svg) no-repeat;
@@ -214,6 +214,9 @@
             &::placeholder{
                 color: #7AB6BA;
                 font-size: 15px;
+                @media($sm-1679){
+                    font-size: 13px;
+                }
             }
         }
         .btn-login{
@@ -225,6 +228,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            @media($sm-1679){
+                padding: 15px;
+                font-size: 13px;
+            }
             &.btn-outline{
                 border: 1px solid #D3E3F8 !important;
                 color: #35475E;

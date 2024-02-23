@@ -60,7 +60,7 @@ const EditProfile = () => {
               <div className="profile-details col-md-10">
                 <div className="lead-form">
                   <form action="#">
-                    <div className="mb-5">
+                    <div className="mb-sm-2 mb-lg-5">
                       <div className="permInputs row ">
                         <EachInputField
                           handleChange={handleChange}
@@ -84,7 +84,7 @@ const EditProfile = () => {
                         />
                       </div>
                     </div>
-                    <div className="mb-5">
+                    <div className="mb-sm-2 mb-lg-5">
                       <div className="permInputs row ">
                         <EachInputField
                           handleChange={handleChange}
