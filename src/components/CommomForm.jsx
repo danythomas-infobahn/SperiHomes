@@ -225,6 +225,7 @@ const AddEditModal = ({
           handlePatch={handlePatch}
           closeModal={closeModal}
           isLoading={isLoading}
+          groupInputBy={groupInputBy}
         />
       }
     />
