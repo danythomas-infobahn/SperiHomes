@@ -1,4 +1,4 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 .form-floating.form-floating{
     border: 1px solid $borderLight;
@@ -50,4 +50,7 @@
 // }
 .form-control:disabled{
     background-color: transparent !important;
+}
+.form-floating>.form-control:disabled~label::after, .form-floating>:disabled~label::after {
+    background-color: transparent;
 }
