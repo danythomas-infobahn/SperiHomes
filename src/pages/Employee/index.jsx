@@ -138,6 +138,7 @@ const Employee = () => {
                 setState({ ...state, showAddModal: false, editData: null })
               }
               isLoading={isBeingUpdated}
+              ModalHeading={`${editData ? 'Update' : 'Create'} Employee`}
             />
 
             <CustomTable

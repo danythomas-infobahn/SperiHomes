@@ -155,6 +155,7 @@ const Prospects = () => {
               handlePatch={handlePatch}
               closeModal={() => setState({ ...State, showAddModal: false })}
               isLoading={isBeingUpdated}
+              ModalHeading={`${!editData ? 'Add' : 'Update'} Prospect`}
             />
 
             <CustomTable
