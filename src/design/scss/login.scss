@@ -1,7 +1,7 @@
 @import "./partials/partials";
 
 .login-wrp{
-    background: #26696E url(../../assets//images/bg.png) no-repeat center/cover;
+    background: #26696E url(../../assets/images/bg.png) no-repeat center/cover;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -23,7 +23,12 @@
     .login-container{
         max-width: 1560px;
         height: inherit;
-         
+         @media($sm-1679){
+            max-width: 1400px;
+         }
+         @media($sm-1481){
+            max-width: 1200px;
+         }
         align-self: stretch;
         display: flex;
         justify-content: center;
@@ -36,6 +41,23 @@
         flex-direction: column;
         padding-top: 30px;
         padding-bottom: 50px;
+        .logo{
+            max-width: 165px;
+            @media($sm-1679){
+                max-width: 150px;
+            }
+            @media($sm-1481){
+                
+                max-width: 140px;
+            }
+            @media($sm-991){
+                margin: 0 auto;
+                max-width: 140px;
+            }
+            img{
+                max-width: 100%;
+            }
+        }
         
         @media ($sm-1199){
             text-align: center;
@@ -55,13 +77,28 @@
         background-color: #ffffff;
         border-radius: 56px;
         max-width: 595px;
+        @media($sm-1481){
+            max-width: 580px;
+        }
+        @media($sm-1481){
+            max-width: 560px;
+        }
         color: #103134;
         position: relative;
+        &.reset-pw{
+            min-height: calc(100vh - 240px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            .forgotpw{
+                font-style: normal;
+            }
+        }
         @media ($sm-1679){
             padding: 60px 80px;
         }
         @media ($sm-1481){
-            padding: 30px 60px;
+            padding: 50px 60px;
         }
         @media ($sm-1199){
              margin: auto;
@@ -79,15 +116,37 @@
         }
         .logo{
             padding-bottom: 60px;
+        
+                max-width: 165px;
+                @media($sm-1679){
+                    max-width: 150px;
+                }
+                @media($sm-1679){
+                    max-width: 140px;
+                }
+                img{
+                    max-width: 100%;
+                }
+         
         }
         .form-desc{
             margin-bottom: 30px;
+            font-size: 13px;
+            line-height: 22px;
+            color: #103134;
+
         }
     }
 
     .loginTitle{
         font-size: 39px;
         font-weight: bold;
+        @media($sm-1679){
+            font-size: 32px;
+        }
+        @media($sm-1481){
+            font-size: 30px;
+        }
         span{
             font-weight: 400;
             display: block;
@@ -99,6 +158,7 @@
     }
     .form-title{
         font-size: 28px;
+        color: #14454A;
         font-weight: 600;
         @media ($sm-1679){
             font-size: 24px;
@@ -145,21 +205,30 @@
             }
             &.username{
                 background:  url(../../assets/images/icon-mail.svg) no-repeat;
+                background-color: #FCFEFE;
             }
             &.passw{
                 background:  url(../../assets/images/icon-lock.svg) no-repeat;
+                background-color: #FCFEFE;
             }
             &::placeholder{
                 color: #7AB6BA;
+                font-size: 15px;
             }
         }
         .btn-login{
             width: 100%;
+            font-weight: 500;
             padding: 18px;
             border-radius: 16px;
+            font-size: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
+            &.btn-outline{
+                border: 1px solid #D3E3F8 !important;
+                color: #35475E;
+            }
         }
         
     }
@@ -168,6 +237,13 @@
         display: block;
         color: #25666C;
         font-style: italic;
+        font-size: 14px;
+        &.backto{
+            text-decoration: none;
+            .txt{
+                text-decoration: underline;
+            }
+        }
     }
     
 }
