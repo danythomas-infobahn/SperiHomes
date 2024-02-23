@@ -11,7 +11,6 @@ import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 const Prospects = () => {
   const [params, setParams] = useState({
     page: 1,
-    total: 0,
     limit: 10,
     searchTerm: '',
   });
@@ -25,12 +24,15 @@ const Prospects = () => {
   const editProspect = useProspectReducer((state) => state.editProspect);
   const deleteProspect = useProspectReducer((state) => state.deleteProspect);
   const isBeingUpdated = useProspectReducer((state) => state.isBeingUpdated);
+  const totalProspectCount = useProspectReducer(
+    (state) => state.totalProspectCount,
+  );
 
   const prospects = useProspectReducer((state) => state.prospects);
 
   useEffect(() => {
-    getProspects();
-  }, []);
+    getProspects({ params });
+  }, [params]);
 
   const { showAddModal, editData, selectedIdForDelete } = State;
 
@@ -123,6 +125,7 @@ const Prospects = () => {
       },
     });
   };
+  console.log('totalProspectCount', totalProspectCount);
 
   return (
     <>
@@ -140,7 +143,7 @@ const Prospects = () => {
               tableTitle="Prospect List"
               isAddEnabled
               addModalLabel="Add Prospect"
-              setSearchValue={(e) => setParams({ ...params, searchTerm: e })}
+              setSearch={(e) => setParams({ ...params, searchTerm: e })}
               // showFilter
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               // showExport
@@ -162,10 +165,10 @@ const Prospects = () => {
               Sl
               pagination={{ currentPage: params?.page, limit: params?.limit }}
               tableClasses="px-start"
-              count={20}
+              count={totalProspectCount ?? 10}
               columns={cols}
               isLoading={false}
-              data={prospects}
+              data={prospects ?? []}
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
               }

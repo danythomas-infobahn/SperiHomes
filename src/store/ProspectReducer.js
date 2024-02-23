@@ -8,6 +8,7 @@ const useProspectReducer = create((set) => ({
   successMessage: '',
   prospects: null,
   isBeingUpdated: false,
+  totalProspectCount: null,
   createProspect: async ({ formData, cb }) => {
     try {
       set({ isBeingUpdated: true });
@@ -25,11 +26,15 @@ const useProspectReducer = create((set) => ({
       error(err?.response?.data?.message ?? err.message);
     }
   },
-  getProspects: async () => {
+  getProspects: async ({ params }) => {
     try {
       set({ isLoading: true });
-      const { data } = await prospectservice.getProspectValidate();
-      set({ prospects: data.data, isLoading: false });
+      const { data } = await prospectservice.getProspectValidate({ params });
+      set({
+        prospects: data.data,
+        totalProspectCount: data.totalCount,
+        isLoading: false,
+      });
     } catch (error) {
       set({ errorMessage: error.message, isLoading: false });
     }
