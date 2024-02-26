@@ -5,7 +5,7 @@ import CommonHeader from '../../components/CommonHeader';
 import useProspectReducer from '../../store/ProspectReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
-import { RenderAction } from './RenderCells';
+import { RenderAction, RenderName } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Prospects = () => {
@@ -20,6 +20,7 @@ const Prospects = () => {
     selectedIdForDelete: null,
   });
   const getProspects = useProspectReducer((state) => state.getProspects);
+  const isLoading = useProspectReducer((state) => state.isLoading);
   const createProspect = useProspectReducer((state) => state.createProspect);
   const editProspect = useProspectReducer((state) => state.editProspect);
   const deleteProspect = useProspectReducer((state) => state.deleteProspect);
@@ -36,15 +37,6 @@ const Prospects = () => {
 
   const { showAddModal, editData, selectedIdForDelete } = State;
 
-  const renderName = ({ row }) => {
-    return (
-      <>
-        <span className="name-letter bg-ltr">JD</span>
-        {row.name}
-      </>
-    );
-  };
-
   const cols = [
     {
       name: 'Lead Name',
@@ -53,7 +45,7 @@ const Prospects = () => {
       contentClass: 'table-content',
       sort: true,
       thclass: 'tb-head',
-      cell: renderName,
+      cell: RenderName,
     },
     {
       name: 'Company',
@@ -172,7 +164,7 @@ const Prospects = () => {
               tableClasses="px-start"
               count={totalProspectCount ?? 10}
               columns={cols}
-              isLoading={false}
+              isLoading={isLoading}
               data={prospects ?? []}
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
