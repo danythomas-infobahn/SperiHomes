@@ -138,7 +138,7 @@ const RenderModalBody = ({
                         {options && (
                           <Select
                             value={Data[key]?.value}
-                            className="form-control"
+                            className="form-control form-select"
                             onChange={({ target: { value } }) => {
                               handleChange({ value, key, handleValidation });
                             }}
@@ -147,28 +147,26 @@ const RenderModalBody = ({
                             {...rest}
                           />
                         )}
-                        <div className="form-floating desig-inp">
-                          {!options && (
-                            <>
-                              <input
-                                type="text"
-                                className="form-control"
-                                id="floatingName"
-                                placeholder="Ronald"
-                                onChange={({ target: { value } }) =>
-                                  handleChange({ value, key, handleValidation })
-                                }
-                                value={Data[key]?.value}
-                                disabled={editData && isDisabledOnEdit}
-                                {...rest}
-                              />
-                              <label htmlFor="floatingInput">
-                                {label}
-                                <span>*</span>
-                              </label>
-                            </>
-                          )}
-                        </div>
+                        {!options && (
+                          <div className="form-floating desig-inp">
+                            <input
+                              type="text"
+                              className="form-control"
+                              id="floatingName"
+                              placeholder="Ronald"
+                              onChange={({ target: { value } }) =>
+                                handleChange({ value, key, handleValidation })
+                              }
+                              value={Data[key]?.value}
+                              disabled={editData && isDisabledOnEdit}
+                              {...rest}
+                            />
+                            <label htmlFor="floatingInput">
+                              {label}
+                              <span>*</span>
+                            </label>
+                          </div>
+                        )}
 
                         {Data?.[key]?.error && (
                           <span className="error text-danger">
