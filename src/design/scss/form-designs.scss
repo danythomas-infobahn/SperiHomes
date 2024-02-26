@@ -26,11 +26,13 @@
         margin-left: 10px;
         color: $txtColor !important;
         font-size: 13px;
+        z-index: 0;
     }
     & >.form-control-plaintext~label,
     & >.form-control:focus~label,
     & >.form-control:not(:placeholder-shown)~label,
     & >.form-select~label{
+
         top: -10px !important;
         transform: scale(.85) translateY(-0.4rem) translateX(0.15rem) !important;
         height: unset !important;
@@ -53,4 +55,17 @@
 }
 .form-floating>.form-control:disabled~label::after, .form-floating>:disabled~label::after {
     background-color: transparent;
+}
+
+.form-control.form-select {
+    padding: 6px;
+}
+
+.form-select {
+    .css-1u9des2-indicatorSeparator {
+            width: 0 !important;
+        }
+    .css-13cymwt-control {
+        border: none;
+    }
 }
