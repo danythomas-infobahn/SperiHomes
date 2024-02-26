@@ -152,22 +152,22 @@ function CommonHeader({
                 <ul className="dropdown-menu" aria-labelledby="actionDropdown">
                   <li>
                     <a className="dropdown-item" href="#">
-                      Action 1
+                      Export
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      Action 2
+                      import
                     </a>
                   </li>
-                  <li>
+                  {/* <li>
                     <hr className="dropdown-divider" />
-                  </li>
-                  <li>
+                  </li> */}
+                  {/* <li>
                     <a className="dropdown-item" href="#">
                       Another action
                     </a>
-                  </li>
+                  </li> */}
                 </ul>
               </div>
             )}
