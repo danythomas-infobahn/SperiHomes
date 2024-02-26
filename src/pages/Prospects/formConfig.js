@@ -1,4 +1,9 @@
-import { isEmpty, validateEmail, validatePhone } from '../../components/Regex';
+import {
+  isEmpty,
+  validateEmail,
+  validateName,
+  validatePhone,
+} from '../../components/Regex';
 
 export const formConfig = [
   {
@@ -6,16 +11,19 @@ export const formConfig = [
     key: 'name',
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) return isEmpty(value, label);
+      if (!validateName(value)) {
+        return `Enter a valid ${label}`;
+      }
       return false;
     },
   },
   {
     label: 'Company',
     key: 'company',
-    handleValidation: (value, label) => {
-      if (isEmpty(value, label)) return isEmpty(value, label);
-      return false;
-    },
+    // handleValidation: (value, label) => {
+    //   if (isEmpty(value, label)) return isEmpty(value, label);
+    //   return false;
+    // },
   },
   {
     label: 'Email',
@@ -29,6 +37,7 @@ export const formConfig = [
       }
       return false;
     },
+    type: 'email',
   },
   {
     label: 'Phone',
@@ -42,5 +51,6 @@ export const formConfig = [
       }
       return false;
     },
+    type: 'number',
   },
 ];

@@ -65,13 +65,11 @@ const RenderModalBody = ({
     setData(Fields);
   }, [editData]);
 
-  const validate = ({ field, handleValidation }) => {
+  const validate = ({ field, handleValidation, label }) => {
     let isErrorOccurred = false;
     const currentDetails = { ...Data };
-    const valueValidation = handleValidation(
-      currentDetails[field]?.value,
-      field,
-    );
+    const valueValidation =
+      handleValidation && handleValidation(currentDetails[field]?.value, label);
     if (valueValidation) {
       currentDetails[field].error = valueValidation;
       isErrorOccurred = true;
@@ -84,9 +82,12 @@ const RenderModalBody = ({
 
   const handleClick = () => {
     let isErrorOccurred;
-    formConfig?.forEach(({ key, handleValidation }) => {
-      if (handleValidation && validate({ field: key, handleValidation })) {
-        isErrorOccurred = validate({ field: key, handleValidation });
+    formConfig?.forEach(({ key, handleValidation, label }) => {
+      if (
+        handleValidation &&
+        validate({ field: key, handleValidation, label })
+      ) {
+        isErrorOccurred = validate({ field: key, handleValidation, label });
       }
     });
     if (isErrorOccurred) return;
@@ -102,11 +103,11 @@ const RenderModalBody = ({
     }
   };
 
-  const handleChange = ({ value, key, handleValidation }) => {
+  const handleChange = ({ value, key, handleValidation, label }) => {
     const currentData = { ...Data };
     currentData[key].value = value;
     currentData[key].error = '';
-    const isErrorOccurred = validate({ field: key, handleValidation });
+    const isErrorOccurred = validate({ field: key, handleValidation, label });
     if (isErrorOccurred) return;
     setData(currentData);
   };
@@ -131,6 +132,7 @@ const RenderModalBody = ({
                     options,
                     handleValidation,
                     isDisabledOnEdit,
+                    type,
                     ...rest
                   }) => (
                     <>
@@ -148,7 +150,12 @@ const RenderModalBody = ({
                             placeholder="Select"
                             className="form-control form-select"
                             onChange={({ value }) =>
-                              handleChange({ value, key, handleValidation })
+                              handleChange({
+                                value,
+                                key,
+                                handleValidation,
+                                label,
+                              })
                             }
                             disabled={editData && isDisabledOnEdit}
                             options={options}
@@ -158,12 +165,17 @@ const RenderModalBody = ({
                         {!options && (
                           <div className="form-floating desig-inp">
                             <input
-                              type="text"
+                              type={type || 'text'}
                               className="form-control"
                               id="floatingName"
                               placeholder="Ronald"
                               onChange={({ target: { value } }) =>
-                                handleChange({ value, key, handleValidation })
+                                handleChange({
+                                  value,
+                                  key,
+                                  handleValidation,
+                                  label,
+                                })
                               }
                               value={Data[key]?.value}
                               disabled={editData && isDisabledOnEdit}
