@@ -165,7 +165,7 @@ export default function CustomTable({
           </thead>
         )}
         {showLoader && <CustomLoader columns={columns} limit={limit} />}
-        {!isLoading ? (
+        {isLoading ? (
           <CustomLoader columns={columns} limit={limit} />
         ) : !data?.length ? (
           <NoTableData columns={columns} />
