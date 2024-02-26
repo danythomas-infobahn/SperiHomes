@@ -20,6 +20,7 @@ const Prospects = () => {
     selectedIdForDelete: null,
   });
   const getProspects = useProspectReducer((state) => state.getProspects);
+  const isLoading = useProspectReducer((state) => state.isLoading);
   const createProspect = useProspectReducer((state) => state.createProspect);
   const editProspect = useProspectReducer((state) => state.editProspect);
   const deleteProspect = useProspectReducer((state) => state.deleteProspect);
@@ -172,7 +173,7 @@ const Prospects = () => {
               tableClasses="px-start"
               count={totalProspectCount ?? 10}
               columns={cols}
-              isLoading={false}
+              isLoading={isLoading}
               data={prospects ?? []}
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
