@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
+import Select from 'react-select';
 import CustomModal from './CustomModal';
 import '../design/scss/prospect-modal.scss';
 import '../design/scss/modal-designs.scss';
@@ -135,20 +136,16 @@ const RenderModalBody = ({
                     <>
                       <div className="col">
                         {options && (
-                          <select
+                          <Select
+                            value={Data[key]?.value}
                             className="form-control"
                             onChange={({ target: { value } }) => {
                               handleChange({ value, key, handleValidation });
                             }}
                             disabled={editData && isDisabledOnEdit}
-                            value={Data[key]?.value}
+                            options={options}
                             {...rest}
-                          >
-                            <option value="">Select type</option>
-                            {options?.map(({ label, value }) => (
-                              <option value={value}>{label}</option>
-                            ))}
-                          </select>
+                          />
                         )}
                         <div className="form-floating desig-inp">
                           {!options && (
