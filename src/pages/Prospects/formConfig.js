@@ -20,10 +20,10 @@ export const formConfig = [
   {
     label: 'Company',
     key: 'company',
-    // handleValidation: (value, label) => {
-    //   if (isEmpty(value, label)) return isEmpty(value, label);
-    //   return false;
-    // },
+    handleValidation: (value, label) => {
+      if (isEmpty(value, label)) return isEmpty(value, label);
+      return false;
+    },
   },
   {
     label: 'Email',
