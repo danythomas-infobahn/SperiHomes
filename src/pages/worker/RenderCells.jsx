@@ -2,6 +2,7 @@
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
+import { getInitials } from '../../utils/utils';
 
 export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
   return (
@@ -23,8 +24,7 @@ export const RenderName = ({ row }) => {
   return (
     <>
       <span className="name-letter bg-ltr">
-        {row?.firstName?.slice(0, 1)?.toUpperCase()}
-        {row?.lastName?.slice(0, 1)?.toUpperCase()}
+        {getInitials(`${row?.firstName} ${row?.lastName}`)}
       </span>
       {row?.firstName}&nbsp;
       {row?.lastName}
