@@ -3,6 +3,16 @@ import Proptypes from 'prop-types';
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
+import { getInitials } from '../../utils/utils';
+
+export const RenderName = ({ row }) => {
+  return (
+    <>
+      <span className="name-letter bg-ltr">{getInitials(row.name)}</span>
+      {row.name}
+    </>
+  );
+};
 
 export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
   return (
@@ -23,5 +33,9 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
 RenderAction.propTypes = {
   onEditClick: Proptypes.func,
   onDeleteClick: Proptypes.func,
+  row: Proptypes.node,
+};
+
+RenderName.propTypes = {
   row: Proptypes.node,
 };

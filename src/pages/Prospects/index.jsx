@@ -5,7 +5,7 @@ import CommonHeader from '../../components/CommonHeader';
 import useProspectReducer from '../../store/ProspectReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
-import { RenderAction } from './RenderCells';
+import { RenderAction, RenderName } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Prospects = () => {
@@ -37,15 +37,6 @@ const Prospects = () => {
 
   const { showAddModal, editData, selectedIdForDelete } = State;
 
-  const renderName = ({ row }) => {
-    return (
-      <>
-        <span className="name-letter bg-ltr">JD</span>
-        {row.name}
-      </>
-    );
-  };
-
   const cols = [
     {
       name: 'Lead Name',
@@ -54,7 +45,7 @@ const Prospects = () => {
       contentClass: 'table-content',
       sort: true,
       thclass: 'tb-head',
-      cell: renderName,
+      cell: RenderName,
     },
     {
       name: 'Company',
