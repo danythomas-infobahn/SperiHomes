@@ -30,6 +30,7 @@ const Employee = () => {
     deleteEmployee,
     isBeingUpdated,
     totalEmployeeCount,
+    isLoading,
   } = useEmployeeReducer((state) => state);
 
   const { showAddModal, editData, selectedIdForDelete } = state;
@@ -155,7 +156,7 @@ const Employee = () => {
               tableClasses="px-start"
               count={totalEmployeeCount ?? 10}
               columns={cols}
-              isLoading={false}
+              isLoading={isLoading}
               data={employees ?? []}
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
