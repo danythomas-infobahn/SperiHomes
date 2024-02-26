@@ -25,7 +25,7 @@ export const formConfig = [
   },
   { label: 'Email', key: 'email', isDisabledOnEdit: true, type: 'email' },
   {
-    label: 'Phone',
+    label: 'Phone Number',
     key: 'phoneNumber',
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) {

@@ -44,7 +44,7 @@ export const formConfig = [
     type: 'email',
   },
   {
-    label: 'Phone',
+    label: 'Phone Number',
     key: 'phoneNumber',
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) {
