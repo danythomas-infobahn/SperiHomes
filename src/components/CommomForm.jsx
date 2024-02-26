@@ -135,12 +135,23 @@ const RenderModalBody = ({
                   }) => (
                     <>
                       <div className="col">
+                        {console.log(Data[key])}
                         {options && (
                           <Select
-                            value={Data[key]?.value}
+                            value={{
+                              ...Data[key],
+                              value: Data[key]?.value,
+                              label: options?.find(
+                                (e) => e?.value === Data[key]?.value,
+                              )?.label,
+                            }}
                             className="form-control form-select"
-                            onChange={({ target: { value } }) => {
-                              handleChange({ value, key, handleValidation });
+                            onChange={(value) => {
+                              handleChange({
+                                value: value?.value,
+                                key,
+                                handleValidation,
+                              });
                             }}
                             disabled={editData && isDisabledOnEdit}
                             options={options}
