@@ -19,7 +19,7 @@ const EditProfile = () => {
     lastName: '',
     phoneNumber: '',
     email: '',
-    photo: null,
+    image: null,
   });
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const EditProfile = () => {
 
     setFormData((prevFormData) => ({
       ...prevFormData,
-      photo: file,
+      image: file,
     }));
   };
 
@@ -45,7 +45,7 @@ const EditProfile = () => {
     formDataToSend.append('lastName', formData.lastName);
     formDataToSend.append('phoneNumber', formData.phoneNumber);
     formDataToSend.append('email', formData.email);
-    formDataToSend.append('photo', formData.photo);
+    formDataToSend.append('image', formData.image);
 
     patchUserProfile({ value: formDataToSend, cb: actionCallback });
   };
