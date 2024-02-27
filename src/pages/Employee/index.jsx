@@ -15,6 +15,7 @@ const Employee = () => {
     limit: 10,
     searchTerm: '',
     sortOrder: -1,
+    sortBy: 'createdAt',
   });
 
   const [state, setState] = useState({
@@ -43,6 +44,7 @@ const Employee = () => {
   const cols = [
     {
       name: 'Name',
+      selector: 'firstName',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       sort: true,
@@ -163,13 +165,14 @@ const Employee = () => {
                 setParams({ ...params, page: currentPage })
               }
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
-              onSorting={(sortBy) =>
+              onSorting={(sortBy) => {
+                console.log('sortBy', sortBy);
                 setParams({
                   ...params,
                   sortBy,
                   sortOrder: params?.sortOrder === -1 ? 1 : -1,
-                })
-              }
+                });
+              }}
             />
           </div>
         </div>
