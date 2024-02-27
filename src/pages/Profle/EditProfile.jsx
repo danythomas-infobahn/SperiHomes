@@ -19,6 +19,7 @@ const EditProfile = () => {
     lastName: '',
     phoneNumber: '',
     email: '',
+    image: null,
   });
 
   useEffect(() => {
