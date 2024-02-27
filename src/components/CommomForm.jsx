@@ -188,7 +188,9 @@ const RenderModalBody = ({
                             />
                             <label htmlFor="floatingInput">
                               {label}
-                              {!hideRequireSymbol && <span>*</span>}
+                              {!hideRequireSymbol && (
+                                <span className="text-danger">*</span>
+                              )}
                             </label>
                           </div>
                         )}
