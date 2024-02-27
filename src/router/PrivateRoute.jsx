@@ -1,6 +1,7 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useEffect } from 'react';
 import useAuthReducer from '../store/AuthReducer';
+import { getItem } from '../helpers/localStorage';
 
 function PrivateRoutes() {
   const isLoggedIn = useAuthReducer((state) => state.isLoggedIn);
@@ -10,7 +11,7 @@ function PrivateRoutes() {
   );
 
   useEffect(() => {
-    getUserProfile();
+    if (getItem('accessToken')) getUserProfile();
   }, []);
 
   if (isProfileFetchLoading)
