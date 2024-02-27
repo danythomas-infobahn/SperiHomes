@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import { Tooltip } from 'react-tooltip';
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
@@ -6,17 +7,32 @@ import { getInitials } from '../../utils/utils';
 
 export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
   return (
-    <div className="actions">
-      <span type="button" className="view">
-        <img src={eye} alt="eye" />
-      </span>
-      <span type="button" onClick={() => onEditClick(row)} className="edit">
-        <img src={edit} alt="edit" />
-      </span>
-      <span type="button" className="delete" onClick={() => onDeleteClick(row)}>
-        <img src={trash} alt="delete" />
-      </span>
-    </div>
+    <>
+      <Tooltip id="view" place="bottom" content="View" />
+      <Tooltip id="edit" place="bottom" content="Edit" />
+      <Tooltip id="delete" place="bottom" content="Delete" />
+      <div className="actions">
+        <span data-tooltip-id="view" type="button" className="view">
+          <img src={eye} alt="eye" />
+        </span>
+        <span
+          data-tooltip-id="edit"
+          type="button"
+          onClick={() => onEditClick(row)}
+          className="edit"
+        >
+          <img src={edit} alt="edit" />
+        </span>
+        <span
+          data-tooltip-id="delete"
+          type="button"
+          className="delete"
+          onClick={() => onDeleteClick(row)}
+        >
+          <img src={trash} alt="delete" />
+        </span>
+      </div>
+    </>
   );
 };
 
