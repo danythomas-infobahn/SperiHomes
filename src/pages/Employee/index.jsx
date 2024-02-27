@@ -14,6 +14,7 @@ const Employee = () => {
     total: 0,
     limit: 10,
     searchTerm: '',
+    sortOrder: -1,
   });
 
   const [state, setState] = useState({
@@ -162,6 +163,13 @@ const Employee = () => {
                 setParams({ ...params, page: currentPage })
               }
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+              onSorting={(sortBy) =>
+                setParams({
+                  ...params,
+                  sortBy,
+                  sortOrder: params?.sortOrder === -1 ? 1 : -1,
+                })
+              }
             />
           </div>
         </div>
