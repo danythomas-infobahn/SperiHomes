@@ -22,8 +22,6 @@ const EditProfile = () => {
     photo: null,
   });
 
-  console.log(' formData.photo', formData.photo);
-
   useEffect(() => {
     if (profileData) setFormData(profileData);
   }, [profileData]);
@@ -34,7 +32,6 @@ const EditProfile = () => {
 
   const handleFileChange = (event) => {
     const file = event?.target?.files[0];
-    console.log('Selected image:', file);
 
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -49,9 +46,6 @@ const EditProfile = () => {
     formDataToSend.append('phoneNumber', formData.phoneNumber);
     formDataToSend.append('email', formData.email);
     formDataToSend.append('photo', formData.photo);
-    console.log('photo', formData.photo);
-
-    console.log('formDataToSend:', [...formDataToSend]);
 
     patchUserProfile({ value: formDataToSend, cb: actionCallback });
   };
