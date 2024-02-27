@@ -43,11 +43,11 @@ function SideNav() {
           to: '/employee',
           hasPermission: true,
         },
-        // {
-        //   menu: 'Permission',
-        //   to: '/permission',
-        //   hasPermission: true,
-        // },
+        {
+          menu: 'Permission',
+          to: '/permission',
+          hasPermission: true,
+        },
       ],
       icon: workerIcon,
     },

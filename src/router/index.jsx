@@ -12,6 +12,7 @@ import Employee from '../pages/Employee';
 import Profile from '../pages/Profle';
 import EditProfile from '../pages/Profle/EditProfile';
 import WorkerTypes from '../pages/WorkerType';
+import Permission from '../pages/Permission';
 
 const router = createBrowserRouter([
   {
@@ -56,7 +57,7 @@ const router = createBrowserRouter([
               {
                 path: '/permission',
                 id: 'permission',
-                element: <h1>Permission</h1>,
+                element: <Permission />,
               },
               {
                 path: '/settings',
