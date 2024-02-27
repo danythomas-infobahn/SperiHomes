@@ -2,8 +2,7 @@ import { RenderName } from './RenderCells';
 
 export const cols = [
   {
-    name: 'First Name',
-    selector: 'firstName',
+    name: 'Name',
     tableClasses: 'table-striped',
     contentClass: 'table-content',
     thclass: 'tb-head',
@@ -27,7 +26,7 @@ export const cols = [
     thclass: 'tb-head',
   },
   {
-    name: 'Email',
+    name: 'Email Address',
     selector: 'email',
     tableClasses: 'table-striped',
     contentClass: 'table-content',

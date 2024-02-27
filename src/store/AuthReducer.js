@@ -23,12 +23,12 @@ const useAuthReducer = create((set) => ({
       setItem('refreshToken', data.data.token.refreshToken);
       set({ authData, isLoggedIn: true, isLoginLoading: false });
     } catch (err) {
-      const { error } = useAlertReducer.getState();
+      // const { error } = useAlertReducer.getState();
       set({
-        errorMessage: 'Something went wrong.',
+        errorMessage: err?.response?.data?.message ?? err?.message,
         isLoginLoading: false,
       });
-      error(err?.response?.data?.message ?? err.message);
+      // error(err?.response?.data?.message ?? err.message);
     }
   },
   googleLogin: async ({ token, tokenType }) => {
@@ -44,7 +44,7 @@ const useAuthReducer = create((set) => ({
       set({ authData, isLoggedIn: true, isLoginLoading: false });
     } catch (err) {
       set({
-        errorMessage: 'Something went wrong fetching user',
+        errorMessage: err?.response?.data?.message ?? err?.message,
         isLoginLoading: false,
       });
     }
