@@ -13,6 +13,8 @@ const Prospects = () => {
     page: 1,
     limit: 10,
     searchTerm: '',
+    sortBy: 'createdAt',
+    sortOrder: 'asc',
   });
   const [State, setState] = useState({
     showAddModal: false,
@@ -169,7 +171,13 @@ const Prospects = () => {
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
               }
-              // onSorting={(sort) => console.log('sort', sort)}
+              onSorting={(sortBy) =>
+                setParams({
+                  ...params,
+                  sortBy,
+                  sortOrder: params?.sortOrder === 'asc' ? 'desc' : 'asc',
+                })
+              }
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
             />
           </div>
