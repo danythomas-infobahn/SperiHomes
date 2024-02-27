@@ -220,11 +220,12 @@ const Login = () => {
                 </button>
 
                 {/* login error message  */}
-
-                {errorMessage && (
-                  <span className="error-txt form-error">{errorMessage}</span>
-                )}
               </div>
+              {errorMessage && (
+                <span className="error-txt  login-form-error">
+                  {errorMessage}
+                </span>
+              )}
             </div>
           </div>
         </div>
