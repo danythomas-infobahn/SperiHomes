@@ -137,7 +137,7 @@ const Prospects = () => {
             <CommonHeader
               tableTitle="Prospect List"
               isAddEnabled
-              addModalLabel="Add Prospect"
+              addModalLabel="Create Lead"
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
               }
@@ -169,6 +169,7 @@ const Prospects = () => {
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
               }
+              // onSorting={(sort) => console.log('sort', sort)}
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
             />
           </div>

@@ -132,6 +132,7 @@ const RenderModalBody = ({
                     options,
                     handleValidation,
                     isDisabledOnEdit,
+                    hideRequireSymbol,
                     type,
                     ...rest
                   }) => (
@@ -183,7 +184,7 @@ const RenderModalBody = ({
                             />
                             <label htmlFor="floatingInput">
                               {label}
-                              <span>*</span>
+                              {!hideRequireSymbol && <span>*</span>}
                             </label>
                           </div>
                         )}
