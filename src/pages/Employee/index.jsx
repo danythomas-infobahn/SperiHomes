@@ -166,7 +166,6 @@ const Employee = () => {
               }
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
               onSorting={(sortBy) => {
-                console.log('sortBy', sortBy);
                 setParams({
                   ...params,
                   sortBy,
