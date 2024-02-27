@@ -80,6 +80,7 @@ const useAuthReducer = create((set) => ({
   },
 
   patchUserProfile: async ({ value, cb }) => {
+    console.log('value', [...value]);
     try {
       set({ profileEditLoader: true });
       const { data } = await authService.editUserProfile(value);
