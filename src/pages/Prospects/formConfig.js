@@ -29,7 +29,7 @@ export const formConfig = [
     label: 'Company',
     key: 'company',
     hideRequireSymbol: true,
-    handleValidation: (value, label) => {
+    handleValidation: () => {
       return false;
     },
   },
