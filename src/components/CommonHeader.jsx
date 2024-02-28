@@ -32,6 +32,8 @@ function CommonHeader({
   onExportClick,
   exportTitle = 'Export',
   exportLoader = false,
+  showImport,
+  onImportClick,
   sortOrderOptions,
   sortOrder,
   setSortOrder,
@@ -95,6 +97,7 @@ function CommonHeader({
                 </div>
               </div>
             )}
+
             {showFilter && (
               <div className="filter mx-2">
                 <button className="btn-common" type="button">
@@ -106,26 +109,18 @@ function CommonHeader({
               </div>
             )}
 
-            {isAddEnabled && (
-              <div className="filter-items">
-                {/* add filter and export here  */}
-
-                <div className="create-btn mx-2">
-                  <button
-                    className="btn-common green-btn"
-                    type="button"
-                    data-bs-toggle="modal"
-                    data-bs-target="#createLeadModal"
-                    onClick={onAddModalClick}
-                  >
-                    <span>
-                      <img src={create} alt="img" />
-                    </span>
-                    <span>{addModalLabel}</span>
-                  </button>
-                </div>
+            {showImport && (
+              <div className="import mx-2">
+                <button
+                  className="btn-common"
+                  type="button"
+                  onClick={onImportClick}
+                >
+                  <span>Import</span>
+                </button>
               </div>
             )}
+
             {showExport && (
               <div className="dropdown d-inline-block mx-2">
                 <button
@@ -156,12 +151,12 @@ function CommonHeader({
                 <ul className="dropdown-menu" aria-labelledby="actionDropdown">
                   <li>
                     <a className="dropdown-item" href="#">
-                      Export
+                      Pdf
                     </a>
                   </li>
                   <li>
                     <a className="dropdown-item" href="#">
-                      import
+                      Excel
                     </a>
                   </li>
                   {/* <li>
@@ -173,6 +168,27 @@ function CommonHeader({
                     </a>
                   </li> */}
                 </ul>
+              </div>
+            )}
+
+            {isAddEnabled && (
+              <div className="filter-items">
+                {/* add filter and export here  */}
+
+                <div className="create-btn mx-2">
+                  <button
+                    className="btn-common green-btn"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#createLeadModal"
+                    onClick={onAddModalClick}
+                  >
+                    <span>
+                      <img src={create} alt="img" />
+                    </span>
+                    <span>{addModalLabel}</span>
+                  </button>
+                </div>
               </div>
             )}
           </form>

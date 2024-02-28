@@ -4,11 +4,13 @@ import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import useProspectReducer from '../../store/ProspectReducer';
 import AddEditModal from '../../components/CommomForm';
+import ImportModal from './Modals/ImportModal';
 import { formConfig } from './formConfig';
 import { RenderAction, RenderName } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Prospects = () => {
+  const [showImportModal, setShowImportModal] = useState(null);
   const [params, setParams] = useState({
     page: 1,
     limit: 10,
@@ -137,6 +139,10 @@ const Prospects = () => {
         onConfirm={confirmDelete}
         isLoading={isBeingUpdated}
       />
+      <ImportModal
+        showModal={showImportModal}
+        closeModal={() => setShowImportModal(null)}
+      />
       <div className="page-body">
         <div className="prospect employee">
           <div className="container-fluid">
@@ -147,11 +153,13 @@ const Prospects = () => {
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
               }
+              // showImport
+              onImportClick={() => setShowImportModal(true)}
               // showFilter
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               // showExport
-              exportTitle="Export"
-              exportLoader={false}
+              // exportTitle="Export"
+              // exportLoader={false}
             />
             <AddEditModal
               editData={editData}
