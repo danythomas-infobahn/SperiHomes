@@ -176,6 +176,11 @@ const RenderModalBody = ({
                               options={options}
                               {...rest}
                             />
+                            {Data?.[key]?.error && (
+                              <span className="error-txt form-error">
+                                {Data?.[key]?.error}
+                              </span>
+                            )}
                           </>
                         )}
                         {!options && (
