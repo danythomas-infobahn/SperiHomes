@@ -5,6 +5,7 @@ import UploadIcon from '../../assets/images/upload.svg';
 import useAuthReducer from '../../store/AuthReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
+import CommonSkeleton from '../../components/CommonSkeleton';
 
 const EditProfile = () => {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ const EditProfile = () => {
     useAuthReducer((state) => state);
 
   const [image, setImage] = useState(null);
+  const [isLoadingImage, setIsLoadingImage] = useState(true);
 
   const closeModal = () => navigate('/userprofile');
 
@@ -28,6 +30,12 @@ const EditProfile = () => {
     setImage(file);
   };
 
+  // State to track image loading
+
+  const handleImageLoad = () => {
+    setIsLoadingImage(false);
+  };
+
   const handlePatch = (values) => {
     const { value } = values;
     const formDataToSend = new FormData();
@@ -39,10 +47,6 @@ const EditProfile = () => {
     patchUserProfile({ value: formDataToSend, cb: actionCallback });
   };
 
-  // const handlePatch = ({ value }) => {
-  //   patchUserProfile({ value, cb: actionCallback });
-  // };
-
   return (
     <div className="page-body">
       <div className="container-fluid">
@@ -52,12 +56,18 @@ const EditProfile = () => {
             <div className="profile-inner">
               <div className="col-md-2">
                 <div className="profile-img">
+                  {isLoadingImage && (
+                    <CommonSkeleton height={150} borderRadius={100} />
+                  )}
+
                   <img
                     src={
                       image ? URL?.createObjectURL(image) : profileData?.image
                     }
                     alt="Profile"
                     id="profile-picture"
+                    onLoad={handleImageLoad} // Handle image load event
+                    style={{ display: isLoadingImage ? 'none' : 'block' }}
                   />
                   <label htmlFor="file-input" className="camera-icon">
                     <img src={UploadIcon} alt="camera" />

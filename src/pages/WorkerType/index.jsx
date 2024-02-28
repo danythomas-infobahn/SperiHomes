@@ -121,7 +121,10 @@ const WorkerTypes = () => {
               handlePost={handlePost}
               handlePatch={handlePatch}
               editData={editData}
+              groupInputBy={1}
               closeModal={closeModal}
+              workerClassName
+              className="workerTypeModal"
             />
           </div>
 

@@ -39,7 +39,9 @@ const Profile = () => {
             <div className="profile-inner">
               <div className="col-md-2 profile-pic">
                 <div className="profile-img ">
-                  {isLoadingImage && <CommonSkeleton height={150} />}
+                  {isLoadingImage && (
+                    <CommonSkeleton height={150} borderRadius={100} />
+                  )}
                   <img
                     src={image || DummyPic}
                     alt="profile-pic"
