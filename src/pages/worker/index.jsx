@@ -116,7 +116,7 @@ const Worker = () => {
               isLoading={addEditLoader}
               show={showAddModal}
               formConfig={formConfig?.map((e) => {
-                if (e.label === 'Type')
+                if (e.label === 'category')
                   e.options = WorkerTypes?.map((f) => ({
                     label: f.name,
                     value: f._id,

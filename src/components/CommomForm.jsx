@@ -149,29 +149,34 @@ const RenderModalBody = ({
                         }
                       >
                         {options && (
-                          <Select
-                            value={
-                              Data[key]?.value && {
-                                ...Data[key],
-                                label: options?.find(
-                                  (e) => e?.value === Data[key]?.value,
-                                )?.label,
+                          <>
+                            <label className="text-capitalize select-label">
+                              {label}
+                            </label>
+                            <Select
+                              value={
+                                Data[key]?.value && {
+                                  ...Data[key],
+                                  label: options?.find(
+                                    (e) => e?.value === Data[key]?.value,
+                                  )?.label,
+                                }
                               }
-                            }
-                            placeholder="Select"
-                            className="form-control form-select"
-                            onChange={({ value }) =>
-                              handleChange({
-                                value,
-                                key,
-                                handleValidation,
-                                label,
-                              })
-                            }
-                            disabled={editData && isDisabledOnEdit}
-                            options={options}
-                            {...rest}
-                          />
+                              placeholder={`Select ${label}`}
+                              className="form-control form-select"
+                              onChange={({ value }) =>
+                                handleChange({
+                                  value,
+                                  key,
+                                  handleValidation,
+                                  label,
+                                })
+                              }
+                              disabled={editData && isDisabledOnEdit}
+                              options={options}
+                              {...rest}
+                            />
+                          </>
                         )}
                         {!options && (
                           <div className="form-floating desig-inp">
