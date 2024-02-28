@@ -155,8 +155,13 @@ export default function CustomTable({
                   <tr>
                     {Sl && <th width="100">Sl.No</th>}
                     {columns?.map(
-                      ({ thclass, sort, selector, name, thProps }) => (
-                        <th scope="col" key={`head${name}`} {...thProps}>
+                      ({ thclass, sort, selector, name, thProps, width }) => (
+                        <th
+                          width={width}
+                          scope="col"
+                          key={`head${name}`}
+                          {...thProps}
+                        >
                           <div className={`${thclass} d-inline`}>{name}</div>
                           {sort && (
                             <span
