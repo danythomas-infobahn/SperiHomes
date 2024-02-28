@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import '../../design/scss/profile.scss';
 import useUserReducer from '../../store/User';
-import { Link, useNavigate } from 'react-router-dom';
 
 const ChangePassword = () => {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -101,7 +102,10 @@ const ChangePassword = () => {
                                 handleChange('currentPassword', e.target.value)
                               }
                             />
-                            <label for="floatingInput">Current Password</label>
+                            <label htmlFor="floatingInput">
+                              Current Password
+                              <span className="text-danger">*</span>
+                            </label>
                           </div>
                           {errorMessage.currentPassword && (
                             <span className="error text-danger">
@@ -121,7 +125,10 @@ const ChangePassword = () => {
                                 handleChange('newPassword', e.target.value)
                               }
                             />
-                            <label for="floatingPassword">New Password</label>
+                            <label htmlFor="floatingPassword">
+                              New Password
+                              <span className="text-danger">*</span>
+                            </label>
                           </div>
                           {errorMessage.newPassword && (
                             <span className="error text-danger">
@@ -141,8 +148,9 @@ const ChangePassword = () => {
                                 handleChange('confirmPassword', e.target.value)
                               }
                             />
-                            <label for="floatingPassword">
+                            <label htmlFor="floatingPassword">
                               Confirm Password
+                              <span className="text-danger">*</span>
                             </label>
                           </div>
                           {errorMessage.confirmPassword && (
@@ -156,6 +164,7 @@ const ChangePassword = () => {
 
                     <div className="two-btn">
                       <button
+                        type="button"
                         onClick={() => navigate('/userprofile')}
                         className="btn-common close "
                       >
