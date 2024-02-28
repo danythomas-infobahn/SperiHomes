@@ -143,3 +143,22 @@
     }  
 }
 
+
+
+label.select-label {
+    position: absolute;
+    z-index: 1;
+    font-size: 12px;
+    top: 91px;
+    background: #fff;
+    left: 37px;
+    color: #35475e !important;
+}
+
+.form-control.form-select {
+
+    .css-1jqq78o-placeholder {
+        font-size: 13px;
+        color: #35475e !important;
+    }
+}

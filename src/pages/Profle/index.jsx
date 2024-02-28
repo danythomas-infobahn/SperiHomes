@@ -28,7 +28,7 @@ const Profile = () => {
             <div className="profile-inner">
               <div className="col-md-2 profile-pic">
                 <div className="profile-img ">
-                  <img src={DummyPic} alt="profile-pic" />
+                  <img src={profileData?.image || DummyPic} alt="profile-pic" />
                 </div>
               </div>
               <div className="profile-details col-md-9">
