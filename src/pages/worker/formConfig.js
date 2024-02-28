@@ -49,6 +49,7 @@ export const formConfig = [
       return false;
     },
     type: 'email',
+    isDisabledOnEdit: true,
   },
   {
     label: 'Phone Number',
