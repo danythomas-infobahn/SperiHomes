@@ -184,7 +184,9 @@ const RenderModalBody = ({
                           </>
                         )}
                         {!options && (
-                          <div className="form-floating desig-inp">
+                          <div
+                            className={`form-floating desig-inp ${isDisabledOnEdit ? 'field-disabled' : ''}`}
+                          >
                             <input
                               type={type || 'text'}
                               className="form-control"
