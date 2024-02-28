@@ -10,15 +10,17 @@ const EditProfile = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const { profileData, profileEditLoader, patchUserProfile } = useAuthReducer(
-    (state) => state,
-  );
+  const { profileData, profileEditLoader, patchUserProfile, getUserProfile } =
+    useAuthReducer((state) => state);
 
   const [image, setImage] = useState(null);
 
   const closeModal = () => navigate('/userprofile');
 
-  const actionCallback = () => closeModal();
+  const actionCallback = () => {
+    closeModal();
+    getUserProfile();
+  };
 
   const handleFileChange = (event) => {
     const file = event?.target?.files[0];
@@ -51,7 +53,13 @@ const EditProfile = () => {
               <div className="col-md-2">
                 <div className="profile-img">
                   <div>
-                    <img src="" alt=" " id="profile-picture" />
+                    <img
+                      src={
+                        image ? URL?.createObjectURL(image) : profileData?.image
+                      }
+                      alt="Profile"
+                      id="profile-picture"
+                    />
                   </div>
                   <label htmlFor="file-input" className="camera-icon">
                     <img src={UploadIcon} alt="camera" />

@@ -6,7 +6,7 @@ import EmailIcon from '../../assets/images/email_id.svg';
 import CallIcon from '../../assets/images/call.svg';
 import EditIcon from '../../assets/images/edit1.svg';
 import EachDetail from './EachDetail';
-import DummyPic from '../../assets/images/Profile-pic.png';
+import DummyPic from '../../assets/images/dummy.png';
 import useAuthReducer from '../../store/AuthReducer';
 
 const Profile = () => {
@@ -18,7 +18,9 @@ const Profile = () => {
     lastName = '',
     email = '',
     phoneNumber = '',
+    image,
   } = profileData ?? {};
+
   return (
     <div className="page-body">
       <div className="container-fluid">
@@ -28,7 +30,7 @@ const Profile = () => {
             <div className="profile-inner">
               <div className="col-md-2 profile-pic">
                 <div className="profile-img ">
-                  <img src={DummyPic} alt="profile-pic" />
+                  <img src={image || DummyPic} alt="profile-pic" />
                 </div>
               </div>
               <div className="profile-details col-md-9">
