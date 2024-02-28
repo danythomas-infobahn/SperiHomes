@@ -63,14 +63,14 @@ function CommonHeader({
   return (
     <div className="row">
       <div className="top-sec d-flex">
-        <div className="col-md-3">
+        <div className="col-lg-2">
           {bredcrumpTitle ? (
             renderBreadCrumpTitile(bredcrumpTitle)
           ) : (
             <div className="heading left-sec">{tableTitle}</div>
           )}
         </div>
-        <div className="col-md-9">
+        <div className="col-lg-10">
           <form action="#" className="right-sec">
             {!hideSearch && (
               <div className="search-group mx-2">
@@ -107,19 +107,23 @@ function CommonHeader({
             )}
 
             {isAddEnabled && (
-              <div className="create-btn mx-2">
-                <button
-                  className="btn-common green-btn"
-                  type="button"
-                  data-bs-toggle="modal"
-                  data-bs-target="#createLeadModal"
-                  onClick={onAddModalClick}
-                >
-                  <span>
-                    <img src={create} alt="img" />
-                  </span>
-                  <span>{addModalLabel}</span>
-                </button>
+              <div className="filter-items">
+                {/* add filter and export here  */}
+
+                <div className="create-btn mx-2">
+                  <button
+                    className="btn-common green-btn"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#createLeadModal"
+                    onClick={onAddModalClick}
+                  >
+                    <span>
+                      <img src={create} alt="img" />
+                    </span>
+                    <span>{addModalLabel}</span>
+                  </button>
+                </div>
               </div>
             )}
             {showExport && (

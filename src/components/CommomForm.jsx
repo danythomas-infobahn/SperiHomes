@@ -123,7 +123,7 @@ const RenderModalBody = ({
       <div className="lead-form">
         <form>
           {arrayOfArrays?.map((fieldArray) => (
-            <div className="mb-5">
+            <div className="mb-lg-3 mb-sm-0">
               <div className="permInputs row ">
                 {fieldArray?.map(
                   ({
@@ -137,7 +137,7 @@ const RenderModalBody = ({
                     ...rest
                   }) => (
                     <>
-                      <div className="col">
+                      <div className="col-lg-6 col-sm-12">
                         {options && (
                           <Select
                             value={
@@ -192,13 +192,13 @@ const RenderModalBody = ({
                                 <span className="text-danger">*</span>
                               )}
                             </label>
-                          </div>
-                        )}
 
-                        {Data?.[key]?.error && (
-                          <span className="error text-danger">
-                            {Data?.[key]?.error}
-                          </span>
+                            {Data?.[key]?.error && (
+                              <span className="error-txt form-error">
+                                {Data?.[key]?.error}
+                              </span>
+                            )}
+                          </div>
                         )}
                       </div>
                       {fieldArray?.length < groupInputBy &&
