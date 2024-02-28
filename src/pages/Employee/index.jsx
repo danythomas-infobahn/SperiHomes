@@ -174,6 +174,7 @@ const Employee = () => {
                 ...params,
                 sortBy,
                 sortOrder: params?.sortOrder === -1 ? 1 : -1,
+                page: 1,
               });
             }}
           />

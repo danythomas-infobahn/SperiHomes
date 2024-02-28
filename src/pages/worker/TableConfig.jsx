@@ -8,6 +8,7 @@ export const cols = [
     thclass: 'tb-head',
     sort: true,
     cell: RenderName,
+    width: '400',
   },
   {
     name: 'Category',
@@ -16,6 +17,7 @@ export const cols = [
     contentClass: 'table-content',
     sort: true,
     thclass: 'tb-head',
+    width: '300',
   },
   {
     name: 'Phone No.',
@@ -24,6 +26,7 @@ export const cols = [
     contentClass: 'table-content',
     sort: true,
     thclass: 'tb-head',
+    width: '200',
   },
   {
     name: 'Email Address',
@@ -32,5 +35,6 @@ export const cols = [
     contentClass: 'table-content',
     sort: true,
     thclass: 'tb-head',
+    width: '300',
   },
 ];

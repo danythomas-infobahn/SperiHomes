@@ -150,7 +150,7 @@ export default function CustomTable({
         <div className="row">
           <div className="table-wrapper table-responsive ">
             <table className="table table-striped">
-              {data?.length > 0 && !isLoading && (
+              {data?.length > 0 && (
                 <thead>
                   <tr>
                     {Sl && <th width="100">Sl.No</th>}

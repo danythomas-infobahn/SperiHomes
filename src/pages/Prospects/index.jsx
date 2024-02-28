@@ -48,6 +48,7 @@ const Prospects = () => {
       sort: true,
       thclass: 'tb-head',
       cell: RenderName,
+      width: '400',
     },
     {
       name: 'Company',
@@ -57,6 +58,7 @@ const Prospects = () => {
       contentClass: 'table-content',
       sort: true,
       thclass: 'tb-head',
+      width: '300',
     },
     {
       name: 'Phone No.',
@@ -65,6 +67,7 @@ const Prospects = () => {
       contentClass: 'table-content',
       sort: true,
       thclass: 'tb-head',
+      width: '200',
     },
     {
       name: 'Email',
@@ -73,6 +76,7 @@ const Prospects = () => {
       contentClass: 'table-content',
       thclass: 'tb-head',
       sort: true,
+      width: '300',
     },
 
     {
@@ -87,6 +91,7 @@ const Prospects = () => {
       onDeleteClick: (row) =>
         setState({ ...State, selectedIdForDelete: row._id }),
       cell: RenderAction,
+      width: '200',
     },
   ];
 
@@ -177,6 +182,7 @@ const Prospects = () => {
                 ...params,
                 sortBy,
                 sortOrder: params?.sortOrder === 'asc' ? 'desc' : 'asc',
+                page: 1,
               })
             }
             setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
