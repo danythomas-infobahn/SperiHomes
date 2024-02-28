@@ -1,20 +1,102 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 .permInputs{
     display: flex;
     align-items: center;
+    justify-content: space-between;
     width: 100%;
-    margin-bottom: 25px;
+    // margin-bottom: 25px;
+    @media($sm-1281){
+      
+        margin-bottom: 0px;
+    }
+    @media($sm-991){
+        flex-direction: column;
+        margin-bottom: 10px;
+    }
     .desig-inp{
         flex: 0 0 35%;
+        @media($sm-991){
+            flex: 1;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        &.desig-inp1{
+            flex: 0 0 50%;  
+            @media($sm-991){
+                flex: 1;
+                width: 100%;
+            }
+            .input-group-text{
+                background-color: transparent;
+                border: none;
+                border-radius: 0px;
+            }
+        }
+       
     }
     .desc-input{
         flex: 0 0 calc(65% - 40px);
         max-width:  calc(65% - 40px);
-        margin-left: 40px;
+        @media($sm-991){
+            flex: 1;
+            max-width: 100%;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        &.desig-inps{
+            flex: 1;
+            max-width: 100%;
+            margin-left: 0px;
+            margin-right: 0px;
+            textarea{
+                border: none;
+            }
+
+        }
+        
+        &.desig-inp1{
+            flex: 0 0 calc(50% - 40px);
+            max-width:  calc(50% - 40px);
+            margin-left: 20px;
+            @media($sm-991){
+                flex: 1;
+                max-width: 100%;
+                margin-left: 0px;
+                width: 100%;
+            }
+            .input-group-text{
+                background-color: transparent;
+                border: none;
+                border-radius: 0px;
+            }
+
+        }
     }
 }
+.input-sec{
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
 
+    @media($sm-991){
+        flex-direction: column;
+        width: 100%;
+    }
+    &.input-sec1{
+        flex: 0 0 calc(50% - 40px);
+        max-width:  calc(50% - 40px);
+        margin-left: 40px;
+
+        @media($sm-991){
+            flex: 1;
+            max-width: 100%;
+            margin-left: 0px;
+        }
+
+       
+    }
+}
 .permCheckWrp{
     display: flex;
     align-content: center;
@@ -24,7 +106,19 @@
     border-radius: 12px;
     color: $txtColor;
     font-size: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 25px;
+    @media($sm-479){
+        padding: 15px 10px;
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+    @media($sm-991){
+        margin-bottom: 20px;
+        // padding: 15px 10px;
+        // font-size: 12px;
+    }
+
+    
     .toggleSwitch{
         margin-left: auto;
         padding-left: 20px;
@@ -55,6 +149,10 @@
     }
 }
 
+.permCheck-inner{
+    padding: 15px;
+    background-color: #F8F9FC;
+}
 .permcheck-subitems{
     display: flex;
     margin-left: -6px;
@@ -67,3 +165,41 @@
         background-color: #FFFFFF; 
     }
 }
+
+.addPermissions{
+    .form-check-input[type=checkbox] {
+        border-radius: 0.25em;
+        border: 1px solid #BCDEE2;
+    }
+    label.form-check-label {
+        font-size: 12px;
+        letter-spacing: 0.24px;
+        color: #174043;
+        font-weight: 500;
+    }
+}
+
+.modal-footer{
+  
+    @media($sm-991){
+        flex-wrap: nowrap;
+    }
+    @media($sm-579){
+        flex-wrap: wrap;
+    }
+}
+
+
+    .modal-dialog.custom-mod .modal-header, .modal-dialog.custom-mod .modal-body, .modal-dialog.custom-mod .modal-footer {
+        padding-left: 0px;
+        padding-right: 10px;
+      
+        overflow-x: hidden;
+    }
+    .modal-dialog.custom-mod .modal-header{
+        padding-top: 0px;
+    }
+    .modal-dialog.custom-mod .modal-footer{
+        padding-bottom: 0px;
+    }
+    

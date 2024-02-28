@@ -1,4 +1,4 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 .profile-sec{
     .profile-details{
@@ -38,6 +38,7 @@
         justify-content: space-between;
         border: 1px solid #BCDEE2;
         border-radius: 15px;
+        position: relative;
         // align-items: center;
         padding: 60px;
         .permInputs{
@@ -47,11 +48,11 @@
         }
         @media($sm-1281){
            
-            padding: 20px;
+            padding: 30px 20px;
         }
         @media($sm-991){
             flex-direction: column;
-            padding: 20px;
+           padding: 30px 20px;
         }
         .profile-img{
             width: 173px;
@@ -134,12 +135,16 @@
 
   
 
-  .two-btn {
+  .profile-btn.two-btn {
     display: flex;
     justify-content: end;
     margin-top: 100px;
+    &.two-btns{
+        margin-top: 50px;
+    }
     @media($sm-991){
-        margin-top: 20px;
+        margin-top: 0px;
+        padding-top: 0px !important;
     }
     button{
         padding: 11px 42px;
@@ -193,5 +198,30 @@
         .edit-sec.col-md-1{
  
         width: 100% !important;
+    }
+  }
+
+  .profile1{
+    .profile-inner{
+        border: none;
+        position: relative;
+        justify-content: center;
+        padding: 0px;
+        padding-bottom: 40px;
+        align-items: center;
+        @media($sm-991){
+            padding: 20px 0px 10px 0px;
+        }
+        .profile-img{
+            width: 124px;
+            height: 124px;
+            position: unset;
+        }
+        .camera-icon {
+            position: absolute;
+            top: 60%;
+            left: 55%;
+        }
+
     }
   }

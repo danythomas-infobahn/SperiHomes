@@ -88,7 +88,7 @@ export default function CustomTable({
     if (!data?.length && !isLoading) return null;
 
     return (
-      <div className="container-fluid">
+      <div className="container-fluid paginations">
         <div className="row">
           <div className="pagination-iiner d-flex">
             {!!count && (

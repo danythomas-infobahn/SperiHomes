@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {
   isEmpty,
   validateEmail,
@@ -17,14 +18,14 @@ export const formConfig = [
       return false;
     },
   },
-  // {
-  //   label: 'Last Name',
-  //   key: 'company',
-  //   hideRequireSymbol: true,
-  //   handleValidation: (value, label) => {
-  //     return false;
-  //   },
-  // },
+  {
+    label: 'Last Name',
+    key: 'company',
+    hideRequireSymbol: true,
+    handleValidation: (value, label) => {
+      return false;
+    },
+  },
   {
     label: 'Company',
     key: 'company',

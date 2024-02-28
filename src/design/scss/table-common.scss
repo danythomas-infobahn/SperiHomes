@@ -1,10 +1,24 @@
-@import "./partials/partials";
+@import "partials/partials";
 
-$table-bg-odd: #f8f9fc;
-$table-bg-even: #fff;
+$table-bg-odd:  #fff;
+$table-bg-even: #f8f9fc;
 $table-border-color: #dee2e6;
 $primary-font:"Poppins", sans-serif;
+/* Using unset */
+.table {
+    --bs-table-bg: unset; 
+    --bs-table-striped-bg: unset; 
+}
+.page-body{
+    padding: 0px 14px;
 
+    @media($sm-1679){
+        padding: 0px 12px;
+    }
+
+}
+
+  
 body {
   font-family: $primary-font;
 }
@@ -32,6 +46,12 @@ line-height: 22px;
     @media($sm-1199){
         flex-direction: column;
     }
+    @media($sm-1199){
+        align-items: start;
+    }
+    @media($sm-991){
+        padding: 25px 10px 5px 10px;
+    }
     .col-lg-2{
         @media($sm-1199){
             width: 100%;
@@ -44,17 +64,25 @@ line-height: 22px;
     }
     .heading{
         color: #226166;
-        font: normal normal 600 24px/34px Poppins;
+        font: normal normal 600 22px/34px Poppins;
         letter-spacing: 0.1px;
         color: #226166;
         @media($sm-1679){
-            font-size: 22px;
-            line-height: 32px;
-        }
-        @media($sm-1481){
             font-size: 20px;
-            line-height: 30px;   
+            line-height: 30px;
         }
+        @media($sm-991){
+            font-size: 18px;
+            line-height: 28px;
+        }
+        @media($sm-767){
+            font-size: 16px;
+            line-height: 26px;
+        }
+        // @media($sm-1481){
+        //     font-size: 20px;
+        //     line-height: 30px;   
+        // }
     }
 
     .right-sec {
@@ -63,9 +91,13 @@ line-height: 22px;
         align-items: center;
         .filter-items {
             display: flex;
+
+            @media($sm-579){
+                flex-wrap: wrap;
+            }
         }
        
-        @media($sm-991){
+        @media($sm-579){
             flex-wrap: wrap;
             justify-content: start;
         }
@@ -89,6 +121,17 @@ line-height: 22px;
     }
     .search-group{
         position: relative;
+        .input-group-text {
+          
+            padding: 13px 10px 10px 10px;
+
+            @media($sm-1679){
+                padding: 11px 10px 10px 10px;   
+            }
+            @media($sm-991){
+                padding: 8px 10px 6px 10px;   
+            }
+        }
         @media($sm-1199){
             width: 100%; 
             margin: 20px 0px;
@@ -96,20 +139,29 @@ line-height: 22px;
        
         .input-group{
  
-            border: 1px solid #CCCCCC;
+            border: 1px solid #DBE7E8;
             border-radius: 8px;
+            @media($sm-991){
+                border-radius: 5px;
+            }
         }
         .input-group-text{
             border: none;
             background-color: transparent;
         }
         input{
-            padding:10px 0px 11px 0px;
+       
             position: relative;
-           
+            padding: 9px 0px 9px 0px;
             width: 289px;
             border: none;
+            @media($sm-1679){
+                padding: 10px 0px 11px 0px;
+            }
             @media($sm-991){
+                padding: 8px 10px 6px 10px;   
+            }
+            @media($sm-1199){
                 width: unset;
             }
             &:focus{
@@ -163,9 +215,12 @@ line-height: 22px;
     border-radius: 8px;
     display: flex;
     font-size: 13px;
-    line-height: 20px;  
+    line-height: 18px;  
  
-
+    @media($sm-991){
+        padding: 6px 10px;
+        border-radius: 5px;
+    }
     letter-spacing: 0px;
     color: #767B82;
     img{
@@ -231,6 +286,9 @@ line-height: 22px;
             }
         }
         span{
+            &:hover{
+                cursor: pointer;
+            }
             margin-right: 10px;
             &:last-child{
                 margin-right: 0;
@@ -255,20 +313,17 @@ line-height: 22px;
     }
   }
   thead{
+    tr{
+        // background-color:$table-bg-even !important;
+    }
     th {
-        background-color: $table-bg-odd;
+        background-color:#f8f9fc !important;
         border-bottom:none;
         font-weight: 600;
-        font-size: 17px;
-        line-height: 24px;
-        @media($sm-1679){
-            font-size: 15px;
-            line-height: 22px;
-        }
-        @media($sm-1481){
+       
             font-size: 13px;
             line-height: 20px;   
-        }
+        
         letter-spacing: 0.07px;
         color: #646464;
         .tb-head{
@@ -283,51 +338,54 @@ line-height: 22px;
 
 
 .table tbody tr:nth-of-type(odd) {
+ 
+    background-color: $table-bg-odd;
+}
+
+.table tbody tr:nth-of-type(even) {
+ 
     background-color: $table-bg-even;
 
 }
 
-.table tbody tr:nth-of-type(even) {
-    background-color: $table-bg-odd;
+.paginations{
+    .row{
+        margin: 0px 0px;
+    }
 }
+
 
 .pagination-iiner{
     justify-content: space-between;
     align-items: center;
-    background-color: $table-bg-odd;
-    padding: 10px 10px;
+    background-color: $table-bg-even;
+      padding: 5px 24px 4px 54px;
+
+    @media($sm-1679){
+        padding: 5px 14px 4px 20px;
+    }
+    @media($sm-1281){
+        padding: 4px 24px;
+    }
     @media($sm-767){
         flex-direction: column;
     }
     .result-txt{
         letter-spacing: 0.05px;
         color: #646464;
-        font-size: 14px;
-        line-height: 20px;
-        @media($sm-1679){
-            font-size: 12px;
-            line-height: 18px;
-        }
-        @media($sm-1481){
-            font-size: 10px;
-            line-height: 16px;   
-        }
+        font-size: 10px;
+        line-height: 16px;
+      
+       
     }
     .pagination{
         margin-bottom: 0px;
         li{
             a{
                 color: #646464;
-                font-size: 16px;
-                line-height: 22px;
-                @media($sm-1679){
-                    font-size: 14px;
-                    line-height: 20px;
-                }
-                @media($sm-1481){
-                    font-size: 12px;
-                    line-height: 18px;   
-                }
+                font-size: 12px;
+                line-height: 18px;
+               
               
             }
             &.active{
@@ -341,10 +399,15 @@ line-height: 22px;
           
             
             .page-link {
-                border:1px solid #D1EBEE;
-              
-                border-radius: 8px;
-                padding: 3px 10px;
+                border: 1px solid #D1EBEE;
+                 border-radius: 3px;
+                padding: 3px 1px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                line-height: 1;
+                min-width: 20px;
             }
         }
        
@@ -360,16 +423,16 @@ line-height: 22px;
             text-align:left;
             padding: 23px 40px 18px 40px;  
          @media($sm-1679){
-            padding: 23px 40px 18px 40px;   
+            padding: 15px 40px 15px 40px;   
         }
         @media($sm-1481){
-            padding: 23px 40px 18px 40px;  
+            padding: 15px 40px 15px 40px;  
         }
         @media($sm-1367){
-            padding: 23px 40px 18px 40px;   
+            padding: 15px 40px 15px 40px;  
         }
         @media($sm-1281){
-            padding: 23px 20px 18px 20px;  
+            padding: 15px 20px 15px 20px;  
         }
         }
 
@@ -377,16 +440,16 @@ line-height: 22px;
          text-align: left;
          padding: 23px 40px 18px 40px;  
          @media($sm-1679){
-            padding: 23px 40px 18px 40px;   
+            padding: 15px 40px 15px 40px;    
         }
         @media($sm-1481){
-            padding: 23px 40px 18px 40px;  
+            padding: 15px 40px 15px 40px;   
         }
         @media($sm-1367){
-            padding: 23px 40px 18px 40px;   
+            padding: 15px 40px 15px 40px;   
         }
         @media($sm-1281){
-            padding: 23px 20px 18px 20px;  
+            padding: 15px 20px 15px 20px;  
         }
         }
     }
@@ -415,3 +478,18 @@ border: 1px solid #DBE7E8;
     }
 }
    
+.filter-items{
+    .btn-common{
+        @media($sm-579){
+            margin-bottom: 20px;
+            &:last-child{
+                margin-bottom: 10px;
+            }
+        }
+       
+    }
+}
+
+span.sort:hover {
+    cursor: pointer;
+}

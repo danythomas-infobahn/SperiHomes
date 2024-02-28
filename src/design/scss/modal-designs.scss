@@ -1,4 +1,4 @@
-@import "./partials/partials";
+@import "partials/partials";
 
 
 
@@ -10,6 +10,12 @@
         }
         .modal-content{
             border-radius: 24px;
+            @media($sm-1281){
+                padding: 40px 30px;
+            }
+            @media($sm-991){
+                padding:30px 20px;
+            }
         }
         .modal-header{
             border-bottom: none !important;
@@ -42,11 +48,23 @@
         .modal-footer{
             padding-left: 80px;
             padding-right: 80px;
+
+            @media($sm-991){
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            @media($sm-1281){
+                padding-left: 20px;
+                padding-right: 20px;
+            }
         }
          
         .modal-footer{
             padding-bottom: 50px;
             border-top: none !important;
+            @media($sm-1281){
+                padding-bottom: 20px;
+            }
              
             .btn{
                 font-size: 14px;
@@ -54,6 +72,19 @@
                 max-width: 165px;
                 padding: 12px;
                 border-radius: 10px;
+
+                &.btn-outline-green{
+                    background: #FFFFFF;
+                    // border-radius: 23px;
+                    font-weight: 600;
+                    color: #24666C;
+                    border: 1px solid #24666C;
+                    .timeimg{
+                        margin-right: 10px;
+                        
+
+                    }
+                }
             }
         }
     }
@@ -98,4 +129,86 @@
         background-color: transparent;
     border-radius: 9px;
     padding: 1rem 0.75rem;
+    }
+
+
+    .btn.meeting-btn{
+        background: #D6F0F0;
+        border: 1px solid #9CC7CB;
+        color: #24666C; 
+        &:hover{
+            color: #fff;
+        }
+    }
+
+    .social{
+        .modal-content{
+            width: 600px;
+            margin: 0 auto;
+            .modal-header,
+            .modal-body,
+            .modal-footer{
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+        }
+    }
+
+    .modal-footer-sec{
+        display: flex;
+        justify-content: space-between;
+        .footer-sec{
+            width: 30%;
+        }
+        .footer-sec1{
+            display: flex;
+            flex: 1;
+            justify-content: end;
+            .btn{
+                margin-right: 10px;
+                &:last-child{
+                    margin-right: 0;
+                }
+            }
+
+        }
+    }
+
+    .add-link{
+        right:0;
+        top: 7px;
+        position: absolute;
+
+        letter-spacing: 0.24px;
+        color: #22919B;
+        font-size: 12px;
+        a{
+            text-decoration: none;
+            letter-spacing: 0.24px;
+            color: #22919B;
+            font-size: 12px;
+        }
+    }
+
+    .modal-header .btn-close{
+        @media($sm-991){
+            top: 0 !important;
+            right: 0 !important;
+        }
+    }
+
+    .modal-body{
+        @media($sm-991){
+            padding: 0px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+    }
+    .modal-title{
+
+    letter-spacing: 0.1px;
+    color: #226166;
+    font-size: 20px;
+    font-weight: 600;
     }
