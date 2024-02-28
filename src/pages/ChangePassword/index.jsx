@@ -147,12 +147,12 @@ const ChangePassword = () => {
                               Current Password
                               <span className="text-danger">*</span>
                             </label>
+                            {errorMessage.currentPassword && (
+                              <span className="error text-danger">
+                                {errorMessage.currentPassword}
+                              </span>
+                            )}
                           </div>
-                          {errorMessage.currentPassword && (
-                            <span className="error text-danger">
-                              {errorMessage.currentPassword}
-                            </span>
-                          )}
                         </div>
                         <div className="col">
                           <div className="form-floating desc-input">
@@ -185,12 +185,12 @@ const ChangePassword = () => {
                               New Password
                               <span className="text-danger">*</span>
                             </label>
+                            {errorMessage.newPassword && (
+                              <span className="error text-danger">
+                                {errorMessage.newPassword}
+                              </span>
+                            )}
                           </div>
-                          {errorMessage.newPassword && (
-                            <span className="error text-danger">
-                              {errorMessage.newPassword}
-                            </span>
-                          )}
                         </div>
                         <div className="col">
                           <div className="form-floating desc-input">
@@ -223,12 +223,12 @@ const ChangePassword = () => {
                               Confirm Password
                               <span className="text-danger">*</span>
                             </label>
+                            {errorMessage.confirmPassword && (
+                              <span className="error text-danger">
+                                {errorMessage.confirmPassword}
+                              </span>
+                            )}
                           </div>
-                          {errorMessage.confirmPassword && (
-                            <span className="error text-danger">
-                              {errorMessage.confirmPassword}
-                            </span>
-                          )}
                         </div>
                       </div>
                     </div>
