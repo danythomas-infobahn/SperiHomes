@@ -25,15 +25,17 @@ const DefaultMenu = ({ menu, subMenus, to, icon, isOpen, toggleCollapse }) => {
           <img src={icon} alt="usr manage" />
         </span>
         <span className="txt">{menu}</span>
-        <span className="ms-auto">
-          <ArrowDownIcon />
+        <span className="ms-auto drp-icon">
+          <div className="drp-ico">
+            <ArrowDownIcon />
+          </div>
         </span>
       </a>
 
       {subMenus
         ?.filter((e) => e.hasPermission === true)
         ?.map(({ menu, to }) => (
-          <div className={!isOpen ? 'collapse' : 'show'}>
+          <div className={`submenu_items ${!isOpen ? 'collapse' : 'show'}`}>
             <Link
               to={to}
               className={`link ${pathname === to && 'submenu_active'}`}

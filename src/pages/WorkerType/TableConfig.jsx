@@ -14,6 +14,7 @@ export const cols = [
     contentClass: 'table-content',
     sort: true,
     thclass: 'tb-head',
+    width: '300',
   },
   {
     name: 'Worker Count',
@@ -22,6 +23,7 @@ export const cols = [
     contentClass: 'table-content',
     sort: true,
     thclass: 'tb-head',
+    width: '200',
   },
   {
     name: 'Created At',
@@ -31,6 +33,7 @@ export const cols = [
     thclass: 'tb-head',
     sort: true,
     cell: DateFormat,
+    width: '400',
   },
   {
     name: 'Updated At',
@@ -40,5 +43,6 @@ export const cols = [
     thclass: 'tb-head',
     sort: true,
     cell: DateFormat,
+    width: '400',
   },
 ];

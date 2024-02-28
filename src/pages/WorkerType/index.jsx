@@ -85,6 +85,7 @@ const WorkerTypes = () => {
       },
       onDeleteClick: (row) => setState({ ...State, selectedForDelete: row }),
       cell: RenderAction,
+      width: '200',
     },
   ];
 
@@ -112,7 +113,9 @@ const WorkerTypes = () => {
 
             <AddEditModal
               isLoading={addEditLoader}
-              ModalHeading="Create WorkerType"
+              ModalHeading={
+                editData ? 'Update Worker Type' : 'Create Worker Type'
+              }
               show={showAddModal}
               formConfig={formConfig}
               handlePost={handlePost}
@@ -139,6 +142,7 @@ const WorkerTypes = () => {
                 ...params,
                 sortBy,
                 sortOrder: params?.sortOrder === -1 ? 1 : -1,
+                page: 1,
               })
             }
           />

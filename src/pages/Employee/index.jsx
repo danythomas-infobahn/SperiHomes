@@ -50,6 +50,7 @@ const Employee = () => {
       sort: true,
       thclass: 'tb-head',
       cell: RenderName,
+      width: '400',
     },
     {
       name: 'Phone No.',
@@ -58,6 +59,7 @@ const Employee = () => {
       sort: true,
       contentClass: 'table-content',
       thclass: 'tb-head',
+      width: '200',
     },
     {
       name: 'Email',
@@ -80,6 +82,7 @@ const Employee = () => {
       onDeleteClick: (row) =>
         setState({ ...state, selectedIdForDelete: row._id }),
       cell: RenderAction,
+      width: '200',
     },
   ];
 
@@ -171,6 +174,7 @@ const Employee = () => {
                 ...params,
                 sortBy,
                 sortOrder: params?.sortOrder === -1 ? 1 : -1,
+                page: 1,
               });
             }}
           />

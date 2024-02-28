@@ -20,6 +20,7 @@ const RenderModalFooter = ({
   handleSubmit,
   isLoading,
   profileClassName,
+  editData,
 }) => {
   return (
     <div className={`${profileClassName ? 'profile-btn' : ''} two-btn `}>
@@ -42,6 +43,8 @@ const RenderModalFooter = ({
           <div className="spinner-border spinner-border-sm" role="status">
             <span className="visually-hidden">Loading...</span>
           </div>
+        ) : editData ? (
+          'Update'
         ) : (
           'Save'
         )}
@@ -232,6 +235,7 @@ const RenderModalBody = ({
           handleSubmit={handleClick}
           isLoading={isLoading}
           profileClassName={profileClassName}
+          editData={editData}
         />
       </div>
     </div>

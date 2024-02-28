@@ -86,6 +86,7 @@ const Worker = () => {
       },
       onDeleteClick: (row) => setState({ ...State, selectedForDelete: row }),
       cell: RenderAction,
+      width: '200',
     },
   ];
 
@@ -112,7 +113,7 @@ const Worker = () => {
             />
 
             <AddEditModal
-              ModalHeading="Create Worker"
+              ModalHeading={editData ? 'Update Worker' : 'Create Worker'}
               isLoading={addEditLoader}
               show={showAddModal}
               formConfig={formConfig?.map((e) => {
@@ -147,6 +148,7 @@ const Worker = () => {
                 ...params,
                 sortBy,
                 sortOrder: params?.sortOrder === -1 ? 1 : -1,
+                page: 1,
               })
             }
           />
