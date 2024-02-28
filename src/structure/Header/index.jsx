@@ -42,7 +42,7 @@ function Header() {
             </li>
             <li className="nav-item dropdown user-drop-dwn">
               <div className="usr-img">
-                {isLoadingImage && <CommonSkeleton />}
+                {isLoadingImage && <CommonSkeleton borderRadius={100} />}
 
                 <img
                   src={profileData?.image || dummyImg}
