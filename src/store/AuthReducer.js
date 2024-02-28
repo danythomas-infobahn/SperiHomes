@@ -69,7 +69,6 @@ const useAuthReducer = create((set) => ({
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
-        errorMessage: 'Something went wrong fetching user profile',
         isProfileFetchLoading: false,
         isLoggedIn: false,
       });
