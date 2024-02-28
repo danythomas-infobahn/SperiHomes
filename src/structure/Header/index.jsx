@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import '../../design/scss/header.scss';
 import message from '../../assets/images/message.svg';
@@ -8,12 +9,20 @@ import changePass from '../../assets/images/change-password.svg';
 import signOut from '../../assets/images/Sign_out.svg';
 import modalsignout from '../../assets/images/signout.svg';
 import useAuthReducer from '../../store/AuthReducer';
+import CommonSkeleton from '../../components/CommonSkeleton';
 
 function Header() {
   const doLogout = useAuthReducer((state) => state.doLogout);
   const profileData = useAuthReducer((state) => state.profileData);
 
   const { firstName = '', lastName = '' } = profileData ?? {};
+
+  // State to track image loading
+  const [isLoadingImage, setIsLoadingImage] = useState(true);
+
+  const handleImageLoad = () => {
+    setIsLoadingImage(false);
+  };
 
   return (
     <div className="container-fluid">
@@ -33,7 +42,14 @@ function Header() {
             </li>
             <li className="nav-item dropdown user-drop-dwn">
               <div className="usr-img">
-                <img src={profileData?.image || dummyImg} alt="user" />
+                {isLoadingImage && <CommonSkeleton />}
+
+                <img
+                  src={profileData?.image || dummyImg}
+                  alt="user"
+                  onLoad={handleImageLoad} // Handle image load event
+                  style={{ display: isLoadingImage ? 'none' : 'block' }}
+                />
               </div>
               <a
                 className="nav-link dropdown-toggle"
