@@ -33,10 +33,10 @@
                 width: auto;
             }
             .dropdown-divider{
-                border-bottom: 1px solid #D1EBEE;
+                border-bottom: none;
                 border-top: none;
                 margin: 12px 0px;
-                opacity: 0.8;
+                opacity: 0;
                 @media($sm-1679){
                     margin: 12px 0px;
                 }
@@ -137,6 +137,9 @@
                     padding: 13px;
                     border:1px solid #DBE7E8;
                     border-radius: 100px;
+                    @media($sm-1679){
+                        padding: 10px;
+                    }
 
                     @media($sm-991){
                         padding: 8px;
@@ -148,6 +151,10 @@
                   img{
                     width: 17px;
                     height: 17px;
+                    @media($sm-1679){
+                        width: 15px;
+                        height: 15px;
+                    }
                     @media($sm-991){
                         width: 14px;
                         height: 14px;

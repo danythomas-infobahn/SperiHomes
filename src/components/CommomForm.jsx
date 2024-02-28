@@ -15,9 +15,14 @@ const RenderModalHeader = ({ ModalHeading }) => {
   );
 };
 
-const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
+const RenderModalFooter = ({
+  closeModal,
+  handleSubmit,
+  isLoading,
+  profileClassName,
+}) => {
   return (
-    <div className="two-btn">
+    <div className={`${profileClassName ? 'profile-btn' : ''} two-btn `}>
       <button
         type="button"
         onClick={closeModal}
@@ -53,6 +58,7 @@ const RenderModalBody = ({
   isLoading,
   handlePost,
   groupInputBy,
+  profileClassName,
 }) => {
   const Fields = {};
   formConfig.forEach(({ key }) => {
@@ -137,7 +143,11 @@ const RenderModalBody = ({
                     ...rest
                   }) => (
                     <>
-                      <div className="col-lg-6 col-sm-12">
+                      <div
+                        className={
+                          profileClassName ? 'col' : 'col-lg-6 col-sm-12'
+                        }
+                      >
                         {options && (
                           <Select
                             value={
@@ -216,6 +226,7 @@ const RenderModalBody = ({
           closeModal={closeModal}
           handleSubmit={handleClick}
           isLoading={isLoading}
+          profileClassName={profileClassName}
         />
       </div>
     </div>
@@ -233,6 +244,7 @@ const AddEditModal = ({
   isLoading,
   needModal = true,
   groupInputBy = 2,
+  profileClassName,
 }) => {
   return needModal ? (
     <CustomModal
@@ -248,6 +260,7 @@ const AddEditModal = ({
           closeModal={closeModal}
           isLoading={isLoading}
           groupInputBy={groupInputBy}
+          profileClassName={profileClassName}
         />
       }
     />
@@ -262,6 +275,7 @@ const AddEditModal = ({
         closeModal={closeModal}
         isLoading={isLoading}
         groupInputBy={groupInputBy}
+        profileClassName={profileClassName}
       />
     </>
   );
