@@ -96,7 +96,7 @@ const WorkerTypes = () => {
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}
         isLoading={addEditLoader}
-        deleteText={`Are you sure you want to delete ${selectedForDelete?.name}?`}
+        deleteText={`Are you sure you want to delete the worker type ${selectedForDelete?.name}?`}
       />
       <div className="page-body">
         <div className="prospect employee">

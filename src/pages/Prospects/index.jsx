@@ -88,8 +88,7 @@ const Prospects = () => {
       onEditClick: (row) => {
         setState({ ...State, editData: row, showAddModal: true });
       },
-      onDeleteClick: (row) =>
-        setState({ ...State, selectedIdForDelete: row._id }),
+      onDeleteClick: (row) => setState({ ...State, selectedIdForDelete: row }),
       cell: RenderAction,
       width: '200',
     },
@@ -121,7 +120,7 @@ const Prospects = () => {
 
   const confirmDelete = () => {
     deleteProspect({
-      id: selectedIdForDelete,
+      id: selectedIdForDelete._id,
       cb: () => {
         closeDeleteModal();
         getProspects({ params });
@@ -132,7 +131,7 @@ const Prospects = () => {
   return (
     <>
       <DeleteConfirmationModal
-        deleteText="Are you sure you want to delete this prospect?"
+        deleteText={`Are you sure you want to delete the prospect ${selectedIdForDelete?.name} ?`}
         show={selectedIdForDelete}
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}

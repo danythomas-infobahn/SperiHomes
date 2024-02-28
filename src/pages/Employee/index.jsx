@@ -79,8 +79,7 @@ const Employee = () => {
       onEditClick: (row) => {
         setState({ ...state, editData: row, showAddModal: true });
       },
-      onDeleteClick: (row) =>
-        setState({ ...state, selectedIdForDelete: row._id }),
+      onDeleteClick: (row) => setState({ ...state, selectedIdForDelete: row }),
       cell: RenderAction,
       width: '200',
     },
@@ -112,7 +111,7 @@ const Employee = () => {
 
   const confirmDelete = () => {
     deleteEmployee({
-      id: selectedIdForDelete,
+      id: selectedIdForDelete._id,
       cb: () => {
         closeDeleteModal();
         fetchEmployee({ params });
@@ -126,7 +125,7 @@ const Employee = () => {
         show={selectedIdForDelete}
         onCancel={closeDeleteModal}
         onConfirm={confirmDelete}
-        deleteText="Are you sure you want to delete this employee?"
+        deleteText={`Are you sure you want to delete the employee ${selectedIdForDelete?.firstName} ${selectedIdForDelete?.lastName}?`}
         isLoading={isBeingUpdated}
       />
       <div className="page-body">

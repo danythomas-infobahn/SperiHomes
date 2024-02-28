@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+
 import DefaultMenu from './components/DefaultMenu';
 import '../../design/scss/common.scss';
 import '../../design/scss/sidebar.scss';
@@ -11,6 +13,8 @@ import workerIcon from '../../assets/images/icon-workers.svg';
 import settingsIcon from '../../assets/images/icon-settings.svg';
 
 function SideNav() {
+  const { pathname } = useLocation();
+
   const menus = [
     {
       menu: 'Dashboard',
@@ -70,6 +74,18 @@ function SideNav() {
   ];
 
   const [menuState, setMenuState] = useState(menus);
+
+  useEffect(() => {
+    setMenuState(
+      menuState.map((e) => ({
+        ...e,
+        isOpen:
+          e?.subMenus && e.subMenus.some((eS) => eS?.to === pathname)
+            ? true
+            : e?.isOpen,
+      })),
+    );
+  }, [pathname]);
 
   const toggleCollapse = (menu) => {
     setMenuState(
