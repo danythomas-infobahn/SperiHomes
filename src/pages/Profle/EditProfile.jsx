@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../../design/scss/profile.scss';
 import UploadIcon from '../../assets/images/upload.svg';
@@ -14,17 +14,7 @@ const EditProfile = () => {
     (state) => state,
   );
 
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    phoneNumber: '',
-    email: '',
-    image: null,
-  });
-
-  useEffect(() => {
-    if (profileData) setFormData(profileData);
-  }, [profileData]);
+  const [image, setImage] = useState(null);
 
   const closeModal = () => navigate('/userprofile');
 
@@ -33,19 +23,16 @@ const EditProfile = () => {
   const handleFileChange = (event) => {
     const file = event?.target?.files[0];
 
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      image: file,
-    }));
+    setImage(file);
   };
 
-  const handlePatch = () => {
+  const handlePatch = (values) => {
+    const { value } = values;
     const formDataToSend = new FormData();
-    formDataToSend.append('firstName', formData.firstName);
-    formDataToSend.append('lastName', formData.lastName);
-    formDataToSend.append('phoneNumber', formData.phoneNumber);
-    formDataToSend.append('email', formData.email);
-    formDataToSend.append('image', formData.image);
+    formDataToSend.append('firstName', value.firstName);
+    formDataToSend.append('lastName', value.lastName);
+    formDataToSend.append('phoneNumber', value.phoneNumber);
+    if (image) formDataToSend.append('image', image);
 
     patchUserProfile({ value: formDataToSend, cb: actionCallback });
   };
@@ -87,7 +74,7 @@ const EditProfile = () => {
                   show={pathname === '/userprofile-edit'}
                   formConfig={formConfig}
                   handlePatch={handlePatch}
-                  editData={formData}
+                  editData={profileData}
                   closeModal={closeModal}
                 />
               </div>
