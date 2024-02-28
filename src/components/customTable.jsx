@@ -145,83 +145,91 @@ export default function CustomTable({
     );
   };
   return (
-    <div className="table-wrapper table-responsive ">
-      <table className="table table-striped">
-        {data?.length > 0 && !isLoading && (
-          <thead>
-            <tr>
-              {Sl && <th width="100">Sl.No</th>}
-              {columns?.map(({ thclass, sort, selector, name, thProps }) => (
-                <th scope="col" key={`head${name}`} {...thProps}>
-                  <div className={`${thclass} d-inline`}>{name}</div>
-                  {sort && (
-                    <span
-                      type="button"
-                      className="sort"
-                      onClick={() => onSorting(selector)}
-                    >
-                      <img src={sortSvg} alt="sort" />
-                    </span>
-                  )}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        )}
-        {/* {showLoader && <CustomLoader columns={columns} limit={limit} />} */}
-        {isLoading ? (
-          <CustomLoader columns={columns} limit={limit} />
-        ) : !data?.length ? (
-          <NoTableData columns={columns} />
-        ) : (
-          !showLoader && (
-            <tbody>
-              {data?.map((row, index) => (
-                <tr key={`row${row.id} `}>
-                  {Sl && <td>{index + slNo}</td>}
-                  {columns?.map(
-                    ({
-                      selector,
-                      cell,
-                      colClassName = '',
-                      contentClass = '',
-                      notView,
-                      ...rest
-                    }) =>
-                      cell ? (
-                        <td
-                          key={`cell${selector}`}
-                          onClick={() => {
-                            if (notView || !onView) return;
-                            onView(row);
-                          }}
-                        >
-                          <div className={contentClass}>
-                            {cell({ row, selector, ...rest })}
-                          </div>
-                        </td>
-                      ) : (
-                        <td
-                          className={`${colClassName}${
-                            !notView && onView ? ' cursor-pointer' : ''
-                          }`}
-                          key={`cell${selector}`}
-                          onClick={() => {
-                            if (notView || !onView) return;
-                            onView(row);
-                          }}
-                        >
-                          {row[selector]}
-                        </td>
+    <>
+      <div className="container-fluid">
+        <div className="row">
+          <div className="table-wrapper table-responsive ">
+            <table className="table table-striped">
+              {data?.length > 0 && !isLoading && (
+                <thead>
+                  <tr>
+                    {Sl && <th width="100">Sl.No</th>}
+                    {columns?.map(
+                      ({ thclass, sort, selector, name, thProps }) => (
+                        <th scope="col" key={`head${name}`} {...thProps}>
+                          <div className={`${thclass} d-inline`}>{name}</div>
+                          {sort && (
+                            <span
+                              type="button"
+                              className="sort"
+                              onClick={() => onSorting(selector)}
+                            >
+                              <img src={sortSvg} alt="sort" />
+                            </span>
+                          )}
+                        </th>
                       ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          )
-        )}
-      </table>
+                    )}
+                  </tr>
+                </thead>
+              )}
+              {/* {showLoader && <CustomLoader columns={columns} limit={limit} />} */}
+              {isLoading ? (
+                <CustomLoader columns={columns} limit={limit} />
+              ) : !data?.length ? (
+                <NoTableData columns={columns} />
+              ) : (
+                !showLoader && (
+                  <tbody>
+                    {data?.map((row, index) => (
+                      <tr key={`row${row.id} `}>
+                        {Sl && <td>{index + slNo}</td>}
+                        {columns?.map(
+                          ({
+                            selector,
+                            cell,
+                            colClassName = '',
+                            contentClass = '',
+                            notView,
+                            ...rest
+                          }) =>
+                            cell ? (
+                              <td
+                                key={`cell${selector}`}
+                                onClick={() => {
+                                  if (notView || !onView) return;
+                                  onView(row);
+                                }}
+                              >
+                                <div className={contentClass}>
+                                  {cell({ row, selector, ...rest })}
+                                </div>
+                              </td>
+                            ) : (
+                              <td
+                                className={`${colClassName}${
+                                  !notView && onView ? ' cursor-pointer' : ''
+                                }`}
+                                key={`cell${selector}`}
+                                onClick={() => {
+                                  if (notView || !onView) return;
+                                  onView(row);
+                                }}
+                              >
+                                {row[selector]}
+                              </td>
+                            ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                )
+              )}
+            </table>
+          </div>
+        </div>
+      </div>
       {renderPagination() || null}
-    </div>
+    </>
   );
 }
