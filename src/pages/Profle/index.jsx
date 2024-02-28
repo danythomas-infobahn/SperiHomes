@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import '../../design/scss/profile.scss';
+import { useState } from 'react';
 import FirstNameIcon from '../../assets/images/first_name.svg';
 import LastNameIcon from '../../assets/images/last_name.svg';
 import EmailIcon from '../../assets/images/email_id.svg';
@@ -8,6 +9,7 @@ import EditIcon from '../../assets/images/edit1.svg';
 import EachDetail from './EachDetail';
 import DummyPic from '../../assets/images/dummy.png';
 import useAuthReducer from '../../store/AuthReducer';
+import CommonSkeleton from '../../components/CommonSkeleton';
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -21,6 +23,13 @@ const Profile = () => {
     image,
   } = profileData ?? {};
 
+  // State to track image loading
+  const [isLoadingImage, setIsLoadingImage] = useState(true);
+
+  const handleImageLoad = () => {
+    setIsLoadingImage(false);
+  };
+
   return (
     <div className="page-body">
       <div className="container-fluid">
@@ -30,7 +39,13 @@ const Profile = () => {
             <div className="profile-inner">
               <div className="col-md-2 profile-pic">
                 <div className="profile-img ">
-                  <img src={image || DummyPic} alt="profile-pic" />
+                  {isLoadingImage && <CommonSkeleton height={150} />}
+                  <img
+                    src={image || DummyPic}
+                    alt="profile-pic"
+                    onLoad={handleImageLoad} // Handle image load event
+                    style={{ display: isLoadingImage ? 'none' : 'block' }}
+                  />
                 </div>
               </div>
               <div className="profile-details col-md-9">
