@@ -35,6 +35,12 @@ const ChangePassword = () => {
         break;
       case 'newPassword':
         setNewPassword(value);
+        if (!/^[a-zA-Z0-9]+$/.test(value) && !!value?.trim())
+          return setErrorMessage((prevState) => ({
+            ...prevState,
+            newPassword: 'Password must be alphanumerical',
+          }));
+
         setErrorMessage((prevState) => ({
           ...prevState,
           newPassword: value ? '' : 'Please enter your new password.',
