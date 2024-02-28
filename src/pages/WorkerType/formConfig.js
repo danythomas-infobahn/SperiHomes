@@ -12,12 +12,4 @@ export const formConfig = [
       return false;
     },
   },
-  {
-    label: 'Type',
-    key: 'workerTypeId',
-    handleValidation: (value, label) => {
-      if (isEmpty(value, label)) return isEmpty(value, label);
-      return false;
-    },
-  },
 ];
