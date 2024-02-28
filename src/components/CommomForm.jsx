@@ -62,6 +62,7 @@ const RenderModalBody = ({
   handlePost,
   groupInputBy,
   profileClassName,
+  workerClassName,
 }) => {
   const Fields = {};
   formConfig.forEach(({ key }) => {
@@ -126,7 +127,6 @@ const RenderModalBody = ({
   for (let i = 0; i < formConfig.length; i += groupInputBy) {
     arrayOfArrays.push(formConfig.slice(i, i + groupInputBy));
   }
-
   return (
     <div className="modal-body">
       <div className="lead-form">
@@ -148,7 +148,9 @@ const RenderModalBody = ({
                     <>
                       <div
                         className={
-                          profileClassName ? 'col' : 'col-lg-6 col-sm-12'
+                          profileClassName || workerClassName
+                            ? 'col'
+                            : 'col-lg-6 col-sm-12'
                         }
                       >
                         <div
@@ -219,7 +221,6 @@ const RenderModalBody = ({
                           )}
                         </div>
                       </div>
-
                       {fieldArray?.length < groupInputBy &&
                         Array.from({
                           length: groupInputBy - fieldArray.length,
@@ -255,15 +256,18 @@ const AddEditModal = ({
   needModal = true,
   groupInputBy = 2,
   profileClassName,
+  className,
+  workerClassName,
 }) => {
   return needModal ? (
     <CustomModal
-      className="workerTypeModal"
+      className={className}
       show={show}
       closeModal={closeModal}
       header={<RenderModalHeader ModalHeading={ModalHeading} />}
       body={
         <RenderModalBody
+          workerClassName={workerClassName}
           formConfig={formConfig}
           editData={editData}
           handlePost={handlePost}

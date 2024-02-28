@@ -191,3 +191,24 @@ position: relative;
     font-size: 13px;
 
 }
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.react-select__option.css-d7l1ni-option{
+    background-color: #25666C;
+    color:#fff;
+    font-size: 13px;
+}
+
+
+.workerTypeModal .modal-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
