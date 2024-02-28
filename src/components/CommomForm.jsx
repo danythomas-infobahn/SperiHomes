@@ -148,11 +148,10 @@ const RenderModalBody = ({
                           profileClassName ? 'col' : 'col-lg-6 col-sm-12'
                         }
                       >
-                        {options && (
-                          <>
-                            <label className="text-capitalize select-label">
-                              {label}
-                            </label>
+                        <div
+                          className={`${options ? 'form-control form-select' : 'form-floating desig-inp'} ${isDisabledOnEdit ? 'field-disabled' : ''}`}
+                        >
+                          {options && (
                             <Select
                               value={
                                 Data[key]?.value && {
@@ -163,7 +162,6 @@ const RenderModalBody = ({
                                 }
                               }
                               placeholder={`Select ${label}`}
-                              className="form-control form-select"
                               onChange={({ value }) =>
                                 handleChange({
                                   value,
@@ -176,17 +174,8 @@ const RenderModalBody = ({
                               options={options}
                               {...rest}
                             />
-                            {Data?.[key]?.error && (
-                              <span className="error-txt form-error">
-                                {Data?.[key]?.error}
-                              </span>
-                            )}
-                          </>
-                        )}
-                        {!options && (
-                          <div
-                            className={`form-floating desig-inp ${isDisabledOnEdit ? 'field-disabled' : ''}`}
-                          >
+                          )}
+                          {!options && (
                             <input
                               type={type || 'text'}
                               className="form-control"
@@ -208,21 +197,25 @@ const RenderModalBody = ({
                               disabled={editData && isDisabledOnEdit}
                               {...rest}
                             />
-                            <label htmlFor="floatingInput">
-                              {label}
-                              {!hideRequireSymbol && (
-                                <span className="text-danger">*</span>
-                              )}
-                            </label>
-
-                            {Data?.[key]?.error && (
-                              <span className="error-txt form-error">
-                                {Data?.[key]?.error}
-                              </span>
+                          )}
+                          <label
+                            htmlFor="floatingInput"
+                            className={`${options && 'text-capitalize select-label'}`}
+                          >
+                            {label}
+                            {!hideRequireSymbol && (
+                              <span className="text-danger">*</span>
                             )}
-                          </div>
-                        )}
+                          </label>
+
+                          {Data?.[key]?.error && (
+                            <span className="error-txt form-error">
+                              {Data?.[key]?.error}
+                            </span>
+                          )}
+                        </div>
                       </div>
+
                       {fieldArray?.length < groupInputBy &&
                         Array.from({
                           length: groupInputBy - fieldArray.length,

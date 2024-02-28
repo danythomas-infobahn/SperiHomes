@@ -149,14 +149,14 @@ label.select-label {
     position: absolute;
     z-index: 1;
     font-size: 12px;
-    top: 91px;
+    top: -8px;
     background: #fff;
-    left: 37px;
+    left: 15px;
     color: #35475e !important;
 }
 
 .form-control.form-select {
-
+position: relative;
     .css-1jqq78o-placeholder {
         font-size: 13px;
         color: #35475e !important;
