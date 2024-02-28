@@ -99,7 +99,7 @@ function Header() {
         </div>
 
         <div
-          className="modal change-pass fade employee-modal logout-modal"
+          className="modal change-pass fade employee-modal logout-modal1"
           id="logoutModal"
           tabIndex="-1"
           aria-labelledby="logoutModalLabel"
