@@ -55,12 +55,12 @@ function Header() {
                     to="/userprofile"
                     style={{ all: 'unset', cursor: 'pointer' }}
                   >
-                    <div className="dropdown-item">
+                    <a className="dropdown-item" href="# ">
                       <span className="img">
                         <img src={profile} alt="profile" />
                       </span>
                       <span className="name">My Profile</span>
-                    </div>
+                    </a>
                   </NavLink>
                 </li>
                 <li className="mob-only-items">
@@ -136,7 +136,7 @@ function Header() {
                     data-bs-dismiss="modal"
                     onClick={() => doLogout()}
                   >
-                    Submit
+                    Confirm
                   </button>
                 </div>
               </div>

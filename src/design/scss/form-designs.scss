@@ -1,13 +1,23 @@
-@import "./partials/partials";
+@import "partials/partials";
 
+.form-inp-wrp{
+    margin-bottom: 30px;
+}
 .form-floating.form-floating{
     border: 1px solid $borderLight;
     border-radius: 12px;
-    @media($sm-991  ){
-        margin-bottom: 20px;
+    margin-bottom: 30px;
+    @media($sm-1199 ){
+        margin-bottom: 25px;
     }
-    
-    input{
+    .input-group-text{
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+    }
+    .form-control,
+    .form-select{
         border: none !important;
         box-shadow: none !important;
         padding-top: 10px !important;
@@ -15,8 +25,10 @@
         border-radius: 12px;
         height: 50px;
         min-height: 50px;
-
-       
+        font-size: 13px; 
+    }
+    textarea.form-control{
+        min-height: 100px;
     }
     & > label{
         padding: 5px 10px;
@@ -27,18 +39,38 @@
         color: $txtColor !important;
         font-size: 13px;
         z-index: 0;
+        .req{
+            color: #ff0000;
+            font-size: 0.875em;
+        }
     }
     & >.form-control-plaintext~label,
     & >.form-control:focus~label,
     & >.form-control:not(:placeholder-shown)~label,
     & >.form-select~label{
-
         top: -10px !important;
         transform: scale(.85) translateY(-0.4rem) translateX(0.15rem) !important;
         height: unset !important;
     }
 }
 
+.form-check{
+    .form-check-input{
+        box-shadow: none !important;
+        border: 1px solid #98CBD0;
+        width: 15px;
+        height: 15px; 
+    }
+    .form-check-input:checked{
+        background-color: #25666C;
+        border-color: #25666C;
+    }
+}
+.lead-form{
+    .mb-lg-3{
+        margin-bottom: 0 !important;
+    }
+}
 
 // .input-group {
 //     position: relative;
@@ -57,38 +89,57 @@
     background-color: transparent;
 }
 
-.form-control.form-select {
-    padding: 6px;
+.form-floating>.form-select {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 13px;
+    border: none;
 }
 
 .form-select {
-    .css-t3ipsp-control:hover {
-            border: none !important;
-            box-shadow: none;
-        }
-    
-        .css-t3ipsp-control {
-            border: none !important;
-            box-shadow: none;
-        }
-    .css-1nmdiq5-menu {
-        left: -1px !important
-    }
-    .css-1u9des2-indicatorSeparator {
-            width: 0 !important;
-        }
+.css-13cymwt-control{
+    border: none;
+}}
 
-    .css-13cymwt-control {
+.form-control.form-select {
+    padding: 6px;
+
+    .css-13cymwt-control{
         border: none;
+        box-shadow: none;
+    }
+    .css-1u9des2-indicatorSeparator{
+    width:0 !important;
+    }
+    .css-t3ipsp-control:hover {
+        border: none;
+        box-shadow: none;
+    }
+    .css-1nmdiq5-menu{
+        left:-4px !important
+        }
+}
+
+
+
+.lead-form{
+    label{
+    
+            .star{
+                color: red;
+            }
+           
+      
     }
 }
 
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+
+.filters-inputs-wrp{
+    .form-floating.form-floating{
+        margin-bottom: 0;
+        @media($sm-1199 ){
+            margin-bottom: 25px;
+        }
+    }  
 }
 
-input[type=number] {
-    -moz-appearance: textfield;
-}

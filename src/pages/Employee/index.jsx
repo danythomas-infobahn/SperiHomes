@@ -152,28 +152,28 @@ const Employee = () => {
               isLoading={isBeingUpdated}
               ModalHeading={`${editData ? 'Update' : 'Create'} Employee`}
             />
-
-            <CustomTable
-              Sl
-              pagination={{ currentPage: params?.page, limit: params?.limit }}
-              tableClasses="px-start"
-              count={totalEmployeeCount ?? 10}
-              columns={cols}
-              isLoading={isLoading}
-              data={employees ?? []}
-              onPageChange={(currentPage) =>
-                setParams({ ...params, page: currentPage })
-              }
-              setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
-              onSorting={(sortBy) => {
-                setParams({
-                  ...params,
-                  sortBy,
-                  sortOrder: params?.sortOrder === -1 ? 1 : -1,
-                });
-              }}
-            />
           </div>
+
+          <CustomTable
+            Sl
+            pagination={{ currentPage: params?.page, limit: params?.limit }}
+            tableClasses="px-start"
+            count={totalEmployeeCount ?? 10}
+            columns={cols}
+            isLoading={isLoading}
+            data={employees ?? []}
+            onPageChange={(currentPage) =>
+              setParams({ ...params, page: currentPage })
+            }
+            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            onSorting={(sortBy) => {
+              setParams({
+                ...params,
+                sortBy,
+                sortOrder: params?.sortOrder === -1 ? 1 : -1,
+              });
+            }}
+          />
         </div>
       </div>
     </>

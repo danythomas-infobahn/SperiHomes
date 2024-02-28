@@ -15,16 +15,21 @@ const RenderModalHeader = ({ ModalHeading }) => {
   );
 };
 
-const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
+const RenderModalFooter = ({
+  closeModal,
+  handleSubmit,
+  isLoading,
+  profileClassName,
+}) => {
   return (
-    <div className="two-btn">
+    <div className={`${profileClassName ? 'profile-btn' : ''} two-btn `}>
       <button
         type="button"
         onClick={closeModal}
         className="btn-common close"
         data-bs-dismiss="modal"
       >
-        Close
+        Cancel
       </button>
       <button
         type="submit"
@@ -38,7 +43,7 @@ const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
             <span className="visually-hidden">Loading...</span>
           </div>
         ) : (
-          'Submit'
+          'Save'
         )}
       </button>
     </div>
@@ -53,6 +58,7 @@ const RenderModalBody = ({
   isLoading,
   handlePost,
   groupInputBy,
+  profileClassName,
 }) => {
   const Fields = {};
   formConfig.forEach(({ key }) => {
@@ -123,7 +129,7 @@ const RenderModalBody = ({
       <div className="lead-form">
         <form>
           {arrayOfArrays?.map((fieldArray) => (
-            <div className="mb-5">
+            <div className="mb-lg-3 mb-sm-0">
               <div className="permInputs row ">
                 {fieldArray?.map(
                   ({
@@ -137,31 +143,40 @@ const RenderModalBody = ({
                     ...rest
                   }) => (
                     <>
-                      <div className="col">
+                      <div
+                        className={
+                          profileClassName ? 'col' : 'col-lg-6 col-sm-12'
+                        }
+                      >
                         {options && (
-                          <Select
-                            value={
-                              Data[key]?.value && {
-                                ...Data[key],
-                                label: options?.find(
-                                  (e) => e?.value === Data[key]?.value,
-                                )?.label,
+                          <>
+                            <label className="text-capitalize select-label">
+                              {label}
+                            </label>
+                            <Select
+                              value={
+                                Data[key]?.value && {
+                                  ...Data[key],
+                                  label: options?.find(
+                                    (e) => e?.value === Data[key]?.value,
+                                  )?.label,
+                                }
                               }
-                            }
-                            placeholder="Select"
-                            className="form-control form-select"
-                            onChange={({ value }) =>
-                              handleChange({
-                                value,
-                                key,
-                                handleValidation,
-                                label,
-                              })
-                            }
-                            disabled={editData && isDisabledOnEdit}
-                            options={options}
-                            {...rest}
-                          />
+                              placeholder={`Select ${label}`}
+                              className="form-control form-select"
+                              onChange={({ value }) =>
+                                handleChange({
+                                  value,
+                                  key,
+                                  handleValidation,
+                                  label,
+                                })
+                              }
+                              disabled={editData && isDisabledOnEdit}
+                              options={options}
+                              {...rest}
+                            />
+                          </>
                         )}
                         {!options && (
                           <div className="form-floating desig-inp">
@@ -192,13 +207,13 @@ const RenderModalBody = ({
                                 <span className="text-danger">*</span>
                               )}
                             </label>
-                          </div>
-                        )}
 
-                        {Data?.[key]?.error && (
-                          <span className="error text-danger">
-                            {Data?.[key]?.error}
-                          </span>
+                            {Data?.[key]?.error && (
+                              <span className="error-txt form-error">
+                                {Data?.[key]?.error}
+                              </span>
+                            )}
+                          </div>
                         )}
                       </div>
                       {fieldArray?.length < groupInputBy &&
@@ -216,6 +231,7 @@ const RenderModalBody = ({
           closeModal={closeModal}
           handleSubmit={handleClick}
           isLoading={isLoading}
+          profileClassName={profileClassName}
         />
       </div>
     </div>
@@ -233,6 +249,7 @@ const AddEditModal = ({
   isLoading,
   needModal = true,
   groupInputBy = 2,
+  profileClassName,
 }) => {
   return needModal ? (
     <CustomModal
@@ -248,6 +265,7 @@ const AddEditModal = ({
           closeModal={closeModal}
           isLoading={isLoading}
           groupInputBy={groupInputBy}
+          profileClassName={profileClassName}
         />
       }
     />
@@ -262,6 +280,7 @@ const AddEditModal = ({
         closeModal={closeModal}
         isLoading={isLoading}
         groupInputBy={groupInputBy}
+        profileClassName={profileClassName}
       />
     </>
   );

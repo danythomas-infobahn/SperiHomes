@@ -29,7 +29,7 @@ export const formConfig = [
     },
   },
   {
-    label: 'Type',
+    label: 'category',
     key: 'workerTypeId',
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) return isEmpty(value, label);

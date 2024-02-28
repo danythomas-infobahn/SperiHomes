@@ -76,6 +76,7 @@ const EditProfile = () => {
                   handlePatch={handlePatch}
                   editData={profileData}
                   closeModal={closeModal}
+                  profileClassName
                 />
               </div>
             </div>

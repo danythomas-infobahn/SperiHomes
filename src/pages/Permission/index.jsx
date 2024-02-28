@@ -150,21 +150,21 @@ const Permission = () => {
               isLoading={isBeingUpdated}
               ModalHeading={`${editData ? 'Update' : 'Create'} Employee`}
             />
-
-            <CustomTable
-              Sl
-              pagination={{ currentPage: params?.page, limit: params?.limit }}
-              tableClasses="px-start"
-              count={totalDesignationCount ?? 10}
-              columns={cols}
-              isLoading={isLoading}
-              data={desginations ?? []}
-              onPageChange={(currentPage) =>
-                setParams({ ...params, page: currentPage })
-              }
-              setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
-            />
           </div>
+
+          <CustomTable
+            Sl
+            pagination={{ currentPage: params?.page, limit: params?.limit }}
+            tableClasses="px-start"
+            count={totalDesignationCount ?? 10}
+            columns={cols}
+            isLoading={isLoading}
+            data={desginations ?? []}
+            onPageChange={(currentPage) =>
+              setParams({ ...params, page: currentPage })
+            }
+            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+          />
         </div>
       </div>
     </>

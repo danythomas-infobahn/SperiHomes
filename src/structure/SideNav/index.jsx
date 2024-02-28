@@ -3,6 +3,7 @@ import DefaultMenu from './components/DefaultMenu';
 import '../../design/scss/common.scss';
 import '../../design/scss/sidebar.scss';
 import logo from '../../assets/images/logo-dark-green.svg';
+import mobIcon from '../../assets/images/logo-icon.svg';
 import darkModeIcon from '../../assets/images/icon-darktoggle.svg';
 import dashboardIcon from '../../assets/images/icon-dashboard.svg';
 import prospectIcon from '../../assets/images/icon-prospect.svg';
@@ -83,7 +84,8 @@ function SideNav() {
     <div className="sidebar">
       <div className="logoWrp">
         <a href="# " className="logo">
-          <img src={logo} alt="dashboard" />
+          <img src={logo} alt="dashboard" className="dt-logo" />
+          <img src={mobIcon} alt="dashboard" className="mb-logo" />
         </a>
       </div>
 

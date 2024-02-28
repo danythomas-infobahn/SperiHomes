@@ -157,30 +157,30 @@ const Prospects = () => {
               handlePatch={handlePatch}
               closeModal={() => setState({ ...State, showAddModal: false })}
               isLoading={isBeingUpdated}
-              ModalHeading={`${!editData ? 'Add' : 'Update'} Prospect`}
-            />
-
-            <CustomTable
-              Sl
-              pagination={{ currentPage: params?.page, limit: params?.limit }}
-              tableClasses="px-start"
-              count={totalProspectCount ?? 10}
-              columns={cols}
-              isLoading={isLoading}
-              data={prospects ?? []}
-              onPageChange={(currentPage) =>
-                setParams({ ...params, page: currentPage })
-              }
-              onSorting={(sortBy) =>
-                setParams({
-                  ...params,
-                  sortBy,
-                  sortOrder: params?.sortOrder === 'asc' ? 'desc' : 'asc',
-                })
-              }
-              setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+              ModalHeading={`${!editData ? 'Create' : 'Update'} Prospect`}
             />
           </div>
+
+          <CustomTable
+            Sl
+            pagination={{ currentPage: params?.page, limit: params?.limit }}
+            tableClasses="px-start"
+            count={totalProspectCount ?? 10}
+            columns={cols}
+            isLoading={isLoading}
+            data={prospects ?? []}
+            onPageChange={(currentPage) =>
+              setParams({ ...params, page: currentPage })
+            }
+            onSorting={(sortBy) =>
+              setParams({
+                ...params,
+                sortBy,
+                sortOrder: params?.sortOrder === 'asc' ? 'desc' : 'asc',
+              })
+            }
+            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+          />
         </div>
       </div>
     </>

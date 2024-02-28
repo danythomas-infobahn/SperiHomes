@@ -116,7 +116,7 @@ const Worker = () => {
               isLoading={addEditLoader}
               show={showAddModal}
               formConfig={formConfig?.map((e) => {
-                if (e.label === 'Type')
+                if (e.label === 'category')
                   e.options = WorkerTypes?.map((f) => ({
                     label: f.name,
                     value: f._id,
@@ -128,28 +128,28 @@ const Worker = () => {
               editData={editData}
               closeModal={closeModal}
             />
-
-            <CustomTable
-              Sl
-              pagination={{ currentPage: params?.page, limit: params?.limit }}
-              tableClasses="px-start"
-              count={workerCount}
-              columns={columnConfig}
-              isLoading={isLoading}
-              data={Workers}
-              onPageChange={(currentPage) =>
-                setParams({ ...params, page: currentPage })
-              }
-              setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
-              onSorting={(sortBy) =>
-                setParams({
-                  ...params,
-                  sortBy,
-                  sortOrder: params?.sortOrder === -1 ? 1 : -1,
-                })
-              }
-            />
           </div>
+
+          <CustomTable
+            Sl
+            pagination={{ currentPage: params?.page, limit: params?.limit }}
+            tableClasses="px-start"
+            count={workerCount}
+            columns={columnConfig}
+            isLoading={isLoading}
+            data={Workers}
+            onPageChange={(currentPage) =>
+              setParams({ ...params, page: currentPage })
+            }
+            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            onSorting={(sortBy) =>
+              setParams({
+                ...params,
+                sortBy,
+                sortOrder: params?.sortOrder === -1 ? 1 : -1,
+              })
+            }
+          />
         </div>
       </div>
     </>

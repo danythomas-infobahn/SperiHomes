@@ -19,6 +19,11 @@ $primary-font:"Poppins", sans-serif;
         position: absolute;
         top: -30px;
         right: -28px;
+
+        @media($sm-991){
+          top: 0;
+          right: 0;
+        }
     }
  }
  .modal-dialog {
@@ -30,6 +35,10 @@ $primary-font:"Poppins", sans-serif;
   .modal-content {
    padding: 60px;
    border-radius: 23px;
+
+   @media($sm-991){
+    padding: 20px;
+   }
   }
   .custom-label {
     color: #174043;
@@ -109,6 +118,9 @@ $primary-font:"Poppins", sans-serif;
   .two-btn {
     display: flex;
     justify-content: end;
+    @media($sm-991){
+      padding-top: 20px;
+    }
     button{
         padding: 11px 42px;
         margin-right: 10px;
@@ -171,11 +183,23 @@ padding: 1rem 0.75rem;
     top: 8px;
     left: 20px;
     padding: 4px 35px;
+    @media($sm-991){
+      top: 10px;
+      left: 20px;
+      padding: 7px 15px;
+      font-size: 12px;
+    }
   }
 }
 .form-floating1{
   .form-select {
     padding: 1rem 0.75rem;
+
+    @media($sm-991){
+      font-size: 12px;
+      padding: 0px 10px;
+      padding-left: 21px;
+    }
 }
 }
 
@@ -184,4 +208,18 @@ padding: 1rem 0.75rem;
 span.error.text-danger{
   position: absolute;
   font-size: 11px;
+  // padding-top: 5px;
 }
+
+.modal-body{
+  @media($sm-991){
+    padding: 0px;
+  }
+}
+.modal-title{
+
+  letter-spacing: 0.1px;
+  color: #226166;
+  font-size: 20px;
+  font-weight: 600;
+  }
