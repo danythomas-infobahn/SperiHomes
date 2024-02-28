@@ -13,6 +13,8 @@ const Prospects = () => {
     page: 1,
     limit: 10,
     searchTerm: '',
+    sortBy: 'createdAt',
+    sortOrder: 'asc',
   });
   const [State, setState] = useState({
     showAddModal: false,
@@ -137,7 +139,7 @@ const Prospects = () => {
             <CommonHeader
               tableTitle="Prospect List"
               isAddEnabled
-              addModalLabel="Add Prospect"
+              addModalLabel="Create Lead"
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
               }
@@ -168,6 +170,13 @@ const Prospects = () => {
               data={prospects ?? []}
               onPageChange={(currentPage) =>
                 setParams({ ...params, page: currentPage })
+              }
+              onSorting={(sortBy) =>
+                setParams({
+                  ...params,
+                  sortBy,
+                  sortOrder: params?.sortOrder === 'asc' ? 'desc' : 'asc',
+                })
               }
               setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
             />

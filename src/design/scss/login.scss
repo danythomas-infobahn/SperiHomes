@@ -15,8 +15,9 @@
    }
    button.eye-icon {
     position: absolute;
-    right: 14px;
-    top: 14px;
+    right: 10px;
+    top: 0;
+    bottom: 0;
     background: none;
     border: none
 }
@@ -182,6 +183,21 @@
         }
         .eye-ico{
             position: relative;
+            top: 0;
+            right: 0;
+            bottom: 0;
+        }
+        .inp_ico{
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+             
+             
         }
         .form-control{
             padding: 18px 30px;
@@ -203,14 +219,14 @@
                 padding-left: 40px;
                 background-size: 13px !important;
             }
-            &.username{
-                background:  url(../../assets/images/icon-mail.svg) no-repeat;
-                background-color: #FCFEFE;
-            }
-            &.passw{
-                background:  url(../../assets/images/icon-lock.svg) no-repeat;
-                background-color: #FCFEFE;
-            }
+            // &.username{
+            //     background:  url(../../assets/images/icon-mail.svg) no-repeat;
+            //     background-color: #FCFEFE;
+            // }
+            // &.passw{
+            //     background:  url(../../assets/images/icon-lock.svg) no-repeat;
+            //     background-color: #FCFEFE;
+            // }
             &::placeholder{
                 color: #7AB6BA;
                 font-size: 15px;
@@ -253,5 +269,22 @@
         }
     }
     
+}
+
+.login-form-error{
+    position: absolute;
+    text-align: center;
+    left: 0;
+    right: 0;
+    bottom: 50px;
+    @media ($sm-1281){
+        bottom: 35px;
+    }
+    @media ($sm-1199){
+        bottom: 16px;
+    }
+    @media ($sm-991){
+        bottom: 20px;
+    }
 }
 

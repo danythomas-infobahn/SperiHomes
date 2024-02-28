@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../../design/scss/profile.scss';
 import UploadIcon from '../../assets/images/upload.svg';
@@ -14,24 +14,32 @@ const EditProfile = () => {
     (state) => state,
   );
 
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    phoneNumber: '',
-    email: '',
-  });
-
-  useEffect(() => {
-    if (profileData) setFormData(profileData);
-  }, [profileData]);
+  const [image, setImage] = useState(null);
 
   const closeModal = () => navigate('/userprofile');
 
   const actionCallback = () => closeModal();
 
-  const handlePatch = ({ value }) => {
-    patchUserProfile({ value, cb: actionCallback });
+  const handleFileChange = (event) => {
+    const file = event?.target?.files[0];
+
+    setImage(file);
   };
+
+  const handlePatch = (values) => {
+    const { value } = values;
+    const formDataToSend = new FormData();
+    formDataToSend.append('firstName', value.firstName);
+    formDataToSend.append('lastName', value.lastName);
+    formDataToSend.append('phoneNumber', value.phoneNumber);
+    if (image) formDataToSend.append('image', image);
+
+    patchUserProfile({ value: formDataToSend, cb: actionCallback });
+  };
+
+  // const handlePatch = ({ value }) => {
+  //   patchUserProfile({ value, cb: actionCallback });
+  // };
 
   return (
     <div className="page-body">
@@ -48,12 +56,14 @@ const EditProfile = () => {
                   <label htmlFor="file-input" className="camera-icon">
                     <img src={UploadIcon} alt="camera" />
                   </label>
-                  {/* <input
+
+                  <input
                     type="file"
                     id="file-input"
                     className="file-input"
                     accept="image/*"
-                  /> */}
+                    onChange={handleFileChange}
+                  />
                 </div>
               </div>
               <div className="profile-details col-md-10">
@@ -64,7 +74,7 @@ const EditProfile = () => {
                   show={pathname === '/userprofile-edit'}
                   formConfig={formConfig}
                   handlePatch={handlePatch}
-                  editData={formData}
+                  editData={profileData}
                   closeModal={closeModal}
                 />
               </div>

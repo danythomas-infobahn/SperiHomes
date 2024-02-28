@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
+import { ArrowDownIcon } from '../icons';
 
 const DefaultMenu = ({ menu, subMenus, to, icon, isOpen, toggleCollapse }) => {
   const { pathname } = useLocation();
@@ -24,13 +25,19 @@ const DefaultMenu = ({ menu, subMenus, to, icon, isOpen, toggleCollapse }) => {
           <img src={icon} alt="usr manage" />
         </span>
         <span className="txt">{menu}</span>
+        <span className="ms-auto">
+          <ArrowDownIcon />
+        </span>
       </a>
 
       {subMenus
         ?.filter((e) => e.hasPermission === true)
         ?.map(({ menu, to }) => (
           <div className={!isOpen ? 'collapse' : 'show'}>
-            <Link to={to} className="link">
+            <Link
+              to={to}
+              className={`link ${pathname === to && 'submenu_active'}`}
+            >
               <ul>
                 <li>{menu}</li>
               </ul>

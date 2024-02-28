@@ -155,7 +155,11 @@ export default function CustomTable({
                 <th scope="col" key={`head${name}`} {...thProps}>
                   <div className={`${thclass} d-inline`}>{name}</div>
                   {sort && (
-                    <span className="sort" onClick={() => onSorting(selector)}>
+                    <span
+                      type="button"
+                      className="sort"
+                      onClick={() => onSorting(selector)}
+                    >
                       <img src={sortSvg} alt="sort" />
                     </span>
                   )}

@@ -7,7 +7,7 @@ import {
 
 export const formConfig = [
   {
-    label: 'Name',
+    label: 'First Name',
     key: 'name',
     handleValidation: (value, label) => {
       if (isEmpty(value, label)) return isEmpty(value, label);
@@ -17,11 +17,19 @@ export const formConfig = [
       return false;
     },
   },
+  // {
+  //   label: 'Last Name',
+  //   key: 'company',
+  //   hideRequireSymbol: true,
+  //   handleValidation: (value, label) => {
+  //     return false;
+  //   },
+  // },
   {
     label: 'Company',
     key: 'company',
-    handleValidation: (value, label) => {
-      if (isEmpty(value, label)) return isEmpty(value, label);
+    hideRequireSymbol: true,
+    handleValidation: () => {
       return false;
     },
   },

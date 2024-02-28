@@ -132,6 +132,7 @@ const RenderModalBody = ({
                     options,
                     handleValidation,
                     isDisabledOnEdit,
+                    hideRequireSymbol,
                     type,
                     ...rest
                   }) => (
@@ -177,13 +178,19 @@ const RenderModalBody = ({
                                   label,
                                 })
                               }
-                              value={Data[key]?.value}
+                              value={
+                                type === 'number'
+                                  ? parseInt(Data[key]?.value, 10)
+                                  : Data[key]?.value
+                              }
                               disabled={editData && isDisabledOnEdit}
                               {...rest}
                             />
                             <label htmlFor="floatingInput">
                               {label}
-                              <span>*</span>
+                              {!hideRequireSymbol && (
+                                <span className="text-danger">*</span>
+                              )}
                             </label>
                           </div>
                         )}

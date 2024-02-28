@@ -29,7 +29,7 @@ export const formConfig = [
     },
   },
   {
-    label: 'Email',
+    label: 'Email Address',
     key: 'email',
     isDisabledOnEdit: true,
     handleValidation: (value, label) => {
