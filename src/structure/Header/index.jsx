@@ -136,7 +136,7 @@ function Header() {
                     data-bs-dismiss="modal"
                     onClick={() => doLogout()}
                   >
-                    Submit
+                    Confirm
                   </button>
                 </div>
               </div>
