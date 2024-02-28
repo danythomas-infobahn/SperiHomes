@@ -157,7 +157,7 @@ const Prospects = () => {
               handlePatch={handlePatch}
               closeModal={() => setState({ ...State, showAddModal: false })}
               isLoading={isBeingUpdated}
-              ModalHeading={`${!editData ? 'Create' : 'Update'} Prospects`}
+              ModalHeading={`${!editData ? 'Create' : 'Update'} Prospect`}
             />
           </div>
 

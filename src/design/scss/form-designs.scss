@@ -133,3 +133,13 @@
     }
 }
 
+
+.filters-inputs-wrp{
+    .form-floating.form-floating{
+        margin-bottom: 0;
+        @media($sm-1199 ){
+            margin-bottom: 25px;
+        }
+    }  
+}
+
