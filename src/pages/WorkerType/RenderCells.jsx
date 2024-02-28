@@ -21,7 +21,7 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
         </span>
         {row?.workersCount <= 0 && (
           <span
-            data-tooltip-id="edit"
+            data-tooltip-id="delete"
             type="button"
             onClick={() => {
               if (row?.workersCount > 0) {
