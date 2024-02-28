@@ -223,3 +223,23 @@ span.error.text-danger{
   font-size: 20px;
   font-weight: 600;
   }
+
+  .logout-modal{
+    &.change-pass{
+      .modal-header .btn-close{
+        top: 6px;
+      }
+  
+        .modal-content{
+          padding: 10px 50px 35px 50px;
+            .profile-img{
+              width: 82px;
+              height: 82px;
+            }
+        }
+    } 
+  }
+
+  .logout-modal1{
+    padding: 50px;
+  }
