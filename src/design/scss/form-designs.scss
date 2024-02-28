@@ -168,3 +168,8 @@ position: relative;
     input{
      color:#79A1A5 !important;}
     }
+.form-select {
+    @media($sm-991) {
+        margin-bottom: 25px;
+    }
+}
