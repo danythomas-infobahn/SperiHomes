@@ -52,15 +52,13 @@ const EditProfile = () => {
             <div className="profile-inner">
               <div className="col-md-2">
                 <div className="profile-img">
-                  <div>
-                    <img
-                      src={
-                        image ? URL?.createObjectURL(image) : profileData?.image
-                      }
-                      alt="Profile"
-                      id="profile-picture"
-                    />
-                  </div>
+                  <img
+                    src={
+                      image ? URL?.createObjectURL(image) : profileData?.image
+                    }
+                    alt="Profile"
+                    id="profile-picture"
+                  />
                   <label htmlFor="file-input" className="camera-icon">
                     <img src={UploadIcon} alt="camera" />
                   </label>
