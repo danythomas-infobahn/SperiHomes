@@ -143,7 +143,7 @@ const Prospects = () => {
             <CommonHeader
               tableTitle="Prospect List"
               isAddEnabled
-              addModalLabel="Create Lead"
+              addModalLabel="Add Prospect"
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
               }
