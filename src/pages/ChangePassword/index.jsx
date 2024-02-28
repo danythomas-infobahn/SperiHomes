@@ -110,7 +110,7 @@ const ChangePassword = () => {
         <div className="row">
           <div className="profile-sec">
             <div className="top-head">Change Password</div>
-            <div className="profile-inner">
+            <div className="profile-inner change-password">
               <div className="col-md-12">
                 <div className="lead-form">
                   <form onSubmit={handleSubmit}>
@@ -233,7 +233,7 @@ const ChangePassword = () => {
                       </div>
                     </div>
 
-                    <div className="two-btn">
+                    <div className="two-btn change-btn">
                       <button
                         type="button"
                         onClick={() => navigate('/userprofile')}

@@ -240,3 +240,34 @@
         background: none;
         border: none;
     }}
+
+    
+  .change-btn{
+    &.two-btn{
+
+        @media($sm-479){
+            flex-wrap: wrap;
+            justify-content: start;
+            margin-top: 10px;
+            padding-top: 10px;
+           
+        }
+     
+       .btn-common{
+        margin-bottom: 10px;
+       }
+    }
+  }
+
+  .change-password{
+    .permInputs{
+        .col{
+            &:last-child{
+                .form-floating{
+                    margin-bottom: 10px;
+                }
+              
+            }
+        }
+    }
+  }
