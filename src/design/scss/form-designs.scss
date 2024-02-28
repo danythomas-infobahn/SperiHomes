@@ -173,3 +173,14 @@ position: relative;
         margin-bottom: 25px;
     }
 }
+
+.react-select-container {
+    .react-select {
+        &__control {
+            &--is-focused {
+                border: none !important;
+                box-shadow: none !important;
+            }
+        }
+    }
+}
