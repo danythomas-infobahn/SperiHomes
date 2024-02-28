@@ -99,13 +99,13 @@ function Header() {
         </div>
 
         <div
-          className="modal change-pass fade employee-modal"
+          className="modal change-pass fade employee-modal logout-modal"
           id="logoutModal"
           tabIndex="-1"
           aria-labelledby="logoutModalLabel"
           aria-hidden="true"
         >
-          <div className="modal-dialog">
+          <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
               <div className="modal-header">
                 <button

@@ -14,7 +14,8 @@ const DeleteConfirmationModal = ({
 }) => {
   return (
     <CustomModal
-      className="modal change-pass fade employee-modal"
+      className="modal change-pass fade employee-modal 
+      logout-modal"
       show={show}
       closeModal={onCancel}
       body={
