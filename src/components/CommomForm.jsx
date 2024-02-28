@@ -152,7 +152,7 @@ const RenderModalBody = ({
                         }
                       >
                         <div
-                          className={`${options ? 'form-control form-select' : 'form-floating desig-inp'} ${isDisabledOnEdit ? 'field-disabled' : ''}`}
+                          className={`${options ? 'form-control form-select react-select-container' : 'form-floating desig-inp'} ${isDisabledOnEdit ? 'field-disabled' : ''}`}
                         >
                           {options && (
                             <Select
@@ -165,6 +165,7 @@ const RenderModalBody = ({
                                 }
                               }
                               placeholder={`Select ${label}`}
+                              classNamePrefix="react-select"
                               onChange={({ value }) =>
                                 handleChange({
                                   value,
@@ -257,6 +258,7 @@ const AddEditModal = ({
 }) => {
   return needModal ? (
     <CustomModal
+      className="workerTypeModal"
       show={show}
       closeModal={closeModal}
       header={<RenderModalHeader ModalHeading={ModalHeading} />}
