@@ -113,7 +113,7 @@ const Worker = () => {
             />
 
             <AddEditModal
-              ModalHeading="Create Worker"
+              ModalHeading={editData ? 'Update Worker' : 'Create Worker'}
               isLoading={addEditLoader}
               show={showAddModal}
               formConfig={formConfig?.map((e) => {

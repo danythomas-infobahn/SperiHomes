@@ -1,4 +1,4 @@
-@import "partials/partials";
+@import "./partials/partials";
 
 .sidebar{
     background-color: #F8F9FC;
@@ -51,9 +51,47 @@
             font-size: 14px;
             padding-top: 10px;
             padding-bottom: 10px;
+            &:not(.collapsed){
+                 .drp-ico{
+                    transform: rotate(270deg);
+                 }
+            }
             ul{
                 list-style: none;
             }
+        }
+        .submenu_items{
+            ul{
+                list-style: none;
+            }
+            .link{
+                position: relative;
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+                margin-top: 5px;
+                margin-bottom: 5px;
+                &:before{
+                    content: '';
+                    position: absolute;
+                    left: -18px;
+                    top: 0;
+                    bottom: 0;
+                    width: 2px;
+                   
+                }
+                &:hover{
+                    background-color: transparent !important;
+                    color: #489BA2 !important;
+                }
+                &.submenu_active{
+                    color: #24666C;
+                    font-weight: 500;
+                    &:before{
+                        background-color: #226166;
+                    }
+               }
+            }
+            
         }
         .menu{
             padding: 0;
@@ -77,7 +115,7 @@
                 padding: 12px 16px;
                 display: flex;
                 border-radius: 7px;
-                
+                 
                 @media ($sm-1679){
                     font-size: 14px;
                 }
@@ -128,6 +166,7 @@
                 }
                 &:not(.darkmode-toggle){
                     &.active,
+                    
                     &:hover{
                         background-color: #25666C;
                         color: #ffffff;

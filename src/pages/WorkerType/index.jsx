@@ -113,7 +113,9 @@ const WorkerTypes = () => {
 
             <AddEditModal
               isLoading={addEditLoader}
-              ModalHeading="Create WorkerType"
+              ModalHeading={
+                editData ? 'Update Worker Type' : 'Create Worker Type'
+              }
               show={showAddModal}
               formConfig={formConfig}
               handlePost={handlePost}
