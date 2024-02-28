@@ -225,3 +225,18 @@
 
     }
   }
+
+  .profile-sec{
+
+    .form-floating.form-floating .input-group-text{
+        border: none;
+        background-color: transparent;
+    }
+    .eye-icon {
+        position: absolute;
+        right: 10px;
+        top: 11px;
+        bottom: 0;
+        background: none;
+        border: none;
+    }}

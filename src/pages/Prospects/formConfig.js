@@ -60,6 +60,6 @@ export const formConfig = [
       }
       return false;
     },
-    type: 'number',
+    type: 'text',
   },
 ];

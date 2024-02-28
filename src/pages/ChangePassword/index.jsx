@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import '../../design/scss/profile.scss';
 import useUserReducer from '../../store/User';
+import { EyeCloseIcon, EyeOpenIcon } from '../Authentication/svgIcons';
 
 const ChangePassword = () => {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -16,6 +17,12 @@ const ChangePassword = () => {
   const changePassword = useUserReducer((state) => state.changePassword);
   const isLoading = useUserReducer((state) => state.isLoading);
   const navigate = useNavigate();
+
+  const [passwordVisibility, setPasswordVisibility] = useState({
+    currentPassword: false,
+    newPassword: false,
+    confirmPassword: false,
+  });
 
   const handleChange = (name, value) => {
     switch (name) {
@@ -77,6 +84,25 @@ const ChangePassword = () => {
       setErrorMessage(errors);
     }
   };
+  const togglePasswordVisibility = (key) =>
+    setPasswordVisibility({
+      ...passwordVisibility,
+      [key]: !passwordVisibility[key],
+    });
+
+  const renderPasswordVisibility = (isVisible) => {
+    if (isVisible)
+      return (
+        <div className="eye-icon show">
+          <EyeOpenIcon />
+        </div>
+      );
+    return (
+      <div className="eye-icon">
+        <EyeCloseIcon />
+      </div>
+    );
+  };
 
   return (
     <div className="page-body">
@@ -93,7 +119,11 @@ const ChangePassword = () => {
                         <div className="col">
                           <div className="form-floating desig-inp">
                             <input
-                              type="password"
+                              type={
+                                passwordVisibility.currentPassword
+                                  ? 'text'
+                                  : 'password'
+                              }
                               className="form-control"
                               id="floatingName"
                               placeholder="password"
@@ -102,6 +132,17 @@ const ChangePassword = () => {
                                 handleChange('currentPassword', e.target.value)
                               }
                             />
+                            <span
+                              type="button"
+                              onClick={() =>
+                                togglePasswordVisibility('currentPassword')
+                              }
+                              className="input-group-text"
+                            >
+                              {renderPasswordVisibility(
+                                passwordVisibility.currentPassword,
+                              )}
+                            </span>
                             <label htmlFor="floatingInput">
                               Current Password
                               <span className="text-danger">*</span>
@@ -116,7 +157,11 @@ const ChangePassword = () => {
                         <div className="col">
                           <div className="form-floating desc-input">
                             <input
-                              type="password"
+                              type={
+                                passwordVisibility.newPassword
+                                  ? 'text'
+                                  : 'password'
+                              }
                               className="form-control"
                               id="floatingDesc"
                               placeholder="password"
@@ -125,6 +170,17 @@ const ChangePassword = () => {
                                 handleChange('newPassword', e.target.value)
                               }
                             />
+                            <span
+                              type="button"
+                              onClick={() =>
+                                togglePasswordVisibility('newPassword')
+                              }
+                              className="input-group-text"
+                            >
+                              {renderPasswordVisibility(
+                                passwordVisibility.newPassword,
+                              )}
+                            </span>
                             <label htmlFor="floatingPassword">
                               New Password
                               <span className="text-danger">*</span>
@@ -139,7 +195,11 @@ const ChangePassword = () => {
                         <div className="col">
                           <div className="form-floating desc-input">
                             <input
-                              type="password"
+                              type={
+                                passwordVisibility.confirmPassword
+                                  ? 'text'
+                                  : 'password'
+                              }
                               className="form-control"
                               id="floatingpas"
                               placeholder="password"
@@ -148,6 +208,17 @@ const ChangePassword = () => {
                                 handleChange('confirmPassword', e.target.value)
                               }
                             />
+                            <span
+                              type="button"
+                              onClick={() =>
+                                togglePasswordVisibility('confirmPassword')
+                              }
+                              className="input-group-text"
+                            >
+                              {renderPasswordVisibility(
+                                passwordVisibility.confirmPassword,
+                              )}
+                            </span>
                             <label htmlFor="floatingPassword">
                               Confirm Password
                               <span className="text-danger">*</span>
