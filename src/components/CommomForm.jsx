@@ -24,7 +24,7 @@ const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
         className="btn-common close"
         data-bs-dismiss="modal"
       >
-        Close
+        Cancel
       </button>
       <button
         type="submit"
@@ -38,7 +38,7 @@ const RenderModalFooter = ({ closeModal, handleSubmit, isLoading }) => {
             <span className="visually-hidden">Loading...</span>
           </div>
         ) : (
-          'Submit'
+          'Save'
         )}
       </button>
     </div>
