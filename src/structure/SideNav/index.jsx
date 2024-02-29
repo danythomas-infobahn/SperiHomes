@@ -112,6 +112,17 @@ function SideNav() {
 
   return (
     <div className={expand ? 'sidebar show' : 'sidebar'}>
+      <div className="st-wrp">
+        <button
+          type="button"
+          onClick={() => setExpand(!expand)}
+          className="sidebar-toggle"
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
       <div className="logoWrp">
         <a href="# " className="logo">
           <img src={logo} alt="dashboard" className="dt-logo" />
