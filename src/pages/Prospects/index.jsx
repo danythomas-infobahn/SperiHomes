@@ -34,7 +34,9 @@ const Prospects = () => {
   const editProspect = useProspectReducer((state) => state.editProspect);
   const deleteProspect = useProspectReducer((state) => state.deleteProspect);
   const isBeingUpdated = useProspectReducer((state) => state.isBeingUpdated);
-  const { exportProspectData } = useProspectReducer((state) => state);
+  const { exportProspectData, isExportLoading } = useProspectReducer(
+    (state) => state,
+  );
   const totalProspectCount = useProspectReducer(
     (state) => state.totalProspectCount,
   );
@@ -218,7 +220,7 @@ const Prospects = () => {
                 { label: 'Excel', value: 'excel' },
               ]}
               exportTitle="Export"
-              exportLoader={false}
+              exportLoader={isExportLoading}
             />
             <AddEditModal
               editData={editData}
