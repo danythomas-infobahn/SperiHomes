@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import useAlertReducer from './AlertReducer';
 import Workerservice from '../services/workerService';
+import { downloadFile } from '../utils/utils';
 
 const useWorkerReducer = create((set) => ({
   isLoading: false,
@@ -9,6 +10,8 @@ const useWorkerReducer = create((set) => ({
   Workers: null,
   workerCount: null,
   addEditLoader: false,
+  WorkersExcelUrl: null,
+  isLoadingExcel: false,
   createWorker: async ({ formData, cb }) => {
     try {
       set({ addEditLoader: true });
@@ -75,6 +78,19 @@ const useWorkerReducer = create((set) => ({
         addEditLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
+    }
+  },
+  getWorkersXlx: async ({ params }) => {
+    try {
+      set({ isLoadingExcel: true });
+      const { data } = await Workerservice.getWorker(params);
+      set({
+        WorkersExcelUrl: data?.url,
+        isLoadingExcel: false,
+      });
+      downloadFile({ link: data?.url, fileName: 'workers' });
+    } catch (error) {
+      set({ errorMessage: error.message, isLoadingExcel: false });
     }
   },
 }));
