@@ -98,6 +98,7 @@
             color: #25666C;
             @media($sm-1281){
                 padding: 10px;
+                display: inline-block;
             }
         }
     }
@@ -105,9 +106,13 @@
     .profile-name {
         display: flex;
         padding-bottom: 56px;
-        @media($sm-991){
+        @media($sm-767){
             padding-bottom: 0px;
             flex-direction: column;
+        }
+        @media($sm-991){
+            padding-bottom: 0px;
+         
         }
     }
 }
