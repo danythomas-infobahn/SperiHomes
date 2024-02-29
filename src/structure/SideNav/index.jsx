@@ -11,10 +11,12 @@ import dashboardIcon from '../../assets/images/icon-dashboard.svg';
 import prospectIcon from '../../assets/images/icon-prospect.svg';
 import workerIcon from '../../assets/images/icon-workers.svg';
 import settingsIcon from '../../assets/images/icon-settings.svg';
+import useWindowSize from '../../hooks/useWindowSize';
 
 function SideNav() {
   const { pathname } = useLocation();
   const [expand, setExpand] = useState(false);
+  const { width } = useWindowSize();
 
   const menus = [
     {
@@ -77,28 +79,35 @@ function SideNav() {
   const [menuState, setMenuState] = useState(menus);
 
   useEffect(() => {
-    setMenuState(
-      menuState.map((e) => ({
-        ...e,
-        isOpen:
-          e?.subMenus && e.subMenus.some((eS) => eS?.to === pathname)
-            ? true
-            : e?.isOpen,
-      })),
-    );
-  }, [pathname]);
-
-  useEffect(() => {
-    if (menuState.some((e) => e?.isOpen)) setExpand(true);
-  }, [menuState]);
+    if (width > 991)
+      setMenuState(
+        menuState.map((e) => ({
+          ...e,
+          isOpen:
+            e?.subMenus && e.subMenus.some((eS) => eS?.to === pathname)
+              ? true
+              : e?.isOpen,
+        })),
+      );
+    else {
+      setMenuState(menuState.map((e) => ({ ...e, isOpen: false })));
+      setExpand(false);
+    }
+  }, [pathname, width]);
 
   const toggleCollapse = (menu) => {
     setMenuState(
       menuState.map((e) => ({
         ...e,
-        isOpen: e.menu === menu ? !e.isOpen : e.isOpen,
+        isOpen:
+          e.menu === menu
+            ? width < 991 && !expand
+              ? true
+              : !e.isOpen
+            : e.isOpen,
       })),
     );
+    setExpand(!expand);
   };
 
   return (
