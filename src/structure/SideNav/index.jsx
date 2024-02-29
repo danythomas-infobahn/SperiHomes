@@ -14,6 +14,7 @@ import settingsIcon from '../../assets/images/icon-settings.svg';
 
 function SideNav() {
   const { pathname } = useLocation();
+  const [expand, setExpand] = useState(false);
 
   const menus = [
     {
@@ -87,6 +88,10 @@ function SideNav() {
     );
   }, [pathname]);
 
+  useEffect(() => {
+    if (menuState.some((e) => e?.isOpen)) setExpand(true);
+  }, [menuState]);
+
   const toggleCollapse = (menu) => {
     setMenuState(
       menuState.map((e) => ({
@@ -97,7 +102,7 @@ function SideNav() {
   };
 
   return (
-    <div className="sidebar">
+    <div className={expand ? 'sidebar show' : 'sidebar'}>
       <div className="logoWrp">
         <a href="# " className="logo">
           <img src={logo} alt="dashboard" className="dt-logo" />
