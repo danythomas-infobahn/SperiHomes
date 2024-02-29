@@ -29,7 +29,7 @@ const ImportModal = ({ showModal, closeModal }) => {
           return obj;
         });
 
-        console.log('arrayOfObjects', arrayOfObjects);
+        // console.log('arrayOfObjects', arrayOfObjects);
       };
       reader.readAsArrayBuffer(file);
     }

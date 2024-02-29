@@ -6,7 +6,12 @@ import useProspectReducer from '../../store/ProspectReducer';
 import AddEditModal from '../../components/CommomForm';
 import ImportModal from './Modals/ImportModal';
 import { formConfig } from './formConfig';
-import { DateFormat, RenderAction, RenderName } from './RenderCells';
+import {
+  DateFormat,
+  RenderAction,
+  RenderName,
+  changeStatus,
+} from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Prospects = () => {
@@ -99,6 +104,25 @@ const Prospects = () => {
       sort: true,
       cell: DateFormat,
       width: '400',
+    },
+    {
+      name: 'Status',
+      selector: 'updatedAt',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      cell: ({ row }) =>
+        changeStatus({
+          row,
+          Options: [
+            { value: 'block', label: 'Block' },
+            { value: 'active', label: 'Active' },
+          ],
+          handleClick: (change) => {
+            console.log('row', row._id, change);
+          },
+        }),
+      width: '200',
     },
     {
       name: 'Actions',

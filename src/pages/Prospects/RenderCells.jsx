@@ -47,6 +47,40 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
   );
 };
 
+export const changeStatus = ({ row, handleClick, Options }) => {
+  return (
+    <div className="cta">
+      <div className="dropdown">
+        <button
+          className="btn btn-secondary dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          Active
+        </button>
+        <ul className="dropdown-menu">
+          {Options?.filter(({ value }) => value !== 'active')?.map(
+            ({ value, label }) => (
+              <li key={label}>
+                <button
+                  className="dropdown-item"
+                  type="button"
+                  onClick={() => handleClick(value)}
+                >
+                  <span className="img">
+                    <img src={edit} alt="statue-btn" />
+                  </span>{' '}
+                  <span className="txt">{label}</span>
+                </button>
+              </li>
+            ),
+          )}
+        </ul>
+      </div>
+    </div>
+  );
+};
 export const DateFormat = ({ row, selector }) => {
   const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
   return formattedDate;
@@ -60,4 +94,10 @@ RenderAction.propTypes = {
 
 RenderName.propTypes = {
   row: Proptypes.node,
+};
+
+changeStatus.propTypes = {
+  row: Proptypes.node,
+  handleClick: Proptypes.node,
+  Options: Proptypes.node,
 };
