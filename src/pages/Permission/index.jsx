@@ -5,7 +5,7 @@ import CommonHeader from '../../components/CommonHeader';
 import usePermissionReducer from '../../store/PermissionReducer';
 import AddEditModal from '../../components/CommomForm';
 // import { formConfig } from './formConfig';
-import { RenderAction } from './RenderCells';
+import { DateFormat, RenderAction } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Permission = () => {
@@ -65,6 +65,26 @@ const Permission = () => {
       sort: true,
       contentClass: 'table-content',
       thclass: 'tb-head',
+    },
+    {
+      name: 'Created At',
+      selector: 'createdAt',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: DateFormat,
+      width: '400',
+    },
+    {
+      name: 'Modified At',
+      selector: 'updatedAt',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: DateFormat,
+      width: '400',
     },
     {
       name: 'Actions',

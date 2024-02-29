@@ -1,4 +1,6 @@
 /* eslint-disable react/prop-types */
+import moment from 'moment';
+
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
 // import { getInitials } from '../../utils/utils';
@@ -14,6 +16,11 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
       </span>
     </div>
   );
+};
+
+export const DateFormat = ({ row, selector }) => {
+  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
+  return formattedDate;
 };
 
 // export const RenderName = ({ row }) => {

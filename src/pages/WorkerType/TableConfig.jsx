@@ -36,7 +36,7 @@ export const cols = [
     width: '400',
   },
   {
-    name: 'Updated At',
+    name: 'Modified At',
     selector: 'updatedAt',
     tableClasses: 'table-striped',
     contentClass: 'table-content',

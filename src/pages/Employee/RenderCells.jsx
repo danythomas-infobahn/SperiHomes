@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { Tooltip } from 'react-tooltip';
+import moment from 'moment';
 
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
@@ -47,4 +48,9 @@ export const RenderName = ({ row }) => {
       {row?.lastName}
     </>
   );
+};
+
+export const DateFormat = ({ row, selector }) => {
+  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
+  return formattedDate;
 };

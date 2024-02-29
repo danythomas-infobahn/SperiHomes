@@ -1,4 +1,10 @@
+import moment from 'moment';
 import { RenderName } from './RenderCells';
+
+export const DateFormat = ({ row, selector }) => {
+  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
+  return formattedDate;
+};
 
 export const cols = [
   {
@@ -36,5 +42,25 @@ export const cols = [
     sort: true,
     thclass: 'tb-head',
     width: '300',
+  },
+  {
+    name: 'Created At',
+    selector: 'createdAt',
+    tableClasses: 'table-striped',
+    contentClass: 'table-content',
+    thclass: 'tb-head',
+    sort: true,
+    cell: DateFormat,
+    width: '400',
+  },
+  {
+    name: 'Modified At',
+    selector: 'updatedAt',
+    tableClasses: 'table-striped',
+    contentClass: 'table-content',
+    thclass: 'tb-head',
+    sort: true,
+    cell: DateFormat,
+    width: '400',
   },
 ];

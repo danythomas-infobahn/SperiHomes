@@ -5,7 +5,7 @@ import CommonHeader from '../../components/CommonHeader';
 import useEmployeeReducer from '../../store/EmployeeReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
-import { RenderAction, RenderName } from './RenderCells';
+import { DateFormat, RenderAction, RenderName } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Employee = () => {
@@ -69,7 +69,26 @@ const Employee = () => {
       contentClass: 'table-content',
       thclass: 'tb-head',
     },
-
+    {
+      name: 'Created At',
+      selector: 'createdAt',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: DateFormat,
+      width: '400',
+    },
+    {
+      name: 'Modified At',
+      selector: 'updatedAt',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: DateFormat,
+      width: '400',
+    },
     {
       name: 'Actions',
       selector: 'linksInfo',
