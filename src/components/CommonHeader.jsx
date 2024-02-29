@@ -139,14 +139,12 @@ function CommonHeader({
                       <img src={drop} alt="drop-dwn" />
                     </span>
                   ) : (
-                    <Spinner
-                      size="sm"
-                      as="span"
-                      animation="border"
-                      variant="light"
-                      aria-hidden="true"
-                      className="custom-spinner"
-                    />
+                    <div
+                      className="spinner-border spinner-border-sm"
+                      role="status"
+                    >
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
                   )}
                 </button>
                 <ul className="dropdown-menu" aria-labelledby="actionDropdown">

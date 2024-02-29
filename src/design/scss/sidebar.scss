@@ -3,6 +3,7 @@
 .sidebar{
     background-color: #F8F9FC;
     max-width: 300px;
+    transition: all ease-in-out 0.1s;
     @media($sm-1481){
         max-width: 266px;
     } 
@@ -12,6 +13,8 @@
     @media ($sm-991){
         max-width: 72px;
         position: fixed;
+        z-index: 9;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
     }
     flex: 1;
     min-height: 100vh;
@@ -220,13 +223,13 @@
             span{
                 max-width: 18px;
                 &:nth-child(1){
-                    transform: rotate(45deg) translate(5px,5px); 
+                    transform: rotate(45deg) translate(3px,4px); 
                 }
                 &:nth-child(2){
                     opacity: 0;  
                 }
                 &:nth-child(3){
-                    transform: rotate(-45deg)  translate(5px,-5px); 
+                    transform: rotate(-45deg)  translate(3px,-4px); 
                 }
             }
         }
@@ -274,20 +277,19 @@
     }
     position: absolute;
     left: calc(100% + 15px);
-    top: 15px;
+    top: 5px;
     .sidebar-toggle{
+        padding: 5px;
         width: 30px;
         height: 30px;
         background: transparent;
         border: none !important;
-        padding: 0;
         span{
             width: 100%;
-           
             border-bottom: 2px solid #226166;
             display: block;
-            margin-top: 5px;
-            margin-bottom: 5px;
+            margin-top: 3px;
+            margin-bottom: 3px;
         }
         &.side-open{
             

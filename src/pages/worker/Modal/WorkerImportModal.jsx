@@ -1,3 +1,4 @@
+/* eslint-disable no-useless-return */
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import * as XLSX from 'xlsx';
@@ -6,13 +7,11 @@ import CustomModal from '../../../components/CustomModal';
 
 const ImportModal = ({ showModal, closeModal, data }) => {
   const [selectedFile, setSelectedFile] = useState(null);
-  console.log('selectedFile', selectedFile);
-  console.log('data', data);
 
-  // const [err, setErr] = useState({
-  //   file: '',
-  //   category: '',
-  // });
+  const [err, setErr] = useState({
+    file: '',
+    category: '',
+  });
 
   const transformedData = data?.map((item) => ({
     id: item?._id,
@@ -22,14 +21,17 @@ const ImportModal = ({ showModal, closeModal, data }) => {
 
   const [selectedOption, setSelectedOption] = useState({ id: null, name: '' });
 
-  console.log('selectedOption', selectedOption);
-
   const handleSelectChange = (selectedItem) => {
     setSelectedOption(selectedItem);
+    // Clear previous errors
+    setErr({
+      category: '',
+    });
   };
 
   // download sample
-  const downloadSample = () => {
+  const downloadSample = (e) => {
+    e.preventDefault();
     const data = [
       ['First Name', 'Last Name', 'Email', 'Phone Number'],
       ['Sample', 's', 'Sample@example.com', '1234567890'],
@@ -43,7 +45,7 @@ const ImportModal = ({ showModal, closeModal, data }) => {
   };
 
   const handleFileChange = (e) => {
-    const file = e.target.files[0];
+    const file = e?.target?.files[0];
     setSelectedFile(file);
 
     if (file) {
@@ -59,15 +61,37 @@ const ImportModal = ({ showModal, closeModal, data }) => {
       };
       reader.readAsArrayBuffer(file);
     }
+    setErr({
+      file: '',
+    });
   };
 
-  // const handleSave = () => {
-  //   if (!categoryName?.value) {
-  //     setError.category('choose Category');
-  //   } else {
-  //     setError('');
-  //   }
-  // };
+  const handleSave = (e) => {
+    e.preventDefault();
+    if (!selectedOption?.value) {
+      setErr((prevErr) => ({
+        ...prevErr,
+        category: 'Category is required',
+      }));
+    } else {
+      setErr((prevErr) => ({
+        ...prevErr,
+        category: '',
+      }));
+    }
+
+    if (!selectedFile) {
+      setErr((prevErr) => ({
+        ...prevErr,
+        file: 'File is required',
+      }));
+    } else {
+      setErr((prevErr) => ({
+        ...prevErr,
+        file: '',
+      }));
+    }
+  };
 
   const renderBody = () => (
     <div className="modal-body">
@@ -80,14 +104,19 @@ const ImportModal = ({ showModal, closeModal, data }) => {
                   <Select
                     classNamePrefix="react-select"
                     className="form-select react-select-container"
-                    options={transformedData} // Use the 'data' prop for options
-                    value={selectedOption} // Display the selected name in the select
+                    options={transformedData}
+                    value={selectedOption}
                     onChange={handleSelectChange}
                     placeholder="Select an option"
                   />
                   <label htmlFor="floatingName">
                     Category<span>*</span>
                   </label>
+                  {err?.category && (
+                    <span className="error-txt form-error">
+                      {err?.category}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -96,18 +125,12 @@ const ImportModal = ({ showModal, closeModal, data }) => {
             <div className="permInputs row ">
               <div className="col">
                 <div className="input-group file-up position-relative desig-inp">
-                  {/* <input
-                  type="file"
-                  className="form-control"
-                  id="selectedFile"
-                  placeholder=""
-                />
-                <label
-                  className="btn btn-outline-secondary position-absolute"
-                  htmlFor="fileInput"
-                >
-                  Browse
-                </label> */}
+                  <label
+                    className="btn btn-outline-secondary position-absolute"
+                    htmlFor="fileInput"
+                  >
+                    Browse
+                  </label>
                   <input
                     type="file"
                     className="form-control"
@@ -115,6 +138,9 @@ const ImportModal = ({ showModal, closeModal, data }) => {
                     onChange={handleFileChange}
                     accept=".xlsx, .xls"
                   />
+                  {err?.file && (
+                    <span className="error-txt form-error">{err?.file}</span>
+                  )}
                 </div>
               </div>
             </div>
@@ -131,7 +157,7 @@ const ImportModal = ({ showModal, closeModal, data }) => {
             <button
               type="submit"
               className="save btn-common green-btn"
-              // onClick={() => handleSave()}
+              onClick={handleSave}
             >
               Save
             </button>

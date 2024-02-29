@@ -22,6 +22,8 @@ const Worker = () => {
     isLoading,
     workerCount,
     addEditLoader,
+    getWorkersXlx,
+    isLoadingExcel,
   } = useWorkerReducer((state) => state);
   const { getWorkerType, WorkerTypes } = useWorkerTypeReducer((state) => state);
 
@@ -118,10 +120,24 @@ const Worker = () => {
               setSearch={(e) => setParams({ ...params, searchTerm: e })}
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               exportTitle="Export"
-              exportLoader={false}
+              exportLoader={isLoadingExcel}
               showExport
               showImport
               onImportClick={() => setShowImportModal(true)}
+              onExportClick={(e) =>
+                getWorkersXlx({
+                  params: {
+                    ...params,
+                    page: null,
+                    limit: null,
+                    excelExport: e === 'excel',
+                  },
+                })
+              }
+              exportOption={[
+                // { label: 'PDF', value: 'pdf' },
+                { label: 'Excel', value: 'excel' },
+              ]}
             />
 
             <AddEditModal
