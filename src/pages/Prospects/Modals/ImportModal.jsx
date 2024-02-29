@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import CustomModal from '../../../components/CustomModal';
 import * as XLSX from 'xlsx';
+import { downloadSampleXLSX } from '../../../utils/utils';
+// C:\Users\gopik_tb967pj\Desktop\Work\spericorn-homes-fe\src\assets\images\SamplePDF\prospect.xlsx
 
 const ImportModal = ({ showModal, closeModal }) => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -83,7 +85,21 @@ const ImportModal = ({ showModal, closeModal }) => {
         </div>
 
         <div className="two-btn mt-4">
-          <button type="submit" className="btn-common close ">
+          <button
+            className="btn-common close"
+            onClick={() =>
+              downloadSampleXLSX(
+                [
+                  'First Name',
+                  'Last Name',
+                  'Company',
+                  'Email ID',
+                  'Phone Number',
+                ],
+                'prospectSampleExcel.xlsx',
+              )
+            }
+          >
             Download Sample
           </button>
           <button
