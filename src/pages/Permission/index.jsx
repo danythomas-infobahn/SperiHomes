@@ -52,7 +52,7 @@ const Permission = () => {
     },
     {
       name: 'Users',
-      selector: 'updatedBy',
+      selector: 'noOfUsers',
       tableClasses: 'table-striped',
       sort: true,
       contentClass: 'table-content',

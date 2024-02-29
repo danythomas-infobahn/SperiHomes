@@ -34,14 +34,17 @@ const DefaultMenu = ({ menu, subMenus, to, icon, isOpen, toggleCollapse }) => {
 
       {subMenus
         ?.filter((e) => e.hasPermission === true)
-        ?.map(({ menu, to }) => (
-          <div className={`submenu_items ${!isOpen ? 'collapse' : 'show'}`}>
+        ?.map(({ menu: subMenu, to }) => (
+          <div
+            className={`submenu_items ${!isOpen ? 'collapse' : 'show'}`}
+            onClick={() => toggleCollapse(menu)}
+          >
             <Link
               to={to}
               className={`link ${pathname === to && 'submenu_active'}`}
             >
               <ul>
-                <li>{menu}</li>
+                <li>{subMenu}</li>
               </ul>
             </Link>
           </div>
