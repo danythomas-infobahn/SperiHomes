@@ -9,16 +9,37 @@ const ImportModal = ({ showModal, closeModal, data }) => {
   console.log('selectedFile', selectedFile);
   console.log('data', data);
 
+  // const [err, setErr] = useState({
+  //   file: '',
+  //   category: '',
+  // });
+
   const transformedData = data?.map((item) => ({
-    id: item?.id,
+    id: item?._id,
     label: item?.name,
-    value: item?.id,
+    value: item?._id,
   }));
 
   const [selectedOption, setSelectedOption] = useState({ id: null, name: '' });
 
+  console.log('selectedOption', selectedOption);
+
   const handleSelectChange = (selectedItem) => {
     setSelectedOption(selectedItem);
+  };
+
+  // download sample
+  const downloadSample = () => {
+    const data = [
+      ['First Name', 'Last Name', 'Email', 'Phone Number'],
+      ['Sample', 's', 'Sample@example.com', '1234567890'],
+    ];
+
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'SampleSheet');
+
+    XLSX.writeFile(wb, 'sample.xlsx');
   };
 
   const handleFileChange = (e) => {
@@ -40,31 +61,42 @@ const ImportModal = ({ showModal, closeModal, data }) => {
     }
   };
 
+  // const handleSave = () => {
+  //   if (!categoryName?.value) {
+  //     setError.category('choose Category');
+  //   } else {
+  //     setError('');
+  //   }
+  // };
+
   const renderBody = () => (
     <div className="modal-body">
       <div className="lead-form">
-        <div className="mb-lg-3 mb-sm-0">
-          <div className="permInputs row ">
-            <div className="col">
-              <div className="form-floating form-floating1 desig-inp">
-                <Select
-                  options={transformedData} // Use the 'data' prop for options
-                  value={selectedOption.name} // Display the selected name in the select
-                  onChange={handleSelectChange}
-                  placeholder="Select an option"
-                />
-                <label htmlFor="floatingName">
-                  Category<span>*</span>
-                </label>
+        <form>
+          <div className="mb-lg-3 mb-sm-0">
+            <div className="permInputs row ">
+              <div className="col">
+                <div className="form-floating form-floating1 desig-inp">
+                  <Select
+                    classNamePrefix="react-select"
+                    className="form-select react-select-container"
+                    options={transformedData} // Use the 'data' prop for options
+                    value={selectedOption} // Display the selected name in the select
+                    onChange={handleSelectChange}
+                    placeholder="Select an option"
+                  />
+                  <label htmlFor="floatingName">
+                    Category<span>*</span>
+                  </label>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div className="mb-lg-3 mb-sm-0">
-          <div className="permInputs row ">
-            <div className="col">
-              <div className="input-group file-up position-relative desig-inp">
-                {/* <input
+          <div className="mb-3">
+            <div className="permInputs row ">
+              <div className="col">
+                <div className="input-group file-up position-relative desig-inp">
+                  {/* <input
                   type="file"
                   className="form-control"
                   id="selectedFile"
@@ -76,30 +108,35 @@ const ImportModal = ({ showModal, closeModal, data }) => {
                 >
                   Browse
                 </label> */}
-                <input
-                  type="file"
-                  className="form-control"
-                  id="selectedFile"
-                  onChange={handleFileChange}
-                  accept=".xlsx, .xls"
-                />
+                  <input
+                    type="file"
+                    className="form-control"
+                    id="selectedFile"
+                    onChange={handleFileChange}
+                    accept=".xlsx, .xls"
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="two-btn">
-          <button type="submit" className="btn-common close ">
-            Download Sample
-          </button>
-          <button
-            type="submit"
-            className="save btn-common green-btn"
-            onClick={() => console.log('dwnld')}
-          >
-            Save
-          </button>
-        </div>
+          <div className="two-btn">
+            <button
+              type="submit"
+              className="btn-common close "
+              onClick={downloadSample}
+            >
+              Download Sample
+            </button>
+            <button
+              type="submit"
+              className="save btn-common green-btn"
+              // onClick={() => handleSave()}
+            >
+              Save
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );
@@ -115,7 +152,7 @@ const ImportModal = ({ showModal, closeModal, data }) => {
   return (
     <CustomModal
       bodyClassname="modal fade employee-modal show"
-      dialgName="modal-dialog modal-dialog-centered  employee-modal"
+      dialgName="modal-dialog modal-dialog-centered"
       show={showModal}
       closeModal={closeModal}
       body={renderBody()}
