@@ -10,6 +10,7 @@ import { RenderAction } from './RenderCells';
 import useWorkerReducer from '../../store/WorkerReducer';
 import useWorkerTypeReducer from '../../store/WorkerTypeReducer';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
+import ImportModal from './Modal/WorkerImportModal';
 
 const Worker = () => {
   const {
@@ -36,6 +37,8 @@ const Worker = () => {
     editData: null,
     selectedForDelete: null,
   });
+
+  const [showImportModal, setShowImportModal] = useState(null);
 
   const { showAddModal, editData, selectedForDelete } = State;
 
@@ -99,6 +102,12 @@ const Worker = () => {
         isLoading={addEditLoader}
         deleteText={`Are you sure you want to delete this worker ${selectedForDelete?.firstName} ${selectedForDelete?.lastName}?`}
       />
+      <ImportModal
+        showModal={showImportModal}
+        closeModal={() => setShowImportModal(null)}
+        data={WorkerTypes}
+      />
+
       <div className="page-body">
         <div className="prospect employee">
           <div className="container-fluid">
@@ -110,6 +119,9 @@ const Worker = () => {
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               exportTitle="Export"
               exportLoader={false}
+              showExport
+              showImport
+              onImportClick={() => setShowImportModal(true)}
             />
 
             <AddEditModal
