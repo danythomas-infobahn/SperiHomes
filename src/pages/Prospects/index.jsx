@@ -157,7 +157,7 @@ const Prospects = () => {
               onImportClick={() => setShowImportModal(true)}
               onExportClick={(data) => console.log(data)}
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
-              showExport
+              // showExport
               exportOption={[
                 { label: 'PDF', value: 'pdf' },
                 { label: 'Excel', value: 'excel' },
