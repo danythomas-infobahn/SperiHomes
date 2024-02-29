@@ -16,11 +16,21 @@ const ImportModal = ({ showModal, closeModal }) => {
         const workbook = XLSX.read(data, { type: 'array' });
         const firstSheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[firstSheetName];
-        const firstRow = XLSX.utils.sheet_to_json(worksheet, { header: 1 })[0];
+        const excelContent = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
 
-        console.log('firstRow', firstRow);
+        const headers = XLSX.utils.sheet_to_json(worksheet, { header: 1 })[0];
+
+        const arrayOfObjects = excelContent.map((row, rowIndex) => {
+          const obj = {};
+          headers.forEach((header, index) => {
+            obj[header] = row[index];
+            obj['rowIndex'] = rowIndex;
+          });
+          return obj;
+        });
+
+        console.log('arrayOfObjects', arrayOfObjects);
       };
-      debugger;
       reader.readAsArrayBuffer(file);
     }
   };

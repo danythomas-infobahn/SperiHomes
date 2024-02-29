@@ -18,6 +18,7 @@ function CommonHeader({
   addModalLabel,
   onAddModalClick,
   hideSearch = false,
+  showOnlySort,
   sortBy,
   setSortBy,
   sortByOptions,
@@ -27,9 +28,9 @@ function CommonHeader({
   pageFrom,
   isAddEnabled = true,
   bredcrumpTitle,
-  showOnlySort,
   showExport,
   onExportClick,
+  exportOption = [{ label: 'PDF', value: 'pdf' }],
   exportTitle = 'Export',
   exportLoader = false,
   showImport,
@@ -129,7 +130,7 @@ function CommonHeader({
                   id="actionDropdown"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
-                  onClick={onExportClick}
+                  // onClick={onExportClick}
                   disabled={exportLoader}
                 >
                   <span>{exportTitle}</span>
@@ -149,24 +150,17 @@ function CommonHeader({
                   )}
                 </button>
                 <ul className="dropdown-menu" aria-labelledby="actionDropdown">
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      Pdf
-                    </a>
-                  </li>
-                  <li>
-                    <a className="dropdown-item" href="#">
-                      Excel
-                    </a>
-                  </li>
-                  {/* <li>
-                    <hr className="dropdown-divider" />
-                  </li> */}
-                  {/* <li>
-                    <a className="dropdown-item" href="#">
-                      Another action
-                    </a>
-                  </li> */}
+                  {exportOption.map(({ value, label }) => (
+                    <li key={label}>
+                      <button
+                        type="button"
+                        className="dropdown-item"
+                        onClick={() => onExportClick(value)}
+                      >
+                        {label}
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               </div>
             )}
@@ -223,6 +217,9 @@ CommonHeader.propTypes = {
   onExportClick: PropTypes.isRequired,
   exportTitle: PropTypes.isRequired,
   exportLoader: PropTypes.isRequired,
+  exportOption: PropTypes.node,
+  showImport: PropTypes.node,
+  onImportClick: PropTypes.node,
   sortOrderOptions: PropTypes.isRequired,
   sortOrder: PropTypes.isRequired,
   setSortOrder: PropTypes.isRequired,
