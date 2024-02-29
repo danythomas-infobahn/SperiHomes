@@ -82,7 +82,7 @@ const ImportModal = ({ showModal, closeModal }) => {
           </div>
         </div>
 
-        <div className="two-btn">
+        <div className="two-btn mt-4">
           <button type="submit" className="btn-common close ">
             Download Sample
           </button>

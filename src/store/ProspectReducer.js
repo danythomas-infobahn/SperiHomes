@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import useAlertReducer from './AlertReducer';
 import prospectservice from '../services/prospectservice';
+import { downloadFile } from '../utils/utils';
 
 const useProspectReducer = create((set) => ({
   isLoading: false,
@@ -9,6 +10,7 @@ const useProspectReducer = create((set) => ({
   prospects: null,
   isBeingUpdated: false,
   totalProspectCount: null,
+  isExportLoading: false,
   createProspect: async ({ formData, cb }) => {
     try {
       set({ isBeingUpdated: true });
@@ -71,6 +73,19 @@ const useProspectReducer = create((set) => ({
         isBeingUpdated: false,
       });
       error(err?.response?.data?.message ?? err.message);
+    }
+  },
+  exportProspectData: async ({ params }) => {
+    try {
+      set({ isExportLoading: true });
+      const { data } = await prospectservice.getProspectValidate({ params });
+      debugger;
+      set({
+        isExportLoading: false,
+      });
+      downloadFile({ link: data?.url, fileName: 'Prospects List' });
+    } catch (error) {
+      set({ errorMessage: error.message, isExportLoading: false });
     }
   },
 }));

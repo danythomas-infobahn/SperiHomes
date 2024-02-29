@@ -34,6 +34,7 @@ const Prospects = () => {
   const editProspect = useProspectReducer((state) => state.editProspect);
   const deleteProspect = useProspectReducer((state) => state.deleteProspect);
   const isBeingUpdated = useProspectReducer((state) => state.isBeingUpdated);
+  const { exportProspectData } = useProspectReducer((state) => state);
   const totalProspectCount = useProspectReducer(
     (state) => state.totalProspectCount,
   );
@@ -45,6 +46,11 @@ const Prospects = () => {
   }, [params]);
 
   const { showAddModal, editData, selectedIdForDelete } = State;
+
+  const statusChangeOptions = [
+    { value: 'block', label: 'Block' },
+    { value: 'active', label: 'Active' },
+  ];
 
   const cols = [
     {
@@ -114,10 +120,7 @@ const Prospects = () => {
       cell: ({ row }) =>
         changeStatus({
           row,
-          Options: [
-            { value: 'block', label: 'Block' },
-            { value: 'active', label: 'Active' },
-          ],
+          Options: statusChangeOptions,
           handleClick: (change) => {
             console.log('row', row._id, change);
           },
@@ -196,13 +199,22 @@ const Prospects = () => {
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
               }
-              // showImport
+              showImport
               onImportClick={() => setShowImportModal(true)}
-              onExportClick={(data) => console.log(data)}
+              onExportClick={(fileType) =>
+                exportProspectData({
+                  params: {
+                    ...params,
+                    page: null,
+                    limit: null,
+                    excelExport: fileType === 'excel',
+                  },
+                })
+              }
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
-              // showExport
+              showExport
               exportOption={[
-                { label: 'PDF', value: 'pdf' },
+                // { label: 'PDF', value: 'pdf' },
                 { label: 'Excel', value: 'excel' },
               ]}
               exportTitle="Export"
