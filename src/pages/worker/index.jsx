@@ -105,6 +105,7 @@ const Worker = () => {
       <ImportModal
         showModal={showImportModal}
         closeModal={() => setShowImportModal(null)}
+        data={WorkerTypes}
       />
 
       <div className="page-body">

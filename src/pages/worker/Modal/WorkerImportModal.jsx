@@ -1,11 +1,25 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import * as XLSX from 'xlsx';
+import Select from 'react-select';
 import CustomModal from '../../../components/CustomModal';
 
-const ImportModal = ({ showModal, closeModal }) => {
+const ImportModal = ({ showModal, closeModal, data }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   console.log('selectedFile', selectedFile);
+  console.log('data', data);
+
+  const transformedData = data?.map((item) => ({
+    id: item?.id,
+    label: item?.name,
+    value: item?.id,
+  }));
+
+  const [selectedOption, setSelectedOption] = useState({ id: null, name: '' });
+
+  const handleSelectChange = (selectedItem) => {
+    setSelectedOption(selectedItem);
+  };
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -33,11 +47,12 @@ const ImportModal = ({ showModal, closeModal }) => {
           <div className="permInputs row ">
             <div className="col">
               <div className="form-floating form-floating1 desig-inp">
-                <select className="form-select" id="floatingName">
-                  <option value="1">Option 1</option>
-                  <option value="2">Option 2</option>
-                  <option value="3">Option 3</option>
-                </select>
+                <Select
+                  options={transformedData} // Use the 'data' prop for options
+                  value={selectedOption.name} // Display the selected name in the select
+                  onChange={handleSelectChange}
+                  placeholder="Select an option"
+                />
                 <label htmlFor="floatingName">
                   Category<span>*</span>
                 </label>
