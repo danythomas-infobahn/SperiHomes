@@ -7,6 +7,8 @@ import { DateFormat, RenderAction } from './RenderCells';
 import { PermissionModal } from './Modals/AddEditPermission';
 
 const Permission = () => {
+  const [permissionArray, setPermissionArray] = useState([]);
+
   const [params, setParams] = useState({
     page: 1,
     total: 0,
@@ -25,6 +27,8 @@ const Permission = () => {
   const {
     fetchPermission,
     designations,
+    getPermission,
+    permissionsList,
     // addPermission,
     // updatePermission,
     // deletePermission,
@@ -33,10 +37,10 @@ const Permission = () => {
     isLoading,
   } = usePermissionReducer((state) => state);
 
-  // const { showAddModal, editData, selectedIdForDelete } = state;
-
+  console.log('permissionsList', permissionsList?.modulePermissions);
   useEffect(() => {
     fetchPermission({ params });
+    getPermission();
   }, [params]);
 
   const cols = [
@@ -138,6 +142,9 @@ const Permission = () => {
           <PermissionModal
             showModal={showPermissionModal}
             closeModal={() => setShowPermissionModal(false)}
+            permissionArray={permissionArray}
+            setPermissionArray={setPermissionArray}
+            permissionsList={permissionsList?.modulePermissions}
           />
         )}
       </div>
