@@ -11,7 +11,7 @@ const useEmployeeReducer = create((set) => ({
   totalEmployeeCount: null,
   addEmployee: async ({ formData, cb }) => {
     try {
-      set({ isBeingUpdated: true });
+      set({ successMessage: '', isBeingUpdated: true });
       const { data } = await employeeService.addEmployee(formData);
       set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
@@ -28,7 +28,7 @@ const useEmployeeReducer = create((set) => ({
   },
   fetchEmployee: async ({ params }) => {
     try {
-      set({ isLoading: true });
+      set({ successMessage: '', isLoading: true });
       const { data } = await employeeService.fetchEmployee({ params });
       set({
         employees: data.data.data,
@@ -41,7 +41,7 @@ const useEmployeeReducer = create((set) => ({
   },
   updateEmployee: async ({ id, formData, cb }) => {
     try {
-      set({ isBeingUpdated: true });
+      set({ successMessage: '', isBeingUpdated: true });
       const { data } = await employeeService.updateEmployee(id, formData);
       set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();
@@ -58,7 +58,7 @@ const useEmployeeReducer = create((set) => ({
   },
   deleteEmployee: async ({ id, cb }) => {
     try {
-      set({ isBeingUpdated: true });
+      set({ successMessage: '', isBeingUpdated: true });
       const { data } = await employeeService.deleteEmployee(id);
       set({ successMessage: data.message, isBeingUpdated: false });
       const { success } = useAlertReducer.getState();

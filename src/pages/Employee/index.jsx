@@ -5,9 +5,15 @@ import CommonHeader from '../../components/CommonHeader';
 import useEmployeeReducer from '../../store/EmployeeReducer';
 import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
-import { DateFormat, RenderAction, RenderName } from './RenderCells';
+import {
+  DateFormat,
+  RenderAction,
+  RenderName,
+  // changeDesgination,
+} from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 import usePermissionReducer from '../../store/PermissionReducer';
+import CustomSelect from '../../components/CustomSelect';
 
 const Employee = () => {
   const [params, setParams] = useState({
@@ -34,6 +40,7 @@ const Employee = () => {
     isBeingUpdated,
     totalEmployeeCount,
     isLoading,
+    successMessage,
   } = useEmployeeReducer((state) => state);
   const { fetchPermission, designations } = usePermissionReducer(
     (state) => state,
@@ -42,9 +49,21 @@ const Employee = () => {
   const { showAddModal, editData, selectedIdForDelete } = state;
 
   useEffect(() => {
+    if (successMessage) fetchEmployee({ params });
+  }, [successMessage]);
+
+  useEffect(() => {
     fetchEmployee({ params });
     fetchPermission({ params });
   }, [params]);
+
+  const designationsOptions = () =>
+    designations
+      ?.map(({ _id, name }) => ({
+        label: name,
+        value: _id,
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label));
 
   const cols = [
     {
@@ -55,6 +74,27 @@ const Employee = () => {
       sort: true,
       thclass: 'tb-head',
       cell: RenderName,
+      width: '400',
+    },
+    {
+      name: 'Designation',
+      selector: 'designation',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      sort: true,
+      thclass: 'tb-head',
+      cell: ({ row }) => (
+        <CustomSelect
+          value={row?.designation ? row?.designation?._id : 'select'}
+          onChange={({ value }) => {
+            const formData = new FormData();
+            formData.append('designation', value);
+            updateEmployee({ id: row?._id, formData });
+          }}
+          className="floating-input select"
+          options={designationsOptions()}
+        />
+      ),
       width: '400',
     },
     {
@@ -168,15 +208,7 @@ const Employee = () => {
             />
             <AddEditModal
               show={showAddModal}
-              // formConfig={formConfig}
-              formConfig={formConfig?.map((e) => {
-                if (e.label === 'Designation')
-                  e.options = designations?.map((f) => ({
-                    label: f.name,
-                    value: f._id,
-                  }));
-                return e;
-              })}
+              formConfig={formConfig}
               handlePost={handlePost}
               handlePatch={handlePatch}
               editData={editData}

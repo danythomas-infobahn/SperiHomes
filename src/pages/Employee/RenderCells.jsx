@@ -50,6 +50,45 @@ export const RenderName = ({ row }) => {
   );
 };
 
+// export const RenderDesignation = ({ row }) => {
+//   return <div>{row?.designation?.name ? row?.designation?.name : '-'}</div>;
+// };
+
+export const changeDesgination = ({ handleClick, Options, row }) => {
+  return (
+    <div className="cta">
+      <div className="dropdown">
+        <button
+          className="btn dropdown-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          {row?.designation?.name ? row?.designation?.name : '...'}
+        </button>
+        <ul className="dropdown-menu">
+          {Options?.filter(({ value }) => value !== 'active')?.map(
+            ({ value, label }) => (
+              <li key={label}>
+                <button
+                  className="dropdown-item"
+                  type="button"
+                  onClick={() => handleClick(value)}
+                >
+                  <span className="img">
+                    <img src={edit} alt="statue-btn" />
+                  </span>{' '}
+                  <span className="txt">{label}</span>
+                </button>
+              </li>
+            ),
+          )}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
 export const DateFormat = ({ row, selector }) => {
   const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
   return formattedDate;

@@ -57,12 +57,4 @@ export const formConfig = [
     },
     type: 'number',
   },
-  {
-    label: 'Designation',
-    key: 'designation',
-    handleValidation: (value, label) => {
-      if (isEmpty(value, label)) return isEmpty(value, label);
-      return false;
-    },
-  },
 ];
