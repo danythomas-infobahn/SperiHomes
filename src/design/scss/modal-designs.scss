@@ -7,6 +7,14 @@
         &.custom-mod-xl{
             width: calc(100vw - 60px);
             max-width: 1440px;
+            margin-left: auto;
+            margin-right: auto;
+            @media($sm-1281){
+                width: calc(100vw - 30px);
+            }
+            @media($sm-991){
+                width: calc(100vw - 10px);
+            }
         }
         .modal-content{
             border-radius: 24px;
@@ -14,7 +22,7 @@
                 padding: 40px 30px;
             }
             @media($sm-991){
-                padding:30px 20px;
+                padding:30px 10px;
             }
         }
         .modal-header{
@@ -212,23 +220,3 @@
     font-size: 20px;
     font-weight: 600;
     }
-
-    .logout-modal{
-        &.change-pass{
-          .modal-header .btn-close{
-            top: 6px;
-          }
-      
-            .modal-content{
-              padding: 10px 50px 35px 50px;
-                .profile-img{
-                  width: 82px;
-                  height: 82px;
-                }
-            }
-        } 
-      }
-
-      .logout-modal1{
-        padding: 50px;
-      }

@@ -112,17 +112,16 @@
     color: $txtColor;
     font-size: 14px;
     
+    
+    @media($sm-1679){
+        padding: 12px 24px;
+        font-size: 13px;
+    }
     @media($sm-479){
         padding: 15px 10px;
         font-size: 12px;
         
     }
-    @media($sm-991){
-        
-        // padding: 15px 10px;
-        // font-size: 12px;
-    }
-
     
     .toggleSwitch{
         margin-left: auto;
@@ -151,6 +150,12 @@
         padding-bottom: 0;
         border: none !important;
         margin-left: 10px;
+        @media ($sm-1679){
+            padding-right: 8px;  
+        }
+        @media ($sm-1441){
+            padding-right: 5px;
+        }
     }
 }
 
@@ -196,12 +201,36 @@
     .modal-dialog.custom-mod .modal-footer{
         padding-left: 80px;
         padding-right: 80px;
+        @media ($sm-1679){
+            padding-left: 60px;
+            padding-right: 60px;
+        }
+        @media ($sm-1441){
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        @media ($sm-1199){
+            padding-left: 10px;
+            padding-right: 10px;
+        }
     }
     .modal-dialog.custom-mod .modal-header{
         padding-top: 60px;
+        @media ($sm-1441){
+            padding-top: 40px;
+        }
+        @media ($sm-1199){
+            padding-top: 30px;
+        }
     }
     .modal-dialog.custom-mod .modal-footer{
         padding-bottom: 30px;
+        @media ($sm-1441){
+            padding-bottom: 20px;
+        }
+        @media ($sm-1199){
+            padding-bottom: 10px;
+        }
     }
 }
 
