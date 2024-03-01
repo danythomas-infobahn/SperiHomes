@@ -195,6 +195,7 @@ const Prospects = () => {
         <div className="prospect employee">
           <div className="container-fluid">
             <CommonHeader
+              showFilter
               tableTitle="Prospect List"
               isAddEnabled
               addModalLabel="Add Prospect"
