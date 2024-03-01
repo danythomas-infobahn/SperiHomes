@@ -5,8 +5,8 @@ import NoTableData from './NoTableData';
 
 import '../design/scss/table-common.scss';
 
-import nextIcon from '../assets/images/right.svg';
-import prevIcon from '../assets/images/left.svg';
+import nextIcon from '../assets/images/pagenation-next.svg';
+import prevIcon from '../assets/images/pagenation-prev.svg';
 import sortSvg from '../assets/images/sort.svg';
 
 export default function CustomTable({
@@ -20,6 +20,7 @@ export default function CustomTable({
   onView,
   onSorting,
   Sl,
+  setLimit,
 }) {
   const [tempCount, setTempCount] = useState(0);
 
@@ -91,6 +92,26 @@ export default function CustomTable({
       <div className="container-fluid paginations">
         <div className="row">
           <div className="pagination-iiner d-flex">
+            {/* rows per page  */}
+            <div className="rows-select">
+              <span className="txt">Rows per page</span>
+              <select
+                name="selectRows"
+                id="selectRows"
+                className="form-control"
+                value={limit}
+                onChange={(e) => {
+                  setLimit(e.target.value);
+                }}
+              >
+                <option value={10}>10</option>
+                <option value={15}>15</option>
+                <option value={25}>25</option>
+                <option value={50}>50</option>
+                <option value={100}>100</option>
+              </select>
+            </div>
+
             {!!count && (
               <div className="result-txt">{`Showing ${renderPageStart()} to ${renderPageEnd()} of ${count} entries`}</div>
             )}
