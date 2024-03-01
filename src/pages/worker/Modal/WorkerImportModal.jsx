@@ -180,7 +180,13 @@ const ImportModal = ({ showModal, closeModal, data }) => {
       bodyClassname="modal fade employee-modal import-modal show"
       dialgName="modal-dialog modal-dialog-centered"
       show={showModal}
-      closeModal={closeModal}
+      closeModal={() => {
+        closeModal();
+        setErr({
+          category: '',
+          file: '',
+        });
+      }}
       body={renderBody()}
       header={renderheader()}
 
