@@ -2,13 +2,14 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import CustomSelect from '../components/CustomSelect';
 import { Spinner } from 'react-bootstrap';
 // import CustomDateRange from './CustomDateRange';
-// import CustomSelect from './CustomSelect';
 import drop from '../assets/images/drop-dwn.svg';
 import search from '../assets/images/search-normal.svg';
 import filter from '../assets/images/filter.svg';
 import create from '../assets/images/create.svg';
+import closeIconRed from '../assets/images/icon-close.svg';
 
 function CommonHeader({
   onFilterChange,
@@ -186,6 +187,88 @@ function CommonHeader({
           </form>
         </div>
       </div>
+      {showFilter && (
+        <div className="page-cont-wrp">
+          <div className="dashboard-header"> </div>
+          <div className="page-body">
+            <p className="d-inline-flex gap-1">
+              <a
+                className="btn btn-primary"
+                data-bs-toggle="collapse"
+                href="#filtersInputs"
+                role="button"
+                aria-expanded="false"
+                aria-controls="filtersInputs"
+              >
+                Open Filters
+              </a>
+            </p>
+            <div className="collapse" id="filtersInputs">
+              <div className="filters-inputs-wrp">
+                <div className="row w-100">
+                  {[
+                    {
+                      label: 'Name',
+                      data: [
+                        { value: 's', label: 'name 1' },
+                        { value: 'r', label: 'name 2' },
+                      ],
+                    },
+                    {
+                      label: 'Designation',
+                      data: [
+                        { value: 's', label: 'designation 1' },
+                        { value: 'r', label: 'designation 2' },
+                      ],
+                    },
+                    {
+                      label: 'Status',
+                      data: [
+                        { value: 's', label: 'Active' },
+                        { value: 'r', label: 'Blocked' },
+                      ],
+                    },
+                  ].map(({ label, data }) => (
+                    <div className="col-xl  col-lg-6 my-1" key={label}>
+                      <div className="form-floating">
+                        <CustomSelect
+                          classNamePrefix="react-select"
+                          className="form-select react-select-container"
+                          options={data}
+                          value={'dasd'}
+                          onChange={({ value }) => console.log(value, label)}
+                        />
+                        <label htmlFor="floatingInput">{label}</label>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="col-xl  col-lg-6 my-1">
+                    <div className="form-floating">
+                      <input
+                        type="text"
+                        className="form-control"
+                        id="floatingName"
+                        placeholder="Name"
+                      />
+                      <label htmlFor="floatingInput">Joining Date</label>
+                    </div>
+                  </div>
+
+                  <div className="col-xl-auto col-lg-12  my-1">
+                    <div className="inp-wrp">
+                      <button className="btn btn-primary">Apply Filter</button>
+                      <button className="btn btn-outline-danger">
+                        <img src={closeIconRed} alt="close" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
