@@ -124,18 +124,24 @@ const Worker = () => {
               showExport
               showImport
               onImportClick={() => setShowImportModal(true)}
-              onExportClick={(e) =>
+              onExportClick={(e) => {
+                let allParams = {
+                  ...params,
+                  page: null,
+                  limit: null,
+                };
+                if (e === 'excel') {
+                  allParams = { ...allParams, excelExport: e === 'excel' };
+                }
+                if (e === 'pdf') {
+                  allParams = { ...allParams, pdfExport: e === 'pdf' };
+                }
                 getWorkersXlx({
-                  params: {
-                    ...params,
-                    page: null,
-                    limit: null,
-                    excelExport: e === 'excel',
-                  },
-                })
-              }
+                  params: allParams,
+                });
+              }}
               exportOption={[
-                // { label: 'PDF', value: 'pdf' },
+                { label: 'PDF', value: 'pdf' },
                 { label: 'Excel', value: 'excel' },
               ]}
             />
