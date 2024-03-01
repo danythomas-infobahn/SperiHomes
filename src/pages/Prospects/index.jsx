@@ -204,20 +204,25 @@ const Prospects = () => {
               }
               showImport
               onImportClick={() => setShowImportModal(true)}
-              onExportClick={(fileType) =>
-                exportProspectData({
-                  params: {
-                    ...params,
-                    page: null,
-                    limit: null,
-                    excelExport: fileType === 'excel',
-                  },
-                })
-              }
+              onExportClick={(fileType) => {
+                let exportParams = {
+                  ...params,
+                  page: null,
+                  limit: null,
+                };
+
+                if (fileType === 'pdf') {
+                  exportParams.pdfExport = true;
+                } else if (fileType === 'excel') {
+                  exportParams.excelExport = true;
+                }
+
+                exportProspectData({ params: exportParams });
+              }}
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               showExport
               exportOption={[
-                // { label: 'PDF', value: 'pdf' },
+                { label: 'PDF', value: 'pdf' },
                 { label: 'Excel', value: 'excel' },
               ]}
               exportTitle="Export"
