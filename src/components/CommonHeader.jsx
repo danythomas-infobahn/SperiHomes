@@ -10,6 +10,34 @@ import search from '../assets/images/search-normal.svg';
 import filter from '../assets/images/filter.svg';
 import create from '../assets/images/create.svg';
 import closeIconRed from '../assets/images/icon-close.svg';
+import CustomDatePicker from './CustomDatePicker';
+
+const defaultFilterStructure = [
+  {
+    fieldName: 'Name',
+    BE_key_name: 'name',
+    Options: [
+      { value: '4498987879787', label: 'name 1' },
+      { value: '2132131231231', label: 'name 2' },
+    ],
+  },
+  {
+    fieldName: 'Designation',
+    BE_key_name: 'designation',
+    Options: [
+      { value: '21412421421424', label: 'designation 1' },
+      { value: 'K', label: 'designation 2' },
+    ],
+  },
+  {
+    fieldName: 'Status',
+    BE_key_name: 'status',
+    Options: [
+      { value: 'M', label: 'Active' },
+      { value: 'N', label: 'Blocked' },
+    ],
+  },
+];
 
 function CommonHeader({
   onFilterChange,
@@ -24,7 +52,7 @@ function CommonHeader({
   setSortBy,
   sortByOptions,
   setSearch,
-  filterOptions,
+  filterOptions = defaultFilterStructure,
   filterValue,
   pageFrom,
   isAddEnabled = true,
@@ -215,32 +243,7 @@ function CommonHeader({
           <Collapse in={openFilter}>
             <div className="filters-inputs-wrp">
               <div className="row w-100">
-                {[
-                  {
-                    fieldName: 'Name',
-                    BE_key_name: 'name',
-                    Options: [
-                      { value: '4498987879787', label: 'name 1' },
-                      { value: '2132131231231', label: 'name 2' },
-                    ],
-                  },
-                  {
-                    fieldName: 'Designation',
-                    BE_key_name: 'designation',
-                    Options: [
-                      { value: '21412421421424', label: 'designation 1' },
-                      { value: 'K', label: 'designation 2' },
-                    ],
-                  },
-                  {
-                    fieldName: 'Status',
-                    BE_key_name: 'status',
-                    Options: [
-                      { value: 'M', label: 'Active' },
-                      { value: 'N', label: 'Blocked' },
-                    ],
-                  },
-                ].map(({ fieldName, Options, BE_key_name }) => (
+                {filterOptions.map(({ fieldName, Options, BE_key_name }) => (
                   <div className="col-xl  col-lg-6 my-1" key={fieldName}>
                     <div className="form-floating">
                       <CustomSelect
@@ -270,6 +273,16 @@ function CommonHeader({
                       placeholder="Name"
                     />
                     <label htmlFor="floatingInput">Joining Date</label>
+                  </div>
+                </div>
+
+                <div className="col-xl  col-lg-6 my-1">
+                  <div className="form-floating">
+                    <CustomDatePicker
+                      className="form-control"
+                      handleClick={(date) => console.log(date)}
+                    />
+                    {/* <label htmlFor="floatingInput">Joining Date</label> */}
                   </div>
                 </div>
 

@@ -1,5 +1,5 @@
-import React from 'react';
 /* eslint-disable react/prop-types */
+import React from 'react';
 import Select from 'react-select';
 
 function CustomSelect({
