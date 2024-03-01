@@ -88,6 +88,10 @@
         border-radius: 56px;
         max-width: 595px;
         position: relative;
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+
         @media($sm-1679){
             max-width: 520px;
         }
@@ -182,6 +186,7 @@
         font-size: 28px;
         color: #14454A;
         font-weight: 600;
+        margin-top: auto;
         @media ($sm-1679){
             font-size: 24px;
         }
@@ -203,10 +208,10 @@
         margin-bottom: 30px;
         position: relative;
         @media ($sm-1679){
-            margin-bottom: 20px;
+            // margin-bottom: 24px;
         }
         @media ($sm-1481){
-            margin-bottom: 18px;
+            // margin-bottom: 18px;
         }
         @media($sm-991){
             margin-top: 10px !important;
@@ -240,11 +245,13 @@
                 padding: 12px 24px;
                 padding-left: 50px;
                 background-size: 16px !important;
+                border-radius: 12px;
             }
             @media ($sm-1481){
                 padding: 10px 24px;
                 padding-left: 40px;
                 background-size: 13px !important;
+                border-radius: 10px;
             }
             // &.username{
             //     background:  url(../img/icon-mail.svg) no-repeat;

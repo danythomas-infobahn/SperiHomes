@@ -79,6 +79,14 @@ body{
         background-color: #DEDFE5;
         position: relative;
         display: flex;
+        @media ($sm-1679){
+            width: 32px;
+            height: 18px;
+        }
+        @media ($sm-1441){
+            width: 28px;
+            height: 16px;
+        }
         input{
             opacity: 0;
             position: absolute;
@@ -88,8 +96,14 @@ body{
                 & ~ label{
                     
                     &:after{
-                        transform: translateX(14px);
+                        transform: translateX(15px);
                         transition: all ease-in-out 0.1s;
+                        @media ($sm-1679){
+                            transform: translateX(14px);
+                        }
+                        @media ($sm-1441){
+                            transform: translateX(13px);
+                        }
                     }
                 }
             }
@@ -108,6 +122,14 @@ body{
                 display: block;
                 background-color: #24666C;
                 transition: all ease-in-out 0.1s;
+                @media ($sm-1679){
+                    width: 14px;
+                    height: 14px;
+                }
+                @media ($sm-1441){
+                    width: 12px;
+                    height: 12px;
+                }
             }
         }
     }
@@ -119,7 +141,7 @@ body{
     line-height: 1;
     &.form-error{
         position: absolute;
-        top: calc(100% + 6px);
+        top: calc(100% + 3px);
     }
 }
 
