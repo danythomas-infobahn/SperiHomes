@@ -176,7 +176,9 @@ const Worker = () => {
             onPageChange={(currentPage) =>
               setParams({ ...params, page: currentPage })
             }
-            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            setLimit={(newlimit) =>
+              setParams({ ...params, limit: newlimit, page: 1 })
+            }
             onSorting={(sortBy) =>
               setParams({
                 ...params,

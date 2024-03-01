@@ -24,7 +24,7 @@ const Permission = () => {
 
   const {
     fetchPermission,
-    desginations,
+    designations,
     // addPermission,
     // updatePermission,
     // deletePermission,
@@ -32,8 +32,6 @@ const Permission = () => {
     totalDesignationCount,
     isLoading,
   } = usePermissionReducer((state) => state);
-
-  // console.log('desginations', desginations);
 
   // const { showAddModal, editData, selectedIdForDelete } = state;
 
@@ -127,11 +125,13 @@ const Permission = () => {
           count={totalDesignationCount ?? 10}
           columns={cols}
           isLoading={isLoading}
-          data={desginations ?? []}
+          data={designations ?? []}
           onPageChange={(currentPage) =>
             setParams({ ...params, page: currentPage })
           }
-          setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+          setLimit={(newlimit) =>
+            setParams({ ...params, limit: newlimit, page: 1 })
+          }
         />
 
         {!!showPermissionModal && (
