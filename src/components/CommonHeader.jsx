@@ -46,6 +46,7 @@ function CommonHeader({
   const [openFilter, setOpenFilter] = useState(false);
   const [timer, setTimer] = useState(null);
   const [searchValue, setSearchValue] = useState('');
+  const [filterCondition, setFilterCondition] = useState({});
 
   const renderBreadCrumpTitile = (title) => (
     <>
@@ -211,38 +212,46 @@ function CommonHeader({
               <div className="row w-100">
                 {[
                   {
-                    label: 'Name',
-                    data: [
-                      { value: 's', label: 'name 1' },
-                      { value: 'r', label: 'name 2' },
+                    fieldName: 'Name',
+                    BE_key_name: 'name',
+                    Options: [
+                      { value: '4498987879787', label: 'name 1' },
+                      { value: '2132131231231', label: 'name 2' },
                     ],
                   },
                   {
-                    label: 'Designation',
-                    data: [
-                      { value: 's', label: 'designation 1' },
-                      { value: 'r', label: 'designation 2' },
+                    fieldName: 'Designation',
+                    BE_key_name: 'designation',
+                    Options: [
+                      { value: '21412421421424', label: 'designation 1' },
+                      { value: 'K', label: 'designation 2' },
                     ],
                   },
                   {
-                    label: 'Status',
-                    data: [
-                      { value: 's', label: 'Active' },
-                      { value: 'r', label: 'Blocked' },
+                    fieldName: 'Status',
+                    BE_key_name: 'status',
+                    Options: [
+                      { value: 'M', label: 'Active' },
+                      { value: 'N', label: 'Blocked' },
                     ],
                   },
-                ].map(({ label, data }) => (
-                  <div className="col-xl  col-lg-6 my-1" key={label}>
+                ].map(({ fieldName, Options, BE_key_name }) => (
+                  <div className="col-xl  col-lg-6 my-1" key={fieldName}>
                     <div className="form-floating">
                       <CustomSelect
                         classNamePrefix="react-select"
                         className="form-select react-select-container"
-                        options={data}
-                        value={'dasd'}
-                        onChange={({ value }) => console.log(value, label)}
+                        options={Options}
+                        value={filterCondition[BE_key_name]}
+                        onChange={({ value }) => {
+                          setFilterCondition((prev) => ({
+                            ...prev,
+                            [BE_key_name]: value,
+                          }));
+                        }}
                         placeholder="Inprogess"
                       />
-                      <label htmlFor="floatingInput">{label}</label>
+                      <label htmlFor="floatingInput">{fieldName}</label>
                     </div>
                   </div>
                 ))}
