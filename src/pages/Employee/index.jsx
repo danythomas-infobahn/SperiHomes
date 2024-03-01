@@ -53,8 +53,11 @@ const Employee = () => {
   }, [successMessage]);
 
   useEffect(() => {
+    fetchPermission({});
+  }, []);
+
+  useEffect(() => {
     fetchEmployee({ params });
-    fetchPermission({ params });
   }, [params]);
 
   const designationsOptions = () =>
