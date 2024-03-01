@@ -86,6 +86,11 @@ export const DateFormat = ({ row, selector }) => {
   return formattedDate;
 };
 
+export const renderUpdatedBy = ({ row: { updatedBy } }) => {
+  if (!updatedBy?.firstName) return '-';
+  return updatedBy?.firstName;
+};
+
 RenderAction.propTypes = {
   onEditClick: Proptypes.func,
   onDeleteClick: Proptypes.func,
@@ -93,6 +98,10 @@ RenderAction.propTypes = {
 };
 
 RenderName.propTypes = {
+  row: Proptypes.node,
+};
+
+renderUpdatedBy.propTypes = {
   row: Proptypes.node,
 };
 

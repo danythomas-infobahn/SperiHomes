@@ -11,6 +11,7 @@ import {
   RenderAction,
   RenderName,
   changeStatus,
+  renderUpdatedBy,
 } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
@@ -111,6 +112,16 @@ const Prospects = () => {
       thclass: 'tb-head',
       sort: true,
       cell: DateFormat,
+      width: '400',
+    },
+    {
+      name: 'Modified By',
+      selector: 'updatedBy',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: renderUpdatedBy,
       width: '400',
     },
     {
