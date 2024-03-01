@@ -115,7 +115,7 @@ const Prospects = () => {
     },
     {
       name: 'Status',
-      selector: 'updatedAt',
+      selector: 'status',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',

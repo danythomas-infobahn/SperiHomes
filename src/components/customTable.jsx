@@ -187,7 +187,7 @@ export default function CustomTable({
                 !showLoader && (
                   <tbody>
                     {data?.map((row, index) => (
-                      <tr key={`row${row.id} `}>
+                      <tr key={`row${row._id}${index + slNo}`}>
                         {Sl && <td>{index + slNo}</td>}
                         {columns?.map(
                           ({

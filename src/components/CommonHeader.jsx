@@ -216,7 +216,7 @@ CommonHeader.propTypes = {
   exportTitle: PropTypes.isRequired,
   exportLoader: PropTypes.isRequired,
   exportOption: PropTypes.node,
-  showImport: PropTypes.node,
+  showImport: PropTypes.bool,
   onImportClick: PropTypes.node,
   sortOrderOptions: PropTypes.isRequired,
   sortOrder: PropTypes.isRequired,
