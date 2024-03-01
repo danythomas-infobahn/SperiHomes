@@ -106,9 +106,9 @@ const Permission = () => {
       <div className="prospect employee">
         <div className="container-fluid">
           <CommonHeader
-            tableTitle="Permission Management"
+            tableTitle="Designation Management"
             isAddEnabled
-            addModalLabel="Add Permission"
+            addModalLabel="Add Designation"
             setSearch={(e) =>
               setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
             }

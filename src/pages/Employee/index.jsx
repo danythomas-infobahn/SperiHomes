@@ -7,6 +7,7 @@ import AddEditModal from '../../components/CommomForm';
 import { formConfig } from './formConfig';
 import { DateFormat, RenderAction, RenderName } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
+import usePermissionReducer from '../../store/PermissionReducer';
 
 const Employee = () => {
   const [params, setParams] = useState({
@@ -34,11 +35,15 @@ const Employee = () => {
     totalEmployeeCount,
     isLoading,
   } = useEmployeeReducer((state) => state);
+  const { fetchPermission, designations } = usePermissionReducer(
+    (state) => state,
+  );
 
   const { showAddModal, editData, selectedIdForDelete } = state;
 
   useEffect(() => {
     fetchEmployee({ params });
+    fetchPermission({ params });
   }, [params]);
 
   const cols = [
@@ -163,7 +168,15 @@ const Employee = () => {
             />
             <AddEditModal
               show={showAddModal}
-              formConfig={formConfig}
+              // formConfig={formConfig}
+              formConfig={formConfig?.map((e) => {
+                if (e.label === 'Designation')
+                  e.options = designations?.map((f) => ({
+                    label: f.name,
+                    value: f._id,
+                  }));
+                return e;
+              })}
               handlePost={handlePost}
               handlePatch={handlePatch}
               editData={editData}

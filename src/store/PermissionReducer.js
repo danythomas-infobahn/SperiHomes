@@ -6,7 +6,7 @@ const usePermissionReducer = create((set) => ({
   isLoading: false,
   errorMessage: '',
   successMessage: '',
-  desginations: null,
+  designations: null,
   isBeingUpdated: false,
   totalDesignationCount: null,
   addPermission: async ({ formData, cb }) => {
@@ -31,7 +31,7 @@ const usePermissionReducer = create((set) => ({
       set({ isLoading: true });
       const { data } = await permissionService.fetchPermission({ params });
       set({
-        desginations: data.data.data,
+        designations: data.data.data,
         totalDesignationCount: data.data.totalCount,
         isLoading: false,
       });
