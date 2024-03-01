@@ -5,7 +5,7 @@ export function encryptAccessToken(accessToken, secretKey) {
   try {
     const encrypted = CryptoJS.AES.encrypt(
       JSON.stringify({ accessToken }),
-      secretKey
+      secretKey,
     );
     return encrypted.toString();
   } catch (e) {
@@ -17,7 +17,7 @@ export function decryptAccessToken(encryptedAccessToken, secretKey) {
   try {
     const decrypted = CryptoJS.AES.decrypt(
       encryptedAccessToken,
-      secretKey
+      secretKey,
     ).toString(CryptoJS.enc.Utf8);
     const parsedData = JSON.parse(decrypted);
     return parsedData?.accessToken ?? '';

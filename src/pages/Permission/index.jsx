@@ -3,10 +3,8 @@ import '../../design/scss/employee.scss';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import usePermissionReducer from '../../store/PermissionReducer';
-import AddEditModal from '../../components/CommomForm';
-// import { formConfig } from './formConfig';
 import { DateFormat, RenderAction } from './RenderCells';
-import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
+import { PermissionModal } from './Modals/AddEditPermission';
 
 const Permission = () => {
   const [params, setParams] = useState({
@@ -22,20 +20,20 @@ const Permission = () => {
     selectedIdForDelete: null,
   });
 
+  const [showPermissionModal, setShowPermissionModal] = useState(false);
+
   const {
     fetchPermission,
-    desginations,
-    addPermission,
-    updatePermission,
-    deletePermission,
-    isBeingUpdated,
+    designations,
+    // addPermission,
+    // updatePermission,
+    // deletePermission,
+    // isBeingUpdated,
     totalDesignationCount,
     isLoading,
   } = usePermissionReducer((state) => state);
 
-  // console.log('desginations', desginations);
-
-  const { showAddModal, editData, selectedIdForDelete } = state;
+  // const { showAddModal, editData, selectedIdForDelete } = state;
 
   useEffect(() => {
     fetchPermission({ params });
@@ -101,93 +99,49 @@ const Permission = () => {
     },
   ];
 
-  const handlePatch = ({ id, value }) => {
-    updatePermission({
-      id,
-      formData: value,
-      cb: () => {
-        setState({ ...state, editData: null, showAddModal: false });
-        fetchPermission({ params });
-      },
-    });
-  };
-
-  const handlePost = ({ value }) => {
-    addPermission({
-      formData: value,
-      cb: () => {
-        setState({ ...state, showAddModal: false });
-        fetchPermission({ params });
-      },
-    });
-  };
-
-  const closeDeleteModal = () =>
-    setState({ ...state, selectedIdForDelete: null });
-
-  const confirmDelete = () => {
-    deletePermission({
-      id: selectedIdForDelete,
-      cb: () => {
-        closeDeleteModal();
-        fetchPermission({ params });
-      },
-    });
-  };
-
   return (
-    <>
-      <DeleteConfirmationModal
-        show={selectedIdForDelete}
-        onCancel={closeDeleteModal}
-        onConfirm={confirmDelete}
-        deleteText="Are you sure you want to delete this designation?"
-        isLoading={isBeingUpdated}
-      />
-      <div className="page-body">
-        <div className="prospect employee">
-          <div className="container-fluid">
-            <CommonHeader
-              tableTitle="Permission Management"
-              isAddEnabled
-              addModalLabel="Add Permission"
-              setSearch={(e) =>
-                setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
-              }
-              onAddModalClick={() => setState({ ...state, showAddModal: true })}
-              exportTitle="Export"
-              exportLoader={false}
-            />
-            <AddEditModal
-              show={showAddModal}
-              // formConfig={formConfig}
-              handlePost={handlePost}
-              handlePatch={handlePatch}
-              editData={editData}
-              closeModal={() =>
-                setState({ ...state, showAddModal: false, editData: null })
-              }
-              isLoading={isBeingUpdated}
-              ModalHeading={`${editData ? 'Update' : 'Create'} Employee`}
-            />
-          </div>
-
-          <CustomTable
-            Sl
-            pagination={{ currentPage: params?.page, limit: params?.limit }}
-            tableClasses="px-start"
-            count={totalDesignationCount ?? 10}
-            columns={cols}
-            isLoading={isLoading}
-            data={desginations ?? []}
-            onPageChange={(currentPage) =>
-              setParams({ ...params, page: currentPage })
+    <div className="page-body">
+      <div className="prospect employee">
+        <div className="container-fluid">
+          <CommonHeader
+            tableTitle="Designation Management"
+            isAddEnabled
+            addModalLabel="Add Designation"
+            setSearch={(e) =>
+              setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
             }
-            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            onAddModalClick={() => {
+              setState({ ...state, showAddModal: true });
+              setShowPermissionModal(true);
+            }}
+            exportTitle="Export"
+            exportLoader={false}
           />
         </div>
+        <CustomTable
+          Sl
+          pagination={{ currentPage: params?.page, limit: params?.limit }}
+          tableClasses="px-start"
+          count={totalDesignationCount ?? 10}
+          columns={cols}
+          isLoading={isLoading}
+          data={designations ?? []}
+          onPageChange={(currentPage) =>
+            setParams({ ...params, page: currentPage })
+          }
+          setLimit={(newlimit) =>
+            setParams({ ...params, limit: newlimit, page: 1 })
+          }
+        />
+
+        {!!showPermissionModal && (
+          <PermissionModal
+            showModal={showPermissionModal}
+            closeModal={() => setShowPermissionModal(false)}
+          />
+        )}
       </div>
-    </>
+    </div>
   );
 };
 

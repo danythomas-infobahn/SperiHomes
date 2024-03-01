@@ -47,12 +47,12 @@ function SideNav() {
       isOpen: false,
       subMenus: [
         {
-          menu: 'Employee',
+          menu: 'Employees',
           to: '/employee',
           hasPermission: true,
         },
         {
-          menu: 'Permission',
+          menu: 'Designation',
           to: '/permission',
           hasPermission: true,
         },

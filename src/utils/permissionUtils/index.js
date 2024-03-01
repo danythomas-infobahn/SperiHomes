@@ -17,7 +17,7 @@ export const modulePermissionHasPermissions = (
   modulePermissionList,
   permissionArray,
 ) => {
-  if (typeof permissionArray === "string") {
+  if (typeof permissionArray === 'string') {
     return modulePermissionList?.includes(permissionArray);
   }
   let includes = false;

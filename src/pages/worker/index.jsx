@@ -124,18 +124,24 @@ const Worker = () => {
               showExport
               showImport
               onImportClick={() => setShowImportModal(true)}
-              onExportClick={(e) =>
+              onExportClick={(e) => {
+                let allParams = {
+                  ...params,
+                  page: null,
+                  limit: null,
+                };
+                if (e === 'excel') {
+                  allParams = { ...allParams, excelExport: e === 'excel' };
+                }
+                if (e === 'pdf') {
+                  allParams = { ...allParams, pdfExport: e === 'pdf' };
+                }
                 getWorkersXlx({
-                  params: {
-                    ...params,
-                    page: null,
-                    limit: null,
-                    excelExport: e === 'excel',
-                  },
-                })
-              }
+                  params: allParams,
+                });
+              }}
               exportOption={[
-                // { label: 'PDF', value: 'pdf' },
+                { label: 'PDF', value: 'pdf' },
                 { label: 'Excel', value: 'excel' },
               ]}
             />
@@ -170,7 +176,9 @@ const Worker = () => {
             onPageChange={(currentPage) =>
               setParams({ ...params, page: currentPage })
             }
-            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            setLimit={(newlimit) =>
+              setParams({ ...params, limit: newlimit, page: 1 })
+            }
             onSorting={(sortBy) =>
               setParams({
                 ...params,

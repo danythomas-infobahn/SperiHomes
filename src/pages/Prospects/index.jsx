@@ -259,7 +259,9 @@ const Prospects = () => {
                 page: 1,
               })
             }
-            setLimit={(newlimit) => setParams({ ...params, limit: newlimit })}
+            setLimit={(newlimit) =>
+              setParams({ ...params, limit: newlimit, page: 1 })
+            }
           />
         </div>
       </div>

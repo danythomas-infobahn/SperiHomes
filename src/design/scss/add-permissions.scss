@@ -97,23 +97,28 @@
        
     }
 }
+.permCheck-item{
+    border: 1px solid $borderLight;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
 .permCheckWrp{
     display: flex;
     align-content: center;
     background-color: #FAFFFF;
-    border: 1px solid $borderLight;
+    // border: 1px solid $borderLight;
     padding: 15px 30px;
     border-radius: 12px;
     color: $txtColor;
     font-size: 14px;
-    margin-bottom: 25px;
+    
     @media($sm-479){
         padding: 15px 10px;
         font-size: 12px;
-        margin-bottom: 20px;
+        
     }
     @media($sm-991){
-        margin-bottom: 20px;
+        
         // padding: 15px 10px;
         // font-size: 12px;
     }
@@ -150,19 +155,25 @@
 }
 
 .permCheck-inner{
-    padding: 15px;
-    background-color: #F8F9FC;
+    .permInnerItems{
+        padding: 15px; 
+    }
 }
 .permcheck-subitems{
     display: flex;
-    margin-left: -6px;
-    margin-right: -6px;
+    padding: 36px 30px;
     &.row>* {
         padding-left: 6px;
         padding-right: 6px;
     }
     .permCheckWrp{
         background-color: #FFFFFF; 
+        border: 1px solid #BCDEE2;
+        margin-top: 6px;
+        margin-bottom: 6px;
+        .btn-toggle{
+            display: none;
+        }
     }
 }
 
@@ -176,6 +187,21 @@
         letter-spacing: 0.24px;
         color: #174043;
         font-weight: 500;
+    }
+}
+
+.addPermissionMod{
+    .modal-dialog.custom-mod .modal-header,
+    .modal-dialog.custom-mod .modal-body,
+    .modal-dialog.custom-mod .modal-footer{
+        padding-left: 80px;
+        padding-right: 80px;
+    }
+    .modal-dialog.custom-mod .modal-header{
+        padding-top: 60px;
+    }
+    .modal-dialog.custom-mod .modal-footer{
+        padding-bottom: 30px;
     }
 }
 
