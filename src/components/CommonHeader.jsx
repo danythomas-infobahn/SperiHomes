@@ -44,6 +44,7 @@ function CommonHeader({
 
   const [timer, setTimer] = useState(null);
   const [searchValue, setSearchValue] = useState('');
+  const [loaderState, setLoaderState] = useState('');
 
   const renderBreadCrumpTitile = (title) => (
     <>
@@ -134,18 +135,10 @@ function CommonHeader({
                   disabled={exportLoader}
                 >
                   <span>{exportTitle}</span>
-                  {!exportLoader ? (
-                    <span>
-                      <img src={drop} alt="drop-dwn" />
-                    </span>
-                  ) : (
-                    <div
-                      className="spinner-border spinner-border-sm"
-                      role="status"
-                    >
-                      <span className="visually-hidden">Loading...</span>
-                    </div>
-                  )}
+
+                  <span>
+                    <img src={drop} alt="drop-dwn" />
+                  </span>
                 </button>
                 <ul className="dropdown-menu" aria-labelledby="actionDropdown">
                   {exportOption.map(({ value, label }) => (
@@ -153,9 +146,21 @@ function CommonHeader({
                       <button
                         type="button"
                         className="dropdown-item"
-                        onClick={() => onExportClick(value)}
+                        onClick={() => {
+                          onExportClick(value);
+                          setLoaderState(value);
+                        }}
                       >
                         {label}
+
+                        {exportLoader && loaderState === value && (
+                          <div
+                            className="spinner-border spinner-border-sm"
+                            role="status"
+                          >
+                            <span className="visually-hidden">Loading...</span>
+                          </div>
+                        )}
                       </button>
                     </li>
                   ))}
