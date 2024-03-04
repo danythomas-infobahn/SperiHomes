@@ -10,8 +10,14 @@ import {
 } from './RenderCells';
 
 const ActivityLog = () => {
-  const { isLoading, Activities, activityCount, getActivities } =
-    useActivityReducer((state) => state);
+  const {
+    isLoading,
+    Activities,
+    activityCount,
+    getActivities,
+    getActivityXlx,
+    isLoadingExcel,
+  } = useActivityReducer((state) => state);
 
   const [params, setParams] = useState({
     page: 1,
@@ -20,11 +26,9 @@ const ActivityLog = () => {
     sortBy: 'createdAt',
     sortOrder: 'DESC',
   });
-  console.log('cols', Activities);
   useEffect(() => {
     getActivities({ params });
   }, [params]);
-
 
   const cols = [
     {
@@ -86,7 +90,22 @@ const ActivityLog = () => {
             setSearch={(e) => setParams({ ...params, searchTerm: e })}
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
             exportTitle="Export"
+            exportLoader={isLoadingExcel}
             showExport
+            onExportClick={(e) => {
+              let allParams = {
+                ...params,
+                page: null,
+                limit: null,
+              };
+              if (e === 'excel') {
+                allParams = { ...allParams, excelExport: e === 'excel' };
+              }
+              getActivityXlx({
+                params: allParams,
+              });
+            }}
+            exportOption={[{ label: 'Excel', value: 'excel' }]}
           />
         </div>
 
