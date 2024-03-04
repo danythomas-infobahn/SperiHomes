@@ -74,6 +74,13 @@ function SideNav() {
         },
       ],
     },
+    {
+      menu: 'Activity Log',
+      isDefaultMenu: true,
+      to: '/activity-log',
+      icon: dashboardIcon,
+      hasPermission: true,
+    },
   ];
 
   const [menuState, setMenuState] = useState(menus);
