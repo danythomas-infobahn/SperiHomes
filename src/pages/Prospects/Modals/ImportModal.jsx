@@ -22,16 +22,23 @@ const ImportModal = ({ showModal, closeModal }) => {
 
         const headers = XLSX.utils.sheet_to_json(worksheet, { header: 1 })[0];
 
-        const arrayOfObjects = excelContent.map((row, rowIndex) => {
-          const obj = {};
-          headers.forEach((header, index) => {
-            obj[header] = row[index];
-            obj['rowIndex'] = rowIndex;
-          });
-          return obj;
-        });
+        // const arrayOfObjects = excelContent.map((row, rowIndex) => {
+        //   const obj = {};
+        //   headers.forEach((header, index) => {
+        //     obj[header] = row[index];
+        //     obj['rowIndex'] = rowIndex;
+        //   });
+        //   return obj;
+        // });
 
-        // console.log('arrayOfObjects', arrayOfObjects);
+        console.log(
+          'excelContent',
+          excelContent.map((i) =>
+            i.map((each) => ({
+              value: each,
+            })),
+          ),
+        );
       };
       reader.readAsArrayBuffer(file);
     }
