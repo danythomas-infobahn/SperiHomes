@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { OverlayTrigger, Tooltip } from 'react-bootstrap';
 import CustomModal from '../../../components/CustomModal';
 // import icon from '../../../assets/images/icon-chevToggle.svg';
@@ -11,6 +11,9 @@ export function PermissionModal({
   permissionArray,
   setPermissionArray,
   permissionsList,
+  addPermission,
+  addEditLoading,
+  updatePermission,
 }) {
   const [mainLabelsToggle, setMainLabelsToggle] = useState([]);
 
@@ -19,7 +22,17 @@ export function PermissionModal({
     description: '',
   });
   const [errors, setErrors] = useState({});
-  console.log('errors', errors);
+
+  useEffect(() => {
+    setPermissionArray([]);
+    if (showModal?._id) {
+      setDesignationDetails({
+        name: showModal?.name,
+        description: showModal?.description,
+      });
+      setPermissionArray(showModal?.permissions);
+    }
+  }, [showModal]);
 
   const validate = (tempData = designationDetails) => {
     const newErrors = {};
@@ -42,17 +55,27 @@ export function PermissionModal({
 
   const handleClick = () => {
     const newErrors = validate();
-    // if (!Object.keys(newErrors).length) {
-    //   dispatch(
-    //     postContact({
-    //       name: designationDetails?.name?.value,
-    //       description: designationDetails?.description?.value,
-    //       content: designationDetails?.content?.value,
-    //     }),
-    //   );
-
-    //   setShowForm(!showFrom);
-    // }
+    if (!Object.keys(newErrors).length) {
+      if (showModal?._id) {
+        updatePermission({
+          id: showModal?._id,
+          formData: {
+            name: designationDetails?.name,
+            description: designationDetails?.description,
+            permissions: permissionArray,
+            // isVisible: true,
+          },
+        });
+      } else
+        addPermission({
+          formData: {
+            name: designationDetails?.name,
+            description: designationDetails?.description,
+            permissions: permissionArray,
+            // isVisible: true,
+          },
+        });
+    }
   };
 
   // function for handling sub permissions
@@ -620,11 +643,16 @@ export function PermissionModal({
   );
   const renderFooter = () => (
     <div className="modal-footer">
-      <button type="button" className="btn btn-outline" data-bs-dismiss="modal">
+      <button
+        type="button"
+        className="btn btn-outline"
+        data-bs-dismiss="modal"
+        onClick={closeModal}
+      >
         Close
       </button>
       <button type="button" className="btn btn-primary" onClick={handleClick}>
-        Save changes
+        {addEditLoading ? 'Loading...' : 'Save changes'}
       </button>
     </div>
   );
