@@ -13,6 +13,7 @@ import Profile from '../pages/Profle';
 import EditProfile from '../pages/Profle/EditProfile';
 import WorkerTypes from '../pages/WorkerType';
 import Permission from '../pages/Permission';
+import ActivityLog from '../pages/ActivityLog';
 
 const router = createBrowserRouter([
   {
@@ -78,6 +79,11 @@ const router = createBrowserRouter([
                 path: '/change-password',
                 id: 'change-password',
                 element: <ChangePassword />,
+              },
+              {
+                path: '/activity-log',
+                id: 'activity-log',
+                element: <ActivityLog />,
               },
             ],
           },
