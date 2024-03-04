@@ -222,7 +222,6 @@ const Employee = () => {
               ModalHeading={`${editData ? 'Update' : 'Create'} Employee`}
             />
           </div>
-
           <CustomTable
             Sl
             pagination={{ currentPage: params?.page, limit: params?.limit }}

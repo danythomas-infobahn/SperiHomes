@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+import React from 'react';
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -10,6 +11,39 @@ import search from '../assets/images/search-normal.svg';
 import filter from '../assets/images/filter.svg';
 import create from '../assets/images/create.svg';
 import closeIconRed from '../assets/images/icon-close.svg';
+import CustomDatePicker from './CustomDatePicker';
+
+const defaultFilterStructure = [
+  {
+    fieldName: 'Name',
+    BE_keyName: 'name',
+    Options: [
+      { value: '4498987879787', label: 'name 1' },
+      { value: '2132131231231', label: 'name 2' },
+    ],
+  },
+  {
+    fieldName: 'Designation',
+    BE_keyName: 'designation',
+    Options: [
+      { value: '21412421421424', label: 'designation 1' },
+      { value: 'K', label: 'designation 2' },
+    ],
+  },
+  {
+    fieldName: 'Status',
+    BE_keyName: 'status',
+    Options: [
+      { value: 'M', label: 'Active' },
+      { value: 'N', label: 'Blocked' },
+    ],
+  },
+  {
+    fieldName: 'Joined On',
+    fieldType: 'date',
+    BE_keyName: 'joinedAt',
+  },
+];
 
 function CommonHeader({
   onFilterChange,
@@ -24,7 +58,7 @@ function CommonHeader({
   setSortBy,
   sortByOptions,
   setSearch,
-  filterOptions,
+  filterOptions = defaultFilterStructure,
   filterValue,
   pageFrom,
   isAddEnabled = true,
@@ -215,51 +249,48 @@ function CommonHeader({
           <Collapse in={openFilter}>
             <div className="filters-inputs-wrp">
               <div className="row w-100">
-                {[
-                  {
-                    fieldName: 'Name',
-                    BE_key_name: 'name',
-                    Options: [
-                      { value: '4498987879787', label: 'name 1' },
-                      { value: '2132131231231', label: 'name 2' },
-                    ],
-                  },
-                  {
-                    fieldName: 'Designation',
-                    BE_key_name: 'designation',
-                    Options: [
-                      { value: '21412421421424', label: 'designation 1' },
-                      { value: 'K', label: 'designation 2' },
-                    ],
-                  },
-                  {
-                    fieldName: 'Status',
-                    BE_key_name: 'status',
-                    Options: [
-                      { value: 'M', label: 'Active' },
-                      { value: 'N', label: 'Blocked' },
-                    ],
-                  },
-                ].map(({ fieldName, Options, BE_key_name }) => (
-                  <div className="col-xl  col-lg-6 my-1" key={fieldName}>
-                    <div className="form-floating">
-                      <CustomSelect
-                        classNamePrefix="react-select"
-                        className="form-select react-select-container"
-                        options={Options}
-                        value={filterCondition[BE_key_name]}
-                        onChange={({ value }) => {
-                          setFilterCondition((prev) => ({
-                            ...prev,
-                            [BE_key_name]: value,
-                          }));
-                        }}
-                        placeholder="Inprogess"
-                      />
-                      <label htmlFor="floatingInput">{fieldName}</label>
-                    </div>
-                  </div>
-                ))}
+                {filterOptions.map(
+                  ({ fieldName, Options, BE_keyName, fieldType }) => (
+                    <React.Fragment key={fieldName}>
+                      {!fieldType && (
+                        <div className="col-xl  col-lg-6 my-1" key={fieldName}>
+                          <div className="form-floating">
+                            <CustomSelect
+                              classNamePrefix="react-select"
+                              className="form-select react-select-container"
+                              options={Options}
+                              value={filterCondition[BE_keyName]}
+                              onChange={({ value }) => {
+                                setFilterCondition((prev) => ({
+                                  ...prev,
+                                  [BE_keyName]: value,
+                                }));
+                              }}
+                              placeholder="Inprogess"
+                            />
+                            <label htmlFor="floatingInput">{fieldName}</label>
+                          </div>
+                        </div>
+                      )}
+                      {fieldType === 'date' && (
+                        <div className="col-xl  col-lg-6 my-1">
+                          <div className="form-floating">
+                            <CustomDatePicker
+                              className="form-control"
+                              handleClick={(date) =>
+                                setFilterCondition((prev) => ({
+                                  ...prev,
+                                  [BE_keyName]: date,
+                                }))
+                              }
+                            />
+                            {/* <label htmlFor="floatingInput">Joining Date</label> */}
+                          </div>
+                        </div>
+                      )}
+                    </React.Fragment>
+                  ),
+                )}
 
                 <div className="col-xl  col-lg-6 my-1">
                   <div className="form-floating">
