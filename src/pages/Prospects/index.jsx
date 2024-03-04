@@ -11,6 +11,7 @@ import {
   RenderAction,
   RenderName,
   changeStatus,
+  renderUpdatedBy,
 } from './RenderCells';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
@@ -114,8 +115,18 @@ const Prospects = () => {
       width: '400',
     },
     {
+      name: 'Modified By',
+      selector: 'updatedBy',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: renderUpdatedBy,
+      width: '400',
+    },
+    {
       name: 'Status',
-      selector: 'updatedAt',
+      selector: 'status',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',
@@ -195,6 +206,7 @@ const Prospects = () => {
         <div className="prospect employee">
           <div className="container-fluid">
             <CommonHeader
+              // showFilter
               tableTitle="Prospect List"
               isAddEnabled
               addModalLabel="Add Prospect"
@@ -203,20 +215,25 @@ const Prospects = () => {
               }
               showImport
               onImportClick={() => setShowImportModal(true)}
-              onExportClick={(fileType) =>
-                exportProspectData({
-                  params: {
-                    ...params,
-                    page: null,
-                    limit: null,
-                    excelExport: fileType === 'excel',
-                  },
-                })
-              }
+              onExportClick={(fileType) => {
+                let exportParams = {
+                  ...params,
+                  page: null,
+                  limit: null,
+                };
+
+                if (fileType === 'pdf') {
+                  exportParams.pdfExport = true;
+                } else if (fileType === 'excel') {
+                  exportParams.excelExport = true;
+                }
+
+                exportProspectData({ params: exportParams });
+              }}
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               showExport
               exportOption={[
-                // { label: 'PDF', value: 'pdf' },
+                { label: 'PDF', value: 'pdf' },
                 { label: 'Excel', value: 'excel' },
               ]}
               exportTitle="Export"

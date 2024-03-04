@@ -5,6 +5,8 @@
     width: 100%;
     .page-cont-wrp{
         max-width: calc(100% - 300px);
+        display: flex;
+        flex-direction: column;
         @media($sm-1481){
             max-width: calc(100% - 266px);   
         }
