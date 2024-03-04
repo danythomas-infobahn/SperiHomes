@@ -14,6 +14,47 @@ export function PermissionModal({
 }) {
   const [mainLabelsToggle, setMainLabelsToggle] = useState([]);
 
+  const [designationDetails, setDesignationDetails] = useState({
+    name: '',
+    description: '',
+  });
+  const [errors, setErrors] = useState({});
+  console.log('errors', errors);
+
+  const validate = (tempData = designationDetails) => {
+    const newErrors = {};
+    if (!tempData?.name) {
+      newErrors.name = 'Designation Name is required';
+    }
+    if (!tempData?.description) {
+      newErrors.description = 'Description is required';
+    }
+    setErrors(newErrors);
+    return newErrors;
+  };
+
+  const handleChange = (value, key) => {
+    const tempData = structuredClone(designationDetails);
+    tempData[key] = value;
+    if (Object.keys(errors).length) validate(tempData);
+    setDesignationDetails(tempData);
+  };
+
+  const handleClick = () => {
+    const newErrors = validate();
+    // if (!Object.keys(newErrors).length) {
+    //   dispatch(
+    //     postContact({
+    //       name: designationDetails?.name?.value,
+    //       description: designationDetails?.description?.value,
+    //       content: designationDetails?.content?.value,
+    //     }),
+    //   );
+
+    //   setShowForm(!showFrom);
+    // }
+  };
+
   // function for handling sub permissions
   const handleSubPermissions = (
     field,
@@ -164,8 +205,13 @@ export function PermissionModal({
                 className="form-control"
                 id="floatingName"
                 placeholder="Name"
+                value={designationDetails?.name}
+                onChange={({ target: { value } }) =>
+                  handleChange(value, 'name')
+                }
               />
               <label htmlFor="floatingInput">Designation name *</label>
+              <span className="error-txt form-error">{errors?.name}</span>
             </div>
             <div className="form-floating desc-input">
               <input
@@ -173,8 +219,15 @@ export function PermissionModal({
                 className="form-control"
                 id="floatingDesc"
                 placeholder="Description"
+                value={designationDetails?.description}
+                onChange={({ target: { value } }) =>
+                  handleChange(value, 'description')
+                }
               />
-              <label htmlFor="floatingPassword">Description</label>
+              <label htmlFor="floatingPassword">Description *</label>
+              <span className="error-txt form-error">
+                {errors?.description}
+              </span>
             </div>
           </div>
           {permissionsList?.map(
@@ -223,7 +276,7 @@ export function PermissionModal({
                       <span className="slider round" />
                     </label> */}
 
-                    <span className="toggleSwitch">
+                    <span className="">
                       <span className="togglerCheckbox">
                         <input
                           type="checkbox"
@@ -343,8 +396,8 @@ export function PermissionModal({
 
                               <span className="slider round" />
                             </label>
-
-                            <span className="toggleSwitch">
+                            {/* 
+                            <span className="">
                               <span className="togglerCheckbox">
                                 <input
                                   type="checkbox"
@@ -372,9 +425,12 @@ export function PermissionModal({
                                     )
                                   }
                                 />
-                                {/* <label for="toggleD" className="checkLabel"></label> */}
+                                <label
+                                  for="toggleD"
+                                  className="checkLabel"
+                                ></label>
                               </span>
-                            </span>
+                            </span> */}
                             <button
                               type="button"
                               className={`btn btn-toggle${
@@ -567,7 +623,7 @@ export function PermissionModal({
       <button type="button" className="btn btn-outline" data-bs-dismiss="modal">
         Close
       </button>
-      <button type="button" className="btn btn-primary">
+      <button type="button" className="btn btn-primary" onClick={handleClick}>
         Save changes
       </button>
     </div>
