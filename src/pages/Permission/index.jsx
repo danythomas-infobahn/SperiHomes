@@ -5,8 +5,11 @@ import CommonHeader from '../../components/CommonHeader';
 import usePermissionReducer from '../../store/PermissionReducer';
 import { DateFormat, RenderAction } from './RenderCells';
 import { PermissionModal } from './Modals/AddEditPermission';
+import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
 const Permission = () => {
+  const [permissionArray, setPermissionArray] = useState([]);
+
   const [params, setParams] = useState({
     page: 1,
     total: 0,
@@ -21,23 +24,35 @@ const Permission = () => {
   });
 
   const [showPermissionModal, setShowPermissionModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(null);
 
   const {
     fetchPermission,
     designations,
-    // addPermission,
-    // updatePermission,
-    // deletePermission,
-    // isBeingUpdated,
+    getPermission,
+    permissionsList,
+    addPermission,
+    updatePermission,
+    deletePermission,
+    isBeingUpdated,
     totalDesignationCount,
     isLoading,
+    addEditLoading,
+    successMessage,
   } = usePermissionReducer((state) => state);
-
-  // const { showAddModal, editData, selectedIdForDelete } = state;
 
   useEffect(() => {
     fetchPermission({ params });
+    getPermission();
   }, [params]);
+
+  useEffect(() => {
+    if (successMessage);
+    setShowPermissionModal(false);
+    setShowDeleteModal(false);
+    fetchPermission({ params });
+    getPermission();
+  }, [successMessage]);
 
   const cols = [
     {
@@ -91,10 +106,13 @@ const Permission = () => {
       contentClass: 'table-content',
       thclass: 'tb-head',
       onEditClick: (row) => {
+        setShowPermissionModal(row);
         setState({ ...state, editData: row, showAddModal: true });
       },
-      onDeleteClick: (row) =>
-        setState({ ...state, selectedIdForDelete: row._id }),
+      onDeleteClick: (row) => {
+        setShowDeleteModal(row?._id);
+        setState({ ...state, selectedIdForDelete: row._id });
+      },
       cell: RenderAction,
     },
   ];
@@ -138,8 +156,26 @@ const Permission = () => {
           <PermissionModal
             showModal={showPermissionModal}
             closeModal={() => setShowPermissionModal(false)}
+            permissionArray={permissionArray}
+            setPermissionArray={setPermissionArray}
+            permissionsList={permissionsList?.modulePermissions}
+            addPermission={addPermission}
+            addEditLoading={addEditLoading}
+            updatePermission={updatePermission}
           />
         )}
+        <DeleteConfirmationModal
+          show={showDeleteModal}
+          onCancel={() => setShowDeleteModal(null)}
+          onConfirm={() =>
+            deletePermission({
+              id: showDeleteModal,
+            })
+          }
+          // deleteText={`Are you sure you want to delete the employee ${selectedIdForDelete?.firstName} ${selectedIdForDelete?.lastName}?`}
+          deleteText="Are you sure you want to delete this designation?"
+          isLoading={isBeingUpdated}
+        />
       </div>
     </div>
   );
