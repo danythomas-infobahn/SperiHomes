@@ -82,16 +82,16 @@ const ActivityLog = () => {
     },
   ];
 
-  const sortByOptions = [
-    {
-      value: 'createdAt',
-      label: 'Created At',
-    },
-    {
-      value: 'name',
-      label: 'Name',
-    },
-  ];
+  // const sortByOptions = [
+  //   {
+  //     value: 'createdAt',
+  //     label: 'Created At',
+  //   },
+  //   {
+  //     value: 'name',
+  //     label: 'Name',
+  //   },
+  // ];
 
   return (
     <div className="page-body">
@@ -100,19 +100,6 @@ const ActivityLog = () => {
           <CommonHeader
             tableTitle="Activity List"
             isAddEnabled={false}
-            showOnlySort
-            showFilter
-            sortByOptions={sortByOptions}
-            sortBy={sortBy.val}
-            setSortBy={(value) => {
-              if (value === sortBy.val) {
-                return setSortBy(({ val, order }) => ({
-                  val,
-                  order: order === 'DESC' ? 'ASC' : 'DESC',
-                }));
-              }
-              setSortBy({ val: value, order: 'ASC' });
-            }}
             setSearch={(e) => setParams({ ...params, searchTerm: e })}
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
             exportTitle="Export"
