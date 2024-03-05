@@ -3,6 +3,7 @@
 
 
 .modal-dialog{
+    min-height: 100vh;
     &.custom-mod{
         &.custom-mod-xl{
             width: calc(100vw - 60px);
@@ -98,7 +99,9 @@
     }
 }
 
-
+.import-emp-modal{
+    max-width: 640px;
+}
 
 .employee-modal{
     .modal-dialog {

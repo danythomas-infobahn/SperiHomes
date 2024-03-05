@@ -6,7 +6,7 @@ import Select from 'react-select';
 import CustomModal from '../../../components/CustomModal';
 import useWorkerReducer from '../../../store/WorkerReducer';
 
-const ImportModal = ({ showModal, closeModal, data, params }) => {
+const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
 
@@ -36,14 +36,14 @@ const ImportModal = ({ showModal, closeModal, data, params }) => {
     e.preventDefault();
     const data = [
       ['First Name', 'Last Name', 'Email', 'Phone Number'],
-      ['Sample', 's', 'Sample@example.com', '1234567890'],
+      ['Sample', 's', 'sample@example.com', '1234567890'],
     ];
 
     const ws = XLSX.utils.aoa_to_sheet(data);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'SampleSheet');
 
-    XLSX.writeFile(wb, 'sample.xlsx');
+    XLSX.writeFile(wb, 'workersSample.xlsx');
   };
 
   const handleFileChange = (e) => {
@@ -98,15 +98,14 @@ const ImportModal = ({ showModal, closeModal, data, params }) => {
     }
 
     if (selectedOption?.value && selectedFile) {
-      formData.append('category', selectedOption?.value);
+      formData.append('id', selectedOption?.value);
       formData.append('file', selectedFile);
 
       uploadWorkers({
         val: formData,
-        closeModal,
         setFile: () => setSelectedFile(null),
         options: () => setSelectedOption({ id: null, name: '' }),
-        params,
+        getCall: () => importCallback(),
       });
     }
   };
@@ -149,13 +148,15 @@ const ImportModal = ({ showModal, closeModal, data, params }) => {
                   >
                     Browse
                   </label>
-                  <input
-                    type="file"
-                    className="form-control"
-                    id="selectedFile"
-                    onChange={handleFileChange}
-                    accept=".xlsx, .xls"
-                  />
+                  <div className="inp-wrp">
+                    <input
+                      type="file"
+                      className="form-control"
+                      id="selectedFile"
+                      onChange={handleFileChange}
+                      accept=".xlsx, .xls"
+                    />
+                  </div>
                   {err?.file && (
                     <span className="error-txt form-error">{err?.file}</span>
                   )}
@@ -201,8 +202,8 @@ const ImportModal = ({ showModal, closeModal, data, params }) => {
 
   return (
     <CustomModal
-      bodyClassname="modal fade employee-modal import-modal show"
-      dialgName="modal-dialog modal-dialog-centered"
+      bodyClassname="modal fade import-modal  employee-modal show"
+      dialgName="modal-dialog modal-dialog-centered import-emp-modal"
       show={showModal}
       closeModal={() => {
         closeModal();
@@ -210,8 +211,6 @@ const ImportModal = ({ showModal, closeModal, data, params }) => {
           category: '',
           file: '',
         });
-        setSelectedFile(null);
-        setSelectedOption({ id: null, name: '' });
       }}
       body={renderBody()}
       header={renderheader()}
