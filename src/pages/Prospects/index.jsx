@@ -45,8 +45,8 @@ const Prospects = () => {
   const prospects = useProspectReducer((state) => state.prospects);
 
   useEffect(() => {
-    getProspects({ params });
-  }, [params]);
+    if (!isBeingUpdated) getProspects({ params });
+  }, [params, isBeingUpdated]);
 
   const { showAddModal, editData, selectedIdForDelete } = State;
 
@@ -130,6 +130,7 @@ const Prospects = () => {
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       thclass: 'tb-head',
+      sort: true,
       cell: ({ row }) =>
         changeStatus({
           row,
@@ -266,7 +267,7 @@ const Prospects = () => {
               setParams({
                 ...params,
                 sortBy,
-                sortOrder: params?.sortOrder === 'asc' ? 'desc' : 'asc',
+                sortOrder: params?.sortOrder === '1' ? '-1' : '1',
                 page: 1,
               })
             }
