@@ -108,6 +108,7 @@ const Worker = () => {
         showModal={showImportModal}
         closeModal={() => setShowImportModal(null)}
         data={WorkerTypes}
+        params={params}
       />
 
       <div className="page-body">

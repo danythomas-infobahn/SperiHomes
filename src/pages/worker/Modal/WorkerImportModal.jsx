@@ -4,9 +4,11 @@ import { useState } from 'react';
 import * as XLSX from 'xlsx';
 import Select from 'react-select';
 import CustomModal from '../../../components/CustomModal';
+import useWorkerReducer from '../../../store/WorkerReducer';
 
-const ImportModal = ({ showModal, closeModal, data }) => {
+const ImportModal = ({ showModal, closeModal, data, params }) => {
   const [selectedFile, setSelectedFile] = useState(null);
+  const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
 
   const [err, setErr] = useState({
     file: '',
@@ -68,6 +70,9 @@ const ImportModal = ({ showModal, closeModal, data }) => {
 
   const handleSave = (e) => {
     e.preventDefault();
+
+    const formData = new FormData();
+
     if (!selectedOption?.value) {
       setErr((prevErr) => ({
         ...prevErr,
@@ -90,6 +95,19 @@ const ImportModal = ({ showModal, closeModal, data }) => {
         ...prevErr,
         file: '',
       }));
+    }
+
+    if (selectedOption?.value && selectedFile) {
+      formData.append('category', selectedOption?.value);
+      formData.append('file', selectedFile);
+
+      uploadWorkers({
+        val: formData,
+        closeModal,
+        setFile: () => setSelectedFile(null),
+        options: () => setSelectedOption({ id: null, name: '' }),
+        params,
+      });
     }
   };
 
@@ -159,7 +177,13 @@ const ImportModal = ({ showModal, closeModal, data }) => {
               className="save btn-common green-btn"
               onClick={handleSave}
             >
-              Save
+              {isLoadingUpload ? (
+                <div className="spinner-border spinner-border-sm" role="status">
+                  <span className="visually-hidden">Loading...</span>
+                </div>
+              ) : (
+                'Save'
+              )}
             </button>
           </div>
         </form>
@@ -186,6 +210,8 @@ const ImportModal = ({ showModal, closeModal, data }) => {
           category: '',
           file: '',
         });
+        setSelectedFile(null);
+        setSelectedOption({ id: null, name: '' });
       }}
       body={renderBody()}
       header={renderheader()}
