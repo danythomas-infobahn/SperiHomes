@@ -121,8 +121,8 @@ const ChangePassword = () => {
                 <div className="lead-form">
                   <form onSubmit={handleSubmit}>
                     <div className="mb-3">
-                      <div className="permInputs row ">
-                        <div className="col">
+                      <div className="row">
+                        <div className="col-xl-4">
                           <div className="form-floating desig-inp">
                             <input
                               type={
@@ -160,7 +160,7 @@ const ChangePassword = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col">
+                        <div className="col-xl-4">
                           <div className="form-floating desc-input">
                             <input
                               type={
@@ -198,7 +198,7 @@ const ChangePassword = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col">
+                        <div className="col-xl-4">
                           <div className="form-floating desc-input">
                             <input
                               type={

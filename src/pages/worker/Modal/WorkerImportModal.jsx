@@ -4,9 +4,11 @@ import { useState } from 'react';
 import * as XLSX from 'xlsx';
 import Select from 'react-select';
 import CustomModal from '../../../components/CustomModal';
+import useWorkerReducer from '../../../store/WorkerReducer';
 
-const ImportModal = ({ showModal, closeModal, data }) => {
+const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   const [selectedFile, setSelectedFile] = useState(null);
+  const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
 
   const [err, setErr] = useState({
     file: '',
@@ -34,14 +36,14 @@ const ImportModal = ({ showModal, closeModal, data }) => {
     e.preventDefault();
     const data = [
       ['First Name', 'Last Name', 'Email', 'Phone Number'],
-      ['Sample', 's', 'Sample@example.com', '1234567890'],
+      ['Sample', 's', 'sample@example.com', '1234567890'],
     ];
 
     const ws = XLSX.utils.aoa_to_sheet(data);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'SampleSheet');
 
-    XLSX.writeFile(wb, 'sample.xlsx');
+    XLSX.writeFile(wb, 'workersSample.xlsx');
   };
 
   const handleFileChange = (e) => {
@@ -68,6 +70,9 @@ const ImportModal = ({ showModal, closeModal, data }) => {
 
   const handleSave = (e) => {
     e.preventDefault();
+
+    const formData = new FormData();
+
     if (!selectedOption?.value) {
       setErr((prevErr) => ({
         ...prevErr,
@@ -90,6 +95,18 @@ const ImportModal = ({ showModal, closeModal, data }) => {
         ...prevErr,
         file: '',
       }));
+    }
+
+    if (selectedOption?.value && selectedFile) {
+      formData.append('id', selectedOption?.value);
+      formData.append('file', selectedFile);
+
+      uploadWorkers({
+        val: formData,
+        setFile: () => setSelectedFile(null),
+        options: () => setSelectedOption({ id: null, name: '' }),
+        getCall: () => importCallback(),
+      });
     }
   };
 
@@ -131,13 +148,15 @@ const ImportModal = ({ showModal, closeModal, data }) => {
                   >
                     Browse
                   </label>
-                  <input
-                    type="file"
-                    className="form-control"
-                    id="selectedFile"
-                    onChange={handleFileChange}
-                    accept=".xlsx, .xls"
-                  />
+                  <div className="inp-wrp">
+                    <input
+                      type="file"
+                      className="form-control"
+                      id="selectedFile"
+                      onChange={handleFileChange}
+                      accept=".xlsx, .xls"
+                    />
+                  </div>
                   {err?.file && (
                     <span className="error-txt form-error">{err?.file}</span>
                   )}
@@ -159,7 +178,13 @@ const ImportModal = ({ showModal, closeModal, data }) => {
               className="save btn-common green-btn"
               onClick={handleSave}
             >
-              Save
+              {isLoadingUpload ? (
+                <div className="spinner-border spinner-border-sm" role="status">
+                  <span className="visually-hidden">Loading...</span>
+                </div>
+              ) : (
+                'Save'
+              )}
             </button>
           </div>
         </form>
@@ -177,8 +202,8 @@ const ImportModal = ({ showModal, closeModal, data }) => {
 
   return (
     <CustomModal
-      bodyClassname="modal fade employee-modal import-modal show"
-      dialgName="modal-dialog modal-dialog-centered"
+      bodyClassname="modal fade import-modal  employee-modal show"
+      dialgName="modal-dialog modal-dialog-centered import-emp-modal"
       show={showModal}
       closeModal={() => {
         closeModal();

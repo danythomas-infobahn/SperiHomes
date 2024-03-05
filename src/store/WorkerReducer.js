@@ -12,6 +12,7 @@ const useWorkerReducer = create((set) => ({
   addEditLoader: false,
   WorkersExcelUrl: null,
   isLoadingExcel: false,
+  isLoadingUpload: false,
   createWorker: async ({ formData, cb }) => {
     try {
       set({ addEditLoader: true });
@@ -91,6 +92,23 @@ const useWorkerReducer = create((set) => ({
       downloadFile({ link: data?.url, fileName: 'workers' });
     } catch (error) {
       set({ errorMessage: error.message, isLoadingExcel: false });
+    }
+  },
+  uploadWorkers: async ({ val, setFile, options, getCall }) => {
+    try {
+      set({ isLoadingUpload: true });
+      const { data } = await Workerservice.uploadWorker(val);
+      set({
+        Workers: data,
+        isLoadingUpload: false,
+      });
+      setFile && setFile();
+      options && options();
+      getCall && getCall();
+    } catch (err) {
+      const { error } = useAlertReducer.getState();
+      error(err?.response?.data?.message ?? err.message);
+      set({ isLoadingUpload: false });
     }
   },
 }));
