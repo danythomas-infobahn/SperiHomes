@@ -72,6 +72,31 @@
     }
 }
 
+.file-up{
+    label{
+        z-index: 0 !important;
+    }
+    .inp-wrp{
+        width: 100%;
+        border: 1px solid $borderLight;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        padding-left: 160px;
+        .form-control{
+            border: none !important;
+            box-shadow: none !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+            border-radius: 12px;
+            height: 50px;
+            min-height: 50px;
+            font-size: 13px; 
+            opacity: 0;
+            z-index: 1;
+        }
+    }
+}
+
 // .input-group {
 //     position: relative;
 // }

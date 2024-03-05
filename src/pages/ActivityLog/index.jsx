@@ -18,14 +18,14 @@ const ActivityLog = () => {
     getActivityXlx,
     isLoadingExcel,
   } = useActivityReducer((state) => state);
-  const [sortBy, setSortBy] = useState({ val: 'createdAt', order: 'DESC' });
+ 
 
   const [params, setParams] = useState({
     page: 1,
     limit: 10,
     searchTerm: '',
-    sortBy: sortBy.val,
-    sortOrder: sortBy.order,
+    sortBy:'createdAt',
+    sortOrder: -1,
   });
 
   useEffect(() => {
@@ -35,6 +35,7 @@ const ActivityLog = () => {
   const cols = [
     {
       name: 'Name',
+      selector: 'firstName',
       tableClasses: 'table-striped',
       contentClass: 'table-content',
       sort: true,
@@ -53,6 +54,7 @@ const ActivityLog = () => {
     },
     {
       name: 'Action',
+      selector: 'action',
       cell: RenderAction,
       tableClasses: 'table-striped',
       contentClass: 'table-content',

@@ -58,6 +58,11 @@ const Worker = () => {
     });
   };
 
+  const importCallback = () => {
+    setShowImportModal(null);
+    getWorkers({ params });
+  };
+
   const actionCallback = () => {
     closeModal();
     getWorkers({ params });
@@ -108,6 +113,8 @@ const Worker = () => {
         showModal={showImportModal}
         closeModal={() => setShowImportModal(null)}
         data={WorkerTypes}
+        params={params}
+        importCallback={importCallback}
       />
 
       <div className="page-body">
