@@ -17,7 +17,7 @@ const useActivityReducer = create((set) => ({
       set({
         Activities: data?.data,
         isLoading: false,
-        activityCount: data?.totalCount,
+        activityCount: data?.data?.totalCount,
       });
     } catch (error) {
       set({ errorMessage: error.message, isLoading: false });
