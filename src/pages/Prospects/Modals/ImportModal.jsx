@@ -131,8 +131,8 @@ const ImportModal = ({ showModal, closeModal }) => {
 
   return (
     <CustomModal
-      bodyClassname="modal fade employee-modal import-modal show"
-      dialgName="modal-dialog modal-dialog-centered  employee-modal"
+      bodyClassname="modal fade import-modal  employee-modal show"
+      dialgName="modal-dialog modal-dialog-centered import-emp-modal"
       show={showModal}
       closeModal={closeModal}
       body={renderBody()}
