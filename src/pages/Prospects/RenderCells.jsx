@@ -57,10 +57,10 @@ export const changeStatus = ({ row, handleClick, Options }) => {
           data-bs-toggle="dropdown"
           aria-expanded="false"
         >
-          Active
+          {Options?.find(({ value }) => value == row.status)?.label}
         </button>
         <ul className="dropdown-menu">
-          {Options?.filter(({ value }) => value !== 'active')?.map(
+          {Options?.filter(({ value }) => value !== row.status)?.map(
             ({ value, label }) => (
               <li key={label}>
                 <button

@@ -51,7 +51,7 @@ const Prospects = () => {
   const { showAddModal, editData, selectedIdForDelete } = State;
 
   const statusChangeOptions = [
-    { value: 'block', label: 'Block' },
+    { value: 'inactive', label: 'Blocked' },
     { value: 'active', label: 'Active' },
   ];
 
@@ -135,7 +135,7 @@ const Prospects = () => {
           row,
           Options: statusChangeOptions,
           handleClick: (change) => {
-            console.log('row', row._id, change);
+            editProspect({ id: row._id, formData: { status: change } });
           },
         }),
       width: '200',
