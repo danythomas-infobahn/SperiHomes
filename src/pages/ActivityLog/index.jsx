@@ -18,14 +18,16 @@ const ActivityLog = () => {
     getActivityXlx,
     isLoadingExcel,
   } = useActivityReducer((state) => state);
+  const [sortBy, setSortBy] = useState({ val: 'createdAt', order: 'DESC' });
 
   const [params, setParams] = useState({
     page: 1,
     limit: 10,
     searchTerm: '',
-    sortBy: 'createdAt',
-    sortOrder: 'DESC',
+    sortBy: sortBy.val,
+    sortOrder: sortBy.order,
   });
+
   useEffect(() => {
     getActivities({ params });
   }, [params]);
@@ -80,6 +82,17 @@ const ActivityLog = () => {
     },
   ];
 
+  const sortByOptions = [
+    {
+      value: 'createdAt',
+      label: 'Created At',
+    },
+    {
+      value: 'name',
+      label: 'Name',
+    },
+  ];
+
   return (
     <div className="page-body">
       <div className="prospect employee">
@@ -87,6 +100,19 @@ const ActivityLog = () => {
           <CommonHeader
             tableTitle="Activity List"
             isAddEnabled={false}
+            showOnlySort
+            showFilter
+            sortByOptions={sortByOptions}
+            sortBy={sortBy.val}
+            setSortBy={(value) => {
+              if (value === sortBy.val) {
+                return setSortBy(({ val, order }) => ({
+                  val,
+                  order: order === 'DESC' ? 'ASC' : 'DESC',
+                }));
+              }
+              setSortBy({ val: value, order: 'ASC' });
+            }}
             setSearch={(e) => setParams({ ...params, searchTerm: e })}
             onAddModalClick={() => setState({ ...State, showAddModal: true })}
             exportTitle="Export"
