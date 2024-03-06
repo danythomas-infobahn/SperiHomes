@@ -247,6 +247,24 @@ position: relative;
     }
 }
 
+.desig-sel-wrp{
+    min-width: 200px;
+    .desig-sel__control{
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .desig-sel__option{
+        &:active{
+            background-color: #D6F0F0;
+        }
+        &--is-focused,
+        &--is-selected{
+            background-color: #25666C;
+            color: #ffffff;
+        }
+    }
+}
+
 .react-select__option css-10wo9uf-option {
     background-color: #25666C;
     color: #fff;

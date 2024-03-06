@@ -94,7 +94,8 @@ const Employee = () => {
             formData.append('designation', value);
             updateEmployee({ id: row?._id, formData });
           }}
-          className="floating-input select"
+          className="desig-sel-wrp"
+          classNamePrefix="desig-sel"
           options={designationsOptions()}
         />
       ),
