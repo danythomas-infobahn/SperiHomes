@@ -5,6 +5,7 @@ import moment from 'moment';
 import eye from '../../assets/images/eye.svg';
 import edit from '../../assets/images/edit.svg';
 import trash from '../../assets/images/delete.svg';
+import arrowDown from '../../assets/images/arrow-down.svg';
 import { getInitials } from '../../utils/utils';
 
 export const RenderName = ({ row }) => {
@@ -49,38 +50,41 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
 
 export const changeStatus = ({ row, handleClick, Options }) => {
   return (
-    <div className="cta">
-      <div className="dropdown">
-        <button
-          className="btn btn-secondary dropdown-toggle"
-          type="button"
-          data-bs-toggle="dropdown"
-          aria-expanded="false"
+    <div className="btn-group  dropend tableStat-dd">
+      <button
+        type="button"
+        className="btn btn-secondary dropdown-toggle"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+      >
+        <span
+          className={`txt ${row.status === 'inactive' ? 'text-danger' : ''}`}
         >
           {Options?.find(({ value }) => value == row.status)?.label}
-        </button>
-        <ul className="dropdown-menu">
-          {Options?.filter(({ value }) => value !== row.status)?.map(
-            ({ value, label }) => (
-              <li key={label}>
-                <button
-                  className="dropdown-item"
-                  type="button"
-                  onClick={() => handleClick(value)}
-                >
-                  <span className="img">
-                    <img src={edit} alt="statue-btn" />
-                  </span>{' '}
-                  <span className="txt">{label}</span>
-                </button>
-              </li>
-            ),
-          )}
-        </ul>
-      </div>
+        </span>
+        <span className="arrow">
+          <img src={arrowDown} alt="dropd" />
+        </span>
+      </button>
+      <ul className="dropdown-menu">
+        {Options?.filter(({ value }) => value !== row.status)?.map(
+          ({ value, label }) => (
+            <li key={label}>
+              <span
+                className={`link-item ${value === 'active' ? 'active' : 'blocked'}`}
+                type="button"
+                onClick={() => handleClick(value)}
+              >
+                {label}
+              </span>
+            </li>
+          ),
+        )}
+      </ul>
     </div>
   );
 };
+
 export const DateFormat = ({ row, selector }) => {
   const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
   return formattedDate;
