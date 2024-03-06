@@ -142,6 +142,9 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
             <div className="permInputs row ">
               <div className="col">
                 <div className="input-group file-up position-relative desig-inp">
+                  <span className="floatingLabel">
+                    Choose Excel File <sup className="text-danger">*</sup>
+                  </span>
                   <label
                     className="btn btn-outline-secondary position-absolute"
                     htmlFor="fileInput"
@@ -156,10 +159,13 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                       onChange={handleFileChange}
                       accept=".xlsx, .xls"
                     />
+                    <span className="filename">
+                      {selectedFile ? selectedFile?.name : 'No file selected'}
+                    </span>
+                    {err?.file && (
+                      <span className="error-txt form-error">{err?.file}</span>
+                    )}
                   </div>
-                  {err?.file && (
-                    <span className="error-txt form-error">{err?.file}</span>
-                  )}
                 </div>
               </div>
             </div>
@@ -211,6 +217,8 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
           category: '',
           file: '',
         });
+        setSelectedFile(null);
+        setSelectedOption({ id: null, name: '' });
       }}
       body={renderBody()}
       header={renderheader()}
