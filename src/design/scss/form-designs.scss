@@ -127,6 +127,13 @@
     }
 }
 
+.form-floating1{
+    .react-select__menu{
+        z-index: 3;
+        width: calc(100% - 25px);
+    }     
+}
+
 // .input-group {
 //     position: relative;
 // }
