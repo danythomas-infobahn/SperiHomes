@@ -67,31 +67,33 @@ const ImportModal = ({ showModal, closeModal }) => {
           <div className="permInputs row ">
             <div className="col">
               <div className="input-group file-up position-relative desig-inp">
-                {/* <input
-                  type="file"
-                  className="form-control"
-                  id="selectedFile"
-                  placeholder=""
-                />
+                <span className="floatingLabel">
+                  Choose Excel File <sup className="text-danger">*</sup>
+                </span>
                 <label
                   className="btn btn-outline-secondary position-absolute"
                   htmlFor="fileInput"
                 >
                   Browse
-                </label> */}
-                <input
-                  type="file"
-                  className="form-control"
-                  id="selectedFile"
-                  onChange={handleFileChange}
-                  accept=".xlsx, .xls"
-                />
+                </label>
+                <div className="inp-wrp">
+                  <input
+                    type="file"
+                    className="form-control"
+                    id="selectedFile"
+                    onChange={handleFileChange}
+                    accept=".xlsx, .xls"
+                  />
+                  <span className="filename">
+                    {selectedFile ? selectedFile?.name : 'No file selected'}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="two-btn mt-4">
+        <div className="two-btn ">
           <button
             className="btn-common close"
             onClick={() =>
