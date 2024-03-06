@@ -162,10 +162,10 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                     <span className="filename">
                       {selectedFile ? selectedFile?.name : 'No file selected'}
                     </span>
+                    {err?.file && (
+                      <span className="error-txt form-error">{err?.file}</span>
+                    )}
                   </div>
-                  {err?.file && (
-                    <span className="error-txt form-error">{err?.file}</span>
-                  )}
                 </div>
               </div>
             </div>
