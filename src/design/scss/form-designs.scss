@@ -107,7 +107,7 @@
     .inp-wrp{
         width: 100%;
         border: 1px solid $borderLight;
-        border-radius: 12px;
+        border-radius: 12px !important;
         margin-bottom: 30px;
         position: relative;
         .form-control{
