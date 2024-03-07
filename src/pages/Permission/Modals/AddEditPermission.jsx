@@ -277,7 +277,7 @@ export function PermissionModal({
                     }
                     type="button"
                   >
-                    <span>{primaryFieldLabel}</span>
+                    <div className="title">{primaryFieldLabel}</div>
                     {/* <label className="switch">
                       <input
                         type="checkbox"
@@ -299,7 +299,7 @@ export function PermissionModal({
                       <span className="slider round" />
                     </label> */}
 
-                    <span className="">
+                    <span className="toggleSwitch">
                       <span className="togglerCheckbox">
                         <input
                           type="checkbox"
@@ -319,49 +319,51 @@ export function PermissionModal({
                             handleMainPermissions(checked, primaryField, index)
                           }
                         />
-                        {/* <label for="toggleD" className="checkLabel"></label> */}
+                        <label className="checkLabel" />
                       </span>
                     </span>
                     <button
                       type="button"
-                      className={`btn btn-toggle${
+                      className={`btn btn-toggle ${
                         mainLabelsToggle.includes(index) ? 'show' : ''
                       }`}
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="13.156"
-                        height="13.156"
-                        viewBox="0 0 13.156 13.156"
-                        className="collapse-arrow"
-                      >
-                        <g
-                          id="vuesax_linear_arrow-right"
-                          data-name="vuesax/linear/arrow-right"
-                          transform="translate(265.156 -300) rotate(90)"
+                      <span className="icon">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="13.156"
+                          height="13.156"
+                          viewBox="0 0 13.156 13.156"
+                          className="collapse-arrow"
                         >
-                          <g id="arrow-right" transform="translate(300 252)">
-                            <path
-                              id="Vector"
-                              d="M0,8.683,3.574,5.109a1.088,1.088,0,0,0,0-1.535L0,0"
-                              transform="translate(4.884 2.236)"
-                              fill="none"
-                              stroke="#868991"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="1.5"
-                            />
-                            <path
-                              id="Vector-2"
-                              data-name="Vector"
-                              d="M0,0H13.156V13.156H0Z"
-                              transform="translate(13.156 13.156) rotate(180)"
-                              fill="none"
-                              opacity="0"
-                            />
+                          <g
+                            id="vuesax_linear_arrow-right"
+                            data-name="vuesax/linear/arrow-right"
+                            transform="translate(265.156 -300) rotate(90)"
+                          >
+                            <g id="arrow-right" transform="translate(300 252)">
+                              <path
+                                id="Vector"
+                                d="M0,8.683,3.574,5.109a1.088,1.088,0,0,0,0-1.535L0,0"
+                                transform="translate(4.884 2.236)"
+                                fill="none"
+                                stroke="#868991"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="1.5"
+                              />
+                              <path
+                                id="Vector-2"
+                                data-name="Vector"
+                                d="M0,0H13.156V13.156H0Z"
+                                transform="translate(13.156 13.156) rotate(180)"
+                                fill="none"
+                                opacity="0"
+                              />
+                            </g>
                           </g>
-                        </g>
-                      </svg>
+                        </svg>
+                      </span>
                     </button>
                   </div>
 
@@ -515,7 +517,7 @@ export function PermissionModal({
                           >
                             {!!permissions.length && (
                               <div className="collapse-inner subModule-inner">
-                                <div className="row">
+                                <div className="permcheck-subitems row">
                                   {permissions?.map(
                                     ({
                                       _id: field,
@@ -525,7 +527,7 @@ export function PermissionModal({
                                       either = null,
                                     }) => (
                                       <div
-                                        className="col-xl-3 col-lg-6 col-md-6"
+                                        className="col-xl-4 col-md-6"
                                         key={`${field}${primaryField}`}
                                       >
                                         <div className="radius-card d-flex align-items-center justify-content-between">
@@ -581,7 +583,7 @@ export function PermissionModal({
                     )}
                     {!!permissions.length && (
                       <div className="collapse-inner">
-                        <div className="row">
+                        <div className="permcheck-subitems row">
                           {permissions?.map(
                             ({
                               _id: field,
@@ -591,10 +593,10 @@ export function PermissionModal({
                               either = null,
                             }) => (
                               <div
-                                className="col-xl-3 col-lg-6 col-md-6"
+                                className="col-xl-4 col-md-6"
                                 key={`${field}${primaryField}`}
                               >
-                                <div className="radius-card d-flex align-items-center justify-content-between">
+                                <div className="permCheckWrp">
                                   {label.length >= 16 ? (
                                     <OverlayTrigger
                                       placement="bottom"
@@ -602,13 +604,13 @@ export function PermissionModal({
                                         <Tooltip id={label}> {label}</Tooltip>
                                       }
                                     >
-                                      <span className="ellipsis">{label}</span>
+                                      <span className="title">{label}</span>
                                     </OverlayTrigger>
                                   ) : (
-                                    <span>{label}</span>
+                                    <span className="title">{label}</span>
                                   )}
 
-                                  <label className="switch">
+                                  <label className="switch d-none">
                                     <input
                                       type="checkbox"
                                       checked={permissionArray?.includes(field)}
@@ -625,6 +627,28 @@ export function PermissionModal({
                                     />
                                     <span className="slider round" />
                                   </label>
+
+                                  <span className="toggleSwitch">
+                                    <span className="togglerCheckbox">
+                                      <input
+                                        type="checkbox"
+                                        checked={permissionArray?.includes(
+                                          field,
+                                        )}
+                                        onChange={({ target: { checked } }) =>
+                                          handleSubPermissions(
+                                            field,
+                                            require,
+                                            checked,
+                                            permissions,
+                                            name,
+                                            either,
+                                          )
+                                        }
+                                      />
+                                      <label className="checkLabel" />
+                                    </span>
+                                  </span>
                                 </div>
                               </div>
                             ),
