@@ -5,9 +5,8 @@ const CommonExcelTable = ({ content = [] }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
 
-  const columnLabels = Array.from(
-    { length: content?.[0]?.length + incrementCol },
-    (_, index) => String.fromCharCode(97 + index).toUpperCase(),
+  const columnLabels = Array.from({ length: 15 + incrementCol }, (_, index) =>
+    String.fromCharCode(97 + index).toUpperCase(),
   );
   const rowLabels = Array.from(
     { length: content?.length + incrementRow },
