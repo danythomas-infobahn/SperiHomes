@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import CustomModal from '../../../components/CustomModal';
+import ExcelPreview from './ExcelPreview';
 import * as XLSX from 'xlsx';
 import { downloadSampleXLSX } from '../../../utils/utils';
 // C:\Users\gopik_tb967pj\Desktop\Work\spericorn-homes-fe\src\assets\images\SamplePDF\prospect.xlsx
 
 const ImportModal = ({ showModal, closeModal }) => {
   const [selectedFile, setSelectedFile] = useState(null);
+  const [excelContent, setExcelContent] = useState(null);
+  const [previewModal, setPreviewModal] = useState(false);
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -31,8 +34,7 @@ const ImportModal = ({ showModal, closeModal }) => {
         //   return obj;
         // });
 
-        console.log(
-          'excelContent',
+        setExcelContent(
           excelContent.map((i) =>
             i.map((each) => ({
               value: each,
@@ -114,9 +116,10 @@ const ImportModal = ({ showModal, closeModal }) => {
           <button
             type="submit"
             className="save btn-common green-btn"
-            onClick={() => handleImport()}
+            disabled={!excelContent}
+            onClick={() => setPreviewModal(true)}
           >
-            Save
+            Preview and Submit
           </button>
         </div>
       </div>
@@ -132,20 +135,29 @@ const ImportModal = ({ showModal, closeModal }) => {
   );
 
   return (
-    <CustomModal
-      bodyClassname="modal fade import-modal  employee-modal show"
-      dialgName="modal-dialog modal-dialog-centered import-emp-modal"
-      show={showModal}
-      closeModal={closeModal}
-      body={renderBody()}
-      header={renderheader()}
+    <>
+      {previewModal && (
+        <ExcelPreview
+          content={excelContent}
+          showModal={previewModal}
+          closeModal={() => setPreviewModal(false)}
+        />
+      )}
+      <CustomModal
+        bodyClassname="modal fade import-modal  employee-modal show"
+        dialgName="modal-dialog modal-dialog-centered import-emp-modal"
+        show={showModal}
+        closeModal={closeModal}
+        body={renderBody()}
+        header={renderheader()}
 
-      //   body,
-      //   footer,
-      //   bodyClassname,
-      //   createModal,
-      //   disableCenter,
-    />
+        //   body,
+        //   footer,
+        //   bodyClassname,
+        //   createModal,
+        //   disableCenter,
+      />
+    </>
   );
 };
 
