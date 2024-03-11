@@ -33,6 +33,7 @@ const ImportModal = ({ showModal, closeModal }) => {
         //   });
         //   return obj;
         // });
+        console.log('headers', headers);
 
         setExcelContent(
           excelContent.map((i) =>

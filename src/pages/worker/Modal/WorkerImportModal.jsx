@@ -5,9 +5,13 @@ import * as XLSX from 'xlsx';
 import Select from 'react-select';
 import CustomModal from '../../../components/CustomModal';
 import useWorkerReducer from '../../../store/WorkerReducer';
+import ExcelPreview from '../../Prospects/Modals/ExcelPreview';
 
 const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   const [selectedFile, setSelectedFile] = useState(null);
+  const [previewModal, setPreviewModal] = useState(false);
+  const [excelContent, setExcelContent] = useState(null);
+
   const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
 
   const [err, setErr] = useState({
@@ -47,19 +51,28 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   };
 
   const handleFileChange = (e) => {
-    const file = e?.target?.files[0];
+    const file = e.target.files[0];
     setSelectedFile(file);
 
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        const data = new Uint8Array(e.target.result);
+        const data = new Uint8Array(e?.target?.result);
         const workbook = XLSX.read(data, { type: 'array' });
         const firstSheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[firstSheetName];
-        const firstRow = XLSX.utils.sheet_to_json(worksheet, { header: 1 })[0];
+        const excelContent = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
 
-        console.log('firstRow', firstRow);
+        const headers = XLSX.utils.sheet_to_json(worksheet, { header: 1 })[0];
+
+        console.log('firstRow', headers);
+        setExcelContent(
+          excelContent.map((i) =>
+            i.map((each) => ({
+              value: each,
+            })),
+          ),
+        );
       };
       reader.readAsArrayBuffer(file);
     }
@@ -106,6 +119,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
         setFile: () => setSelectedFile(null),
         options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),
+        previewModal: () => setPreviewModal(true),
       });
     }
   };
@@ -182,6 +196,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
             <button
               type="submit"
               className="save btn-common green-btn"
+              // disabled={!excelContent}
               onClick={handleSave}
             >
               {isLoadingUpload ? (
@@ -189,7 +204,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                   <span className="visually-hidden">Loading...</span>
                 </div>
               ) : (
-                'Save'
+                'Submit'
               )}
             </button>
           </div>
@@ -207,28 +222,37 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   );
 
   return (
-    <CustomModal
-      bodyClassname="modal fade import-modal  employee-modal show"
-      dialgName="modal-dialog modal-dialog-centered import-emp-modal"
-      show={showModal}
-      closeModal={() => {
-        closeModal();
-        setErr({
-          category: '',
-          file: '',
-        });
-        setSelectedFile(null);
-        setSelectedOption({ id: null, name: '' });
-      }}
-      body={renderBody()}
-      header={renderheader()}
+    <>
+      {previewModal && (
+        <ExcelPreview
+          content={excelContent}
+          showModal={previewModal}
+          closeModal={() => setPreviewModal(false)}
+        />
+      )}
+      <CustomModal
+        bodyClassname="modal fade import-modal  employee-modal show"
+        dialgName="modal-dialog modal-dialog-centered import-emp-modal"
+        show={showModal}
+        closeModal={() => {
+          closeModal();
+          setErr({
+            category: '',
+            file: '',
+          });
+          setSelectedFile(null);
+          setSelectedOption({ id: null, name: '' });
+        }}
+        body={renderBody()}
+        header={renderheader()}
 
-      //   body,
-      //   footer,
-      //   bodyClassname,
-      //   createModal,
-      //   disableCenter,
-    />
+        //   body,
+        //   footer,
+        //   bodyClassname,
+        //   createModal,
+        //   disableCenter,
+      />
+    </>
   );
 };
 
