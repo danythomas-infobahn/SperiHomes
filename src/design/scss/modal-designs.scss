@@ -170,8 +170,10 @@
     .modal-footer{
         border-top: none;
     }
-     
-    .import-edit-table{
+     .Spreadsheet__active-cell--edit{
+        font-size: 12px;
+     }
+    .import-edit-table table{
         border-collapse: separate;
         border-spacing: 0px;
         td, th{
@@ -184,21 +186,53 @@
             & + td{
                 border-left: 0;
             }
-        }
-        th{
-            &:first-child{
-                border-top-left-radius: 16px;
+
+            &.Spreadsheet__cell,
+            &.Spreadsheet__header{
+                min-height: 30px;
+                height: 36px;
+                font-size: 12px;
+                color: #646464;
+                padding: 0;
             }
-            &:last-child{
-                border-top-right-radius: 16px;
+            &.Spreadsheet__cell{
+               
+                .Spreadsheet__data-viewer{
+                    min-width: 200px;
+                    text-align: center;
+                    justify-content: center;
+                    display: flex;
+                    &:empty{
+                        display: none !important;
+                    }
+                }
             }
         }
+        tr{
+            display: none;
+            &[row]{
+                display: table-row;
+            }
+            &[row='0']{
+                font-weight: bold;
+                td, th{
+                    &:first-child{
+                        border-top-left-radius: 16px;
+                    }
+                    &:last-child{
+                        border-top-right-radius: 16px;
+                    }
+                }   
+            }
+            
+        }
+       
         tr{
             &:nth-of-type(even){
                 background-color: transparent !important;
             }
             &:last-child{
-                td{
+                td, th{
                     border-bottom: 1px solid #DDDDDD !important; 
                     &:first-child{
                         border-bottom-left-radius: 16px;
