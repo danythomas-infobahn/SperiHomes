@@ -43,8 +43,10 @@ export const RenderName = ({ row }) => {
       <span className="name-letter bg-ltr">
         {getInitials(`${row?.firstName} ${row?.lastName}`)}
       </span>
-      {row?.firstName}&nbsp;
-      {row?.lastName}
+      <span className="text-capitalize">
+        {row?.firstName}&nbsp;
+        {row?.lastName}
+      </span>
     </>
   );
 };
@@ -52,4 +54,13 @@ export const RenderName = ({ row }) => {
 export const DateFormat = ({ row, selector }) => {
   const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
   return formattedDate;
+};
+
+export const renderUpdatedBy = ({ row: { updatedBy } }) => {
+  if (!(updatedBy?.firstName || updatedBy?.lastName)) return '-';
+  return (
+    <span className="text-capitalize">
+      {updatedBy?.firstName} {updatedBy?.lastName}
+    </span>
+  );
 };

@@ -19,25 +19,32 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
         >
           <img src={edit} alt="edit" />
         </span>
-        {row?.workersCount <= 0 && (
-          <span
-            data-tooltip-id="delete"
-            type="button"
-            onClick={() => {
-              if (row?.workersCount > 0) {
-                error(
-                  'The selected worker type is already allocated to someone. Please unallocate to continue.',
-                );
-              } else {
-                onDeleteClick(row);
-              }
-            }}
-            className="delete"
-          >
-            <img src={trash} alt="delete" />
-          </span>
-        )}
+        <span
+          data-tooltip-id="delete"
+          type="button"
+          onClick={() => {
+            if (row?.workersCount > 0) {
+              error(
+                `This selected worker type is already allocated to ${row?.workersCount} workers. Please unallocate to continue.`,
+              );
+            } else {
+              onDeleteClick(row);
+            }
+          }}
+          className="delete"
+        >
+          <img src={trash} alt="delete" />
+        </span>
       </div>
     </>
+  );
+};
+
+export const renderUpdatedBy = ({ row: { updatedBy } }) => {
+  if (!(updatedBy?.firstName || updatedBy?.lastName)) return '-';
+  return (
+    <span className="text-capitalize">
+      {updatedBy?.firstName} {updatedBy?.lastName}
+    </span>
   );
 };

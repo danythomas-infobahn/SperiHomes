@@ -102,7 +102,7 @@ function SideNav() {
     }
   }, [pathname, width]);
 
-  const toggleCollapse = (menu) => {
+  const toggleCollapse = (menu, to) => {
     setMenuState(
       menuState.map((e) => ({
         ...e,
@@ -110,7 +110,9 @@ function SideNav() {
           e.menu === menu
             ? width < 991 && !expand
               ? true
-              : !e.isOpen
+              : to === pathname
+                ? true
+                : !e.isOpen
             : e.isOpen,
       })),
     );

@@ -12,7 +12,7 @@ export const RenderName = ({ row }) => {
   return (
     <>
       <span className="name-letter bg-ltr">{getInitials(row.name)}</span>
-      {row.name}
+      <span className="text-capitalize">{row.name}</span>
     </>
   );
 };
@@ -60,7 +60,7 @@ export const changeStatus = ({ row, handleClick, Options }) => {
         <span
           className={`txt ${row.status === 'inactive' ? 'text-danger' : ''}`}
         >
-          {Options?.find(({ value }) => value == row.status)?.label}
+          {Options?.find(({ value }) => value === row.status)?.label}
         </span>
         <span className="arrow">
           <img src={arrowDown} alt="dropd" />
@@ -86,13 +86,17 @@ export const changeStatus = ({ row, handleClick, Options }) => {
 };
 
 export const DateFormat = ({ row, selector }) => {
-  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
+  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm A');
   return formattedDate;
 };
 
 export const renderUpdatedBy = ({ row: { updatedBy } }) => {
-  if (!updatedBy?.firstName) return '-';
-  return updatedBy?.firstName;
+  if (!(updatedBy?.firstName || updatedBy?.lastName)) return '-';
+  return (
+    <span className="text-capitalize">
+      {updatedBy?.firstName} {updatedBy?.lastName}
+    </span>
+  );
 };
 
 RenderAction.propTypes = {

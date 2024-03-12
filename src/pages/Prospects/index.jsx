@@ -217,7 +217,7 @@ const Prospects = () => {
               showImport
               onImportClick={() => setShowImportModal(true)}
               onExportClick={(fileType) => {
-                let exportParams = {
+                const exportParams = {
                   ...params,
                   page: null,
                   limit: null,
@@ -246,7 +246,9 @@ const Prospects = () => {
               formConfig={formConfig}
               handlePost={handlePost}
               handlePatch={handlePatch}
-              closeModal={() => setState({ ...State, showAddModal: false })}
+              closeModal={() =>
+                setState({ ...State, showAddModal: false, editData: null })
+              }
               isLoading={isBeingUpdated}
               ModalHeading={`${!editData ? 'Create' : 'Update'} Prospect`}
             />

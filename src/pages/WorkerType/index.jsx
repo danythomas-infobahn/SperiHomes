@@ -102,9 +102,9 @@ const WorkerTypes = () => {
         <div className="prospect employee">
           <div className="container-fluid">
             <CommonHeader
-              tableTitle="WorkerType List"
+              tableTitle="Worker Type List"
               isAddEnabled
-              addModalLabel="Add WorkerType"
+              addModalLabel="Add Worker Type"
               setSearch={(e) => setParams({ ...params, searchTerm: e })}
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               exportTitle="Export"

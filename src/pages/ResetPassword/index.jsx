@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import passwd from '../../assets/images/icon-lock.svg';
 import { SperiLogo, SperiLogoDark } from '../Authentication/svgIcons';
 import backImg from '../../assets/images/back.svg';
@@ -36,9 +37,8 @@ const schema = yup.object().shape({
 });
 
 const ResetPassword = () => {
-  const { resetUserPassword } = useAuthReducer((state) => state);
-  const { forgetData, resetPwdLoader } = useAuthReducer((state) => state);
-  console.log('forgetData', forgetData?.token);
+  const { resetUserPassword, resetPwdLoader, successMessageReset } =
+    useAuthReducer((state) => state);
   const { accessToken } = useParams();
 
   // error handling
@@ -56,6 +56,16 @@ const ResetPassword = () => {
       password: data?.newPassword,
     });
   };
+
+  const navigate = useNavigate();
+
+  // navigate to login
+  useEffect(() => {
+    if (successMessageReset) {
+      navigate('/');
+    }
+  }, [successMessageReset]);
+
   return (
     <div className="login-wrp">
       <div className="container login-container">
@@ -152,7 +162,7 @@ const ResetPassword = () => {
                       <span className="visually-hidden">Loading...</span>
                     </div>
                   ) : (
-                    'LOGIN'
+                    'RESET'
                   )}
                 </button>
               </div>
