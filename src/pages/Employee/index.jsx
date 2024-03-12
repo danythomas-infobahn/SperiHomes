@@ -14,6 +14,7 @@ import {
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 import usePermissionReducer from '../../store/PermissionReducer';
 import CustomSelect from '../../components/CustomSelect';
+import { changeStatus } from '../Prospects/RenderCells';
 
 const Employee = () => {
   const [params, setParams] = useState({
@@ -67,6 +68,11 @@ const Employee = () => {
         value: _id,
       }))
       .sort((a, b) => a.label.localeCompare(b.label));
+
+  const statusChangeOptions = [
+    { value: 'inactive', label: 'Blocked' },
+    { value: 'active', label: 'Active' },
+  ];
 
   const cols = [
     {
@@ -137,6 +143,23 @@ const Employee = () => {
       sort: true,
       cell: DateFormat,
       width: '400',
+    },
+    {
+      name: 'Status',
+      selector: 'status',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: ({ row }) =>
+        changeStatus({
+          row,
+          Options: statusChangeOptions,
+          handleClick: (change) => {
+            updateEmployee({ id: row._id, formData: { status: change } });
+          },
+        }),
+      width: '200',
     },
     {
       name: 'Actions',
