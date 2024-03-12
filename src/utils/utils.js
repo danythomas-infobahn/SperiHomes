@@ -66,3 +66,29 @@ export function downloadSampleXLSX(headings, fileName) {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+export const formatXlsxContent = ({ excelContent }) => {
+  const header = excelContent[0];
+  const formattedContent = excelContent.map((i) =>
+    header.map((each, index) => ({
+      value: i[index],
+      key: each,
+    })),
+  );
+
+  const remarksUpdated = formattedContent.map((row, index) => {
+    const validationArr = [...row];
+    row.map(({ value, key }) => {
+      if ([undefined, null, ''].includes(value))
+        validationArr.push({
+          key: 'Remarks',
+          value: !index ? 'Remarks' : `${key} is required`,
+          readOnly: true,
+          className: 'text-danger',
+        });
+    });
+    return validationArr;
+  });
+
+  return remarksUpdated;
+};

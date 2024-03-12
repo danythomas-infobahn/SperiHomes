@@ -4,12 +4,15 @@ import Spreadsheet from 'react-spreadsheet';
 const CommonExcelTable = ({ content = [] }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
+  const [selectedRow, setSelectedRow] = useState(null);
+  const [tableContent, setTableContent] = useState(content);
 
-  const columnLabels = Array.from({ length: 15 + incrementCol }, (_, index) =>
-    String.fromCharCode(97 + index).toUpperCase(),
+  const columnLabels = Array.from(
+    { length: content?.[0]?.length + incrementCol + 2 },
+    (_, index) => String.fromCharCode(97 + index).toUpperCase(),
   );
   const rowLabels = Array.from(
-    { length: content?.length + incrementRow },
+    { length: tableContent?.length + incrementRow },
     (_, index) => index + 1,
   );
 
@@ -27,6 +30,29 @@ const CommonExcelTable = ({ content = [] }) => {
   //   [{ value: 'Strawberry', className: 'text-danger' }, { value: 'Cookies' }],
   // ];
 
+  const handleSelect = (data) => {
+    console.log('onSelect', data);
+    const selectedRowIndex = data.start;
+
+    if (!isNaN(selectedRowIndex)) {
+      setSelectedRow(selectedRowIndex);
+    } else {
+      console.error('Invalid selectedRowIndex:', selectedRowIndex);
+    }
+  };
+
+  const handleDeleteRow = () => {
+    if (!isNaN(selectedRow) && selectedRow !== null) {
+      const updatedContent = [...tableContent];
+      updatedContent.splice(selectedRow, 1);
+      setTableContent(updatedContent);
+      setSelectedRow(null);
+      console.log('Deleted row:', selectedRow + 1);
+    } else {
+      console.error('Invalid selectedRow value:', selectedRow);
+    }
+  };
+
   return (
     <>
       {/* <button
@@ -43,11 +69,11 @@ const CommonExcelTable = ({ content = [] }) => {
       </button> */}
       <Spreadsheet
         darkMode={false}
-        className="import-table-wrp table-responsive"
+        className="import-table-wrp table-responsive import-edit-table"
         data={content}
         columnLabels={columnLabels}
         rowLabels={rowLabels}
-        onSelect={(data) => console.log('onSelect', data)}
+        onSelect={handleSelect}
         onModeChange={(data) => console.log('onModeChange', data)}
         onChange={(data) => console.log('onChange', data)}
         onEvaluatedDataChange={(data) =>
@@ -55,6 +81,11 @@ const CommonExcelTable = ({ content = [] }) => {
         }
         // selected={}
       />
+      {selectedRow !== null && (
+        <button className="btn btn-danger" onClick={handleDeleteRow}>
+          Delete Row
+        </button>
+      )}
     </>
   );
 };
