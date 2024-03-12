@@ -129,7 +129,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
       <div className="lead-form">
         <form>
           <div className="mb-lg-3 mb-sm-0">
-            <div className="permInputs row ">
+            <div className="row ">
               <div className="col">
                 <div className="form-floating form-floating1 desig-inp">
                   <Select
@@ -153,7 +153,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
             </div>
           </div>
           <div className="mb-3">
-            <div className="permInputs row ">
+            <div className="row ">
               <div className="col">
                 <div className="input-group file-up position-relative desig-inp">
                   <span className="floatingLabel">
@@ -185,7 +185,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
             </div>
           </div>
 
-          <div className="two-btn">
+          <div className="two-btn justify-content-between">
             <button
               type="submit"
               className="btn-common close "

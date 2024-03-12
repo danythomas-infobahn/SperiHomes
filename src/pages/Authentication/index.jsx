@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
+import { Link } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useGoogleLogin } from '@react-oauth/google';
@@ -184,11 +185,16 @@ const Login = () => {
                 </button>
               </div>
 
-              <a href="# " className="forgotpw mb-5">
+              <Link to="/forgot-password" className="forgotpw mb-5">
                 Forgot Password ?
-              </a>
+              </Link>
 
               <div className="inp-wrp">
+                {errorMessage && (
+                  <span className="error-txt  login-form-error">
+                    {errorMessage}
+                  </span>
+                )}
                 <button
                   type="button"
                   className="btn btn-primary btn-login"
@@ -221,11 +227,6 @@ const Login = () => {
 
                 {/* login error message  */}
               </div>
-              {errorMessage && (
-                <span className="error-txt  login-form-error">
-                  {errorMessage}
-                </span>
-              )}
             </div>
           </div>
         </div>
