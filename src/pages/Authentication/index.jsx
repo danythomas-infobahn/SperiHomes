@@ -190,6 +190,11 @@ const Login = () => {
               </Link>
 
               <div className="inp-wrp">
+                {errorMessage && (
+                  <span className="error-txt  login-form-error">
+                    {errorMessage}
+                  </span>
+                )}
                 <button
                   type="button"
                   className="btn btn-primary btn-login"
@@ -222,11 +227,6 @@ const Login = () => {
 
                 {/* login error message  */}
               </div>
-              {errorMessage && (
-                <span className="error-txt  login-form-error">
-                  {errorMessage}
-                </span>
-              )}
             </div>
           </div>
         </div>
