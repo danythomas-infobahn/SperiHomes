@@ -41,3 +41,12 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
     </>
   );
 };
+
+export const renderUpdatedBy = ({ row: { updatedBy } }) => {
+  if (!(updatedBy?.firstName || updatedBy?.lastName)) return '-';
+  return (
+    <span className="text-capitalize">
+      {updatedBy?.firstName} {updatedBy?.lastName}
+    </span>
+  );
+};

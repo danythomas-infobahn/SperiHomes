@@ -19,8 +19,17 @@ export const RenderAction = ({ onEditClick, row, onDeleteClick }) => {
 };
 
 export const DateFormat = ({ row, selector }) => {
-  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm a');
+  const formattedDate = moment(row[selector]).format('DD MMMM YYYY hh:mm A');
   return formattedDate;
+};
+
+export const renderUpdatedBy = ({ row: { updatedBy } }) => {
+  if (!(updatedBy?.firstName || updatedBy?.lastName)) return '-';
+  return (
+    <span className="text-capitalize">
+      {updatedBy?.firstName} {updatedBy?.lastName}
+    </span>
+  );
 };
 
 // export const RenderName = ({ row }) => {

@@ -3,7 +3,7 @@ import '../../design/scss/employee.scss';
 import CustomTable from '../../components/customTable';
 import CommonHeader from '../../components/CommonHeader';
 import usePermissionReducer from '../../store/PermissionReducer';
-import { DateFormat, RenderAction } from './RenderCells';
+import { DateFormat, RenderAction, renderUpdatedBy } from './RenderCells';
 import { PermissionModal } from './Modals/AddEditPermission';
 import DeleteConfirmationModal from '../../components/DeleteConfirmationModal';
 
@@ -62,6 +62,7 @@ const Permission = () => {
       contentClass: 'table-content',
       sort: true,
       thclass: 'tb-head',
+      width: '400',
     },
     {
       name: 'Users',
@@ -70,6 +71,7 @@ const Permission = () => {
       sort: true,
       contentClass: 'table-content',
       thclass: 'tb-head',
+      width: '400',
     },
     {
       name: 'Short Description',
@@ -78,6 +80,7 @@ const Permission = () => {
       sort: true,
       contentClass: 'table-content',
       thclass: 'tb-head',
+      width: '400',
     },
     {
       name: 'Created At',
@@ -97,6 +100,16 @@ const Permission = () => {
       thclass: 'tb-head',
       sort: true,
       cell: DateFormat,
+      width: '400',
+    },
+    {
+      name: 'Modified By',
+      selector: 'updatedBy',
+      tableClasses: 'table-striped',
+      contentClass: 'table-content',
+      thclass: 'tb-head',
+      sort: true,
+      cell: renderUpdatedBy,
       width: '400',
     },
     {

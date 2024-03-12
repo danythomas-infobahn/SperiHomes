@@ -217,7 +217,7 @@ const Prospects = () => {
               showImport
               onImportClick={() => setShowImportModal(true)}
               onExportClick={(fileType) => {
-                let exportParams = {
+                const exportParams = {
                   ...params,
                   page: null,
                   limit: null,

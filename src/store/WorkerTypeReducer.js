@@ -53,7 +53,7 @@ const useWorkerTypeReducer = create((set) => ({
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
-        errorMessage: 'Something went wrong editing the WorkerType',
+        errorMessage: 'Something went wrong editing the Worker Type',
         addEditLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
@@ -70,7 +70,7 @@ const useWorkerTypeReducer = create((set) => ({
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
-        errorMessage: 'Something went wrong deleting the WorkerType',
+        errorMessage: 'Something went wrong deleting the Worker Type',
         addEditLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
