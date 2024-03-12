@@ -51,7 +51,6 @@ const ResetPassword = () => {
   });
 
   const onResetLogin = (data) => {
-    console.log('submit');
     resetUserPassword({
       token: accessToken,
       password: data?.newPassword,

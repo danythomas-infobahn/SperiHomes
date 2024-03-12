@@ -20,7 +20,7 @@ const forgotPassword = (email) =>
   Gateway.post('auth/forget-password/verify-email', { email });
 
 const resetPassword = (token, password) =>
-  Gateway.post(`auth/forget-password/reset-password${token}`, password);
+  Gateway.post(`auth/forget-password/reset-password${token}`, { password });
 
 export default {
   doLoginValidate,
