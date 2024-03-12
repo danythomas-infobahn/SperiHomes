@@ -105,28 +105,18 @@ export const formatXlsxContent = ({ excelInput, onEdit }) => {
       if (
         [undefined, null, ''].includes(value) &&
         undefinedRow &&
-        remarkIndex
+        remarkIndex !== -1
       ) {
-        console.log('key', key);
         validationArr[remarkIndex] = {
           key: 'Remarks',
-          value: `${key} is required`,
+          value: key === 'Remarks' ? '' : `${key} is required`,
           readOnly: true,
           className: 'text-danger',
         };
       }
     });
-    if (!undefinedRow) {
-      validationArr[remarkIndex] = {
-        key: 'Remarks',
-        value: '',
-        readOnly: true,
-        className: 'text-danger',
-      };
-    }
     return validationArr;
   });
-  debugger;
 
   return remarksUpdated;
 };
