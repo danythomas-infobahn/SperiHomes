@@ -32,6 +32,7 @@ const ForgotPassword = () => {
   const {
     control,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(schema),
@@ -43,6 +44,10 @@ const ForgotPassword = () => {
       modal: () => setSuccessModal(true),
     });
     console.log('submitted', data);
+  };
+
+  const handleReset = () => {
+    reset(); // Reset the form fields
   };
 
   return (
@@ -113,13 +118,13 @@ const ForgotPassword = () => {
                 <div className="inp-wrp mt-3">
                   <div className="row">
                     <div className="col">
-                      <Link
-                        to="/reset-password"
+                      <button
                         className="btn btn-outline btn-login"
                         type="button"
+                        onClick={handleReset}
                       >
                         RESET
-                      </Link>
+                      </button>
                     </div>
                     <div className="col">
                       <button
