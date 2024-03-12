@@ -133,7 +133,7 @@ const RenderModalBody = ({
         <form>
           {arrayOfArrays?.map((fieldArray) => (
             <div className="mb-lg-3 mb-sm-0">
-              <div className="permInputs row ">
+              <div className="row ">
                 {fieldArray?.map(
                   ({
                     key,
