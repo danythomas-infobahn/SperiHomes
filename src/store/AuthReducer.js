@@ -121,8 +121,10 @@ const useAuthReducer = create((set) => ({
     try {
       set({ resetPwdLoader: true });
       const { data } = await authService.resetPassword(token, password);
-      const resetData = data.data.userData;
+      const resetData = data;
       set({ resetData, resetPwdLoader: false });
+      const { success } = useAlertReducer.getState();
+      success(data && data?.message);
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
