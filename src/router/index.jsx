@@ -14,6 +14,8 @@ import EditProfile from '../pages/Profle/EditProfile';
 import WorkerTypes from '../pages/WorkerType';
 import Permission from '../pages/Permission';
 import ActivityLog from '../pages/ActivityLog';
+import ForgotPassword from '../pages/ForgotPassword';
+import ResetPassword from '../pages/ResetPassword';
 
 const router = createBrowserRouter([
   {
@@ -22,7 +24,20 @@ const router = createBrowserRouter([
     children: [
       {
         element: <PublicRoutes />,
-        children: [{ path: '/', element: <Login /> }],
+        children: [
+          { path: '/', element: <Login /> },
+
+          {
+            path: '/forgot-password',
+            id: 'forgot-password',
+            element: <ForgotPassword />,
+          },
+          {
+            path: '/reset-password',
+            id: 'reset-password',
+            element: <ResetPassword />,
+          },
+        ],
       },
       {
         element: <PrivateRoutes />,

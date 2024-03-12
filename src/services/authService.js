@@ -16,9 +16,13 @@ const editUserProfile = (value) =>
     headers: { 'Content-Type': 'Multipart/formdata' },
   });
 
+const forgotPassword = (email) =>
+  Gateway.post('auth/forget-password/verify-email', { email });
+
 export default {
   doLoginValidate,
   googleLoginValidate,
   getUserProfile,
   editUserProfile,
+  forgotPassword,
 };

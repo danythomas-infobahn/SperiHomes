@@ -14,6 +14,8 @@ const useAuthReducer = create((set) => ({
   successMessage: '',
   profileData: null,
   profileEditLoader: null,
+  forgetPwdLoader: false,
+  forgetData: null,
   login: async ({ email, password }) => {
     try {
       set({ isLoginLoading: true });
@@ -92,6 +94,23 @@ const useAuthReducer = create((set) => ({
       set({
         errorMessage: 'Something went wrong updating user profile',
         profileEditLoader: false,
+      });
+      error(err?.response?.data?.message ?? err.message);
+    }
+  },
+
+  forgotUserPassword: async ({ email, modal }) => {
+    try {
+      set({ isLoginLoading: true });
+      const { data } = await authService.forgotPassword(email);
+      const forgetData = data.data.userData;
+      set({ forgetData, forgetPwdLoader: false });
+      modal && modal();
+    } catch (err) {
+      const { error } = useAlertReducer.getState();
+      set({
+        errorMessage: err?.response?.data?.message ?? err?.message,
+        forgetPwdLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
