@@ -317,14 +317,6 @@
     text-align: center;
     left: 0;
     right: 0;
-    bottom: 50px;
-    @media ($sm-1281){
-        bottom: 35px;
-    }
-    @media ($sm-1199){
-        bottom: 16px;
-    }
-    @media ($sm-991){
-        bottom: 20px;
-    }
+    top: -30px;
+   
 }
