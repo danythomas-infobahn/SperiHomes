@@ -101,6 +101,13 @@
     border: 1px solid $borderLight;
     border-radius: 12px;
     margin-bottom: 12px;
+    &.level_2{
+        border: none; 
+    }
+    &.level_3{
+        margin: 15px;
+        
+    }
 }
 .permCheckWrp{
     display: flex;

@@ -373,289 +373,305 @@ export function PermissionModal({
                     }`}
                     id="collapseTarget"
                   >
-                    {subModules.map(
-                      (
-                        {
-                          label: subModuleLabel,
-                          _id: subModuleField,
-                          permissions,
-                        },
-                        subModuleIndex,
-                      ) => (
-                        <>
-                          <div
-                            className="permCheckWrp"
-                            key={subModuleField}
-                            onClick={() =>
-                              setMainLabelsToggle(
-                                mainLabelsToggle.find(
-                                  (e) => e === `${index}-${subModuleIndex}`,
-                                )
-                                  ? mainLabelsToggle.filter(
-                                      (e) => e !== `${index}-${subModuleIndex}`,
+                    <div className="permInnerItems">
+                      <div className="permCheck-item level_2">
+                        {subModules.map(
+                          (
+                            {
+                              label: subModuleLabel,
+                              _id: subModuleField,
+                              permissions,
+                            },
+                            subModuleIndex,
+                          ) => (
+                            <div className="permCheck-item level_3">
+                              <div
+                                className="permCheckWrp"
+                                key={subModuleField}
+                                onClick={() =>
+                                  setMainLabelsToggle(
+                                    mainLabelsToggle.find(
+                                      (e) => e === `${index}-${subModuleIndex}`,
                                     )
-                                  : [
-                                      ...mainLabelsToggle,
-                                      `${index}-${subModuleIndex}`,
-                                    ],
-                              )
-                            }
-                            type="button"
-                          >
-                            <span>{subModuleLabel}</span>
-                            <label className="switch">
-                              <input
-                                type="checkbox"
-                                checked={permissions?.some((each) =>
-                                  permissionArray?.includes(each._id),
-                                )}
-                                onChange={({ target: { checked } }) =>
-                                  handleMainPermissions(
-                                    checked,
-                                    subModuleField,
-                                    `${index}-${subModuleIndex}`,
-                                    true,
+                                      ? mainLabelsToggle.filter(
+                                          (e) =>
+                                            e !== `${index}-${subModuleIndex}`,
+                                        )
+                                      : [
+                                          ...mainLabelsToggle,
+                                          `${index}-${subModuleIndex}`,
+                                        ],
                                   )
                                 }
-                              />
-
-                              <span className="slider round" />
-                            </label>
-                            {/* 
-                            <span className="">
-                              <span className="togglerCheckbox">
-                                <input
-                                  type="checkbox"
-                                  name="toggleD"
-                                  id="toggleD"
-                                  checked={
-                                    permissions?.some((each) =>
-                                      permissionArray?.includes(each._id),
-                                    ) ||
-                                    subModules
-                                      .flatMap((subModule) =>
-                                        subModule.permissions.map(
-                                          ({ _id }) => _id,
-                                        ),
-                                      )
-                                      .some((each) =>
-                                        permissionArray?.includes(each),
-                                      )
-                                  }
-                                  onChange={({ target: { checked } }) =>
-                                    handleMainPermissions(
-                                      checked,
-                                      primaryField,
-                                      index,
-                                    )
-                                  }
-                                />
-                                <label
-                                  for="toggleD"
-                                  className="checkLabel"
-                                ></label>
-                              </span>
-                            </span> */}
-                            <button
-                              type="button"
-                              className={`btn btn-toggle${
-                                mainLabelsToggle.includes(
-                                  `${index}-${subModuleIndex}`,
-                                )
-                                  ? 'show'
-                                  : ''
-                              }`}
-                            >
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="13.156"
-                                height="13.156"
-                                viewBox="0 0 13.156 13.156"
-                                className="collapse-arrow"
+                                type="button"
                               >
-                                <g
-                                  id="vuesax_linear_arrow-right"
-                                  data-name="vuesax/linear/arrow-right"
-                                  transform="translate(265.156 -300) rotate(90)"
-                                >
-                                  <g
-                                    id="arrow-right"
-                                    transform="translate(300 252)"
-                                  >
-                                    <path
-                                      id="Vector"
-                                      d="M0,8.683,3.574,5.109a1.088,1.088,0,0,0,0-1.535L0,0"
-                                      transform="translate(4.884 2.236)"
-                                      fill="none"
-                                      stroke="#868991"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth="1.5"
-                                    />
-                                    <path
-                                      id="Vector-2"
-                                      data-name="Vector"
-                                      d="M0,0H13.156V13.156H0Z"
-                                      transform="translate(13.156 13.156) rotate(180)"
-                                      fill="none"
-                                      opacity="0"
-                                    />
-                                  </g>
-                                </g>
-                              </svg>
-                            </button>
-                          </div>
-                          <div
-                            className={`collapse ${
-                              mainLabelsToggle.includes(
-                                `${index}-${subModuleIndex}`,
-                              )
-                                ? 'show ps-0 pe-0'
-                                : ''
-                            }`}
-                            id="collapseTarget"
-                          >
-                            {!!permissions.length && (
-                              <div className="collapse-inner subModule-inner">
-                                <div className="permcheck-subitems row">
-                                  {permissions?.map(
-                                    ({
-                                      _id: field,
-                                      label,
-                                      require,
-                                      name,
-                                      either = null,
-                                    }) => (
-                                      <div
-                                        className="col-xl-4 col-md-6"
-                                        key={`${field}${primaryField}`}
-                                      >
-                                        <div className="radius-card d-flex align-items-center justify-content-between">
-                                          {label.length >= 16 ? (
-                                            <OverlayTrigger
-                                              placement="bottom"
-                                              overlay={
-                                                <Tooltip id={label}>
-                                                  {' '}
-                                                  {label}
-                                                </Tooltip>
-                                              }
-                                            >
-                                              <span className="ellipsis">
-                                                {label}
-                                              </span>
-                                            </OverlayTrigger>
-                                          ) : (
-                                            <span>{label}</span>
-                                          )}
-
-                                          <label className="switch">
-                                            <input
-                                              type="checkbox"
-                                              checked={permissionArray?.includes(
-                                                field,
-                                              )}
-                                              onChange={({
-                                                target: { checked },
-                                              }) =>
-                                                handleSubPermissions(
-                                                  field,
-                                                  require,
-                                                  checked,
-                                                  permissions,
-                                                  name,
-                                                  either,
-                                                )
-                                              }
-                                            />
-                                            <span className="slider round" />
-                                          </label>
-                                        </div>
-                                      </div>
-                                    ),
-                                  )}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-                        </>
-                      ),
-                    )}
-                    {!!permissions.length && (
-                      <div className="collapse-inner">
-                        <div className="permcheck-subitems row">
-                          {permissions?.map(
-                            ({
-                              _id: field,
-                              label,
-                              require,
-                              name,
-                              either = null,
-                            }) => (
-                              <div
-                                className="col-xl-4 col-md-6"
-                                key={`${field}${primaryField}`}
-                              >
-                                <div className="permCheckWrp">
-                                  {label.length >= 16 ? (
-                                    <OverlayTrigger
-                                      placement="bottom"
-                                      overlay={
-                                        <Tooltip id={label}> {label}</Tooltip>
-                                      }
-                                    >
-                                      <span className="title">{label}</span>
-                                    </OverlayTrigger>
-                                  ) : (
-                                    <span className="title">{label}</span>
-                                  )}
-
-                                  <label className="switch d-none">
+                                <span>{subModuleLabel}</span>
+                                <span className="toggleSwitch">
+                                  <span className="togglerCheckbox">
                                     <input
                                       type="checkbox"
-                                      checked={permissionArray?.includes(field)}
+                                      checked={permissions?.some((each) =>
+                                        permissionArray?.includes(each._id),
+                                      )}
                                       onChange={({ target: { checked } }) =>
-                                        handleSubPermissions(
-                                          field,
-                                          require,
+                                        handleMainPermissions(
                                           checked,
-                                          permissions,
-                                          name,
-                                          either,
+                                          subModuleField,
+                                          `${index}-${subModuleIndex}`,
+                                          true,
                                         )
                                       }
                                     />
-                                    <span className="slider round" />
-                                  </label>
-
-                                  <span className="toggleSwitch">
-                                    <span className="togglerCheckbox">
-                                      <input
-                                        type="checkbox"
-                                        checked={permissionArray?.includes(
-                                          field,
-                                        )}
-                                        onChange={({ target: { checked } }) =>
-                                          handleSubPermissions(
-                                            field,
-                                            require,
-                                            checked,
-                                            permissions,
-                                            name,
-                                            either,
-                                          )
-                                        }
-                                      />
-                                      <label className="checkLabel" />
-                                    </span>
+                                    <label className="checkLabel" />
                                   </span>
-                                </div>
+                                </span>
+
+                                {/* 
+                                <span className="">
+                                  <span className="togglerCheckbox">
+                                    <input
+                                      type="checkbox"
+                                      name="toggleD"
+                                      id="toggleD"
+                                      checked={
+                                        permissions?.some((each) =>
+                                          permissionArray?.includes(each._id),
+                                        ) ||
+                                        subModules
+                                          .flatMap((subModule) =>
+                                            subModule.permissions.map(
+                                              ({ _id }) => _id,
+                                            ),
+                                          )
+                                          .some((each) =>
+                                            permissionArray?.includes(each),
+                                          )
+                                      }
+                                      onChange={({ target: { checked } }) =>
+                                        handleMainPermissions(
+                                          checked,
+                                          primaryField,
+                                          index,
+                                        )
+                                      }
+                                    />
+                                    <label
+                                      for="toggleD"
+                                      className="checkLabel"
+                                    ></label>
+                                  </span>
+                                </span> */}
+                                <button
+                                  type="button"
+                                  className={`btn btn-toggle${
+                                    mainLabelsToggle.includes(
+                                      `${index}-${subModuleIndex}`,
+                                    )
+                                      ? 'show'
+                                      : ''
+                                  }`}
+                                >
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="13.156"
+                                    height="13.156"
+                                    viewBox="0 0 13.156 13.156"
+                                    className="collapse-arrow"
+                                  >
+                                    <g
+                                      id="vuesax_linear_arrow-right"
+                                      data-name="vuesax/linear/arrow-right"
+                                      transform="translate(265.156 -300) rotate(90)"
+                                    >
+                                      <g
+                                        id="arrow-right"
+                                        transform="translate(300 252)"
+                                      >
+                                        <path
+                                          id="Vector"
+                                          d="M0,8.683,3.574,5.109a1.088,1.088,0,0,0,0-1.535L0,0"
+                                          transform="translate(4.884 2.236)"
+                                          fill="none"
+                                          stroke="#868991"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth="1.5"
+                                        />
+                                        <path
+                                          id="Vector-2"
+                                          data-name="Vector"
+                                          d="M0,0H13.156V13.156H0Z"
+                                          transform="translate(13.156 13.156) rotate(180)"
+                                          fill="none"
+                                          opacity="0"
+                                        />
+                                      </g>
+                                    </g>
+                                  </svg>
+                                </button>
                               </div>
-                            ),
-                          )}
-                        </div>
+                              <div
+                                className={`collapse ${
+                                  mainLabelsToggle.includes(
+                                    `${index}-${subModuleIndex}`,
+                                  )
+                                    ? 'show ps-0 pe-0'
+                                    : ''
+                                }`}
+                                id="collapseTarget"
+                              >
+                                {!!permissions.length && (
+                                  <div className="collapse-inner subModule-inner">
+                                    <div className="permcheck-subitems row">
+                                      {permissions?.map(
+                                        ({
+                                          _id: field,
+                                          label,
+                                          require,
+                                          name,
+                                          either = null,
+                                        }) => (
+                                          <div
+                                            className="col-xl-4 col-md-6"
+                                            key={`${field}${primaryField}`}
+                                          >
+                                            <div className="permCheckWrp">
+                                              {label.length >= 16 ? (
+                                                <OverlayTrigger
+                                                  placement="bottom"
+                                                  overlay={
+                                                    <Tooltip id={label}>
+                                                      {' '}
+                                                      {label}
+                                                    </Tooltip>
+                                                  }
+                                                >
+                                                  <span className="ellipsis">
+                                                    {label}
+                                                  </span>
+                                                </OverlayTrigger>
+                                              ) : (
+                                                <span>{label}</span>
+                                              )}
+
+                                              <span className="toggleSwitch">
+                                                <span className="togglerCheckbox">
+                                                  <input
+                                                    type="checkbox"
+                                                    checked={permissionArray?.includes(
+                                                      field,
+                                                    )}
+                                                    onChange={({
+                                                      target: { checked },
+                                                    }) =>
+                                                      handleSubPermissions(
+                                                        field,
+                                                        require,
+                                                        checked,
+                                                        permissions,
+                                                        name,
+                                                        either,
+                                                      )
+                                                    }
+                                                  />
+                                                  <label className="checkLabel" />
+                                                </span>
+                                              </span>
+                                            </div>
+                                          </div>
+                                        ),
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          ),
+                        )}
+                        {!!permissions.length && (
+                          <div className="collapse-inner">
+                            <div className="permcheck-subitems row">
+                              {permissions?.map(
+                                ({
+                                  _id: field,
+                                  label,
+                                  require,
+                                  name,
+                                  either = null,
+                                }) => (
+                                  <div
+                                    className="col-xl-4 col-md-6"
+                                    key={`${field}${primaryField}`}
+                                  >
+                                    <div className="permCheckWrp">
+                                      {label.length >= 16 ? (
+                                        <OverlayTrigger
+                                          placement="bottom"
+                                          overlay={
+                                            <Tooltip id={label}>
+                                              {' '}
+                                              {label}
+                                            </Tooltip>
+                                          }
+                                        >
+                                          <span className="title">{label}</span>
+                                        </OverlayTrigger>
+                                      ) : (
+                                        <span className="title">{label}</span>
+                                      )}
+
+                                      <label className="switch d-none">
+                                        <input
+                                          type="checkbox"
+                                          checked={permissionArray?.includes(
+                                            field,
+                                          )}
+                                          onChange={({ target: { checked } }) =>
+                                            handleSubPermissions(
+                                              field,
+                                              require,
+                                              checked,
+                                              permissions,
+                                              name,
+                                              either,
+                                            )
+                                          }
+                                        />
+                                        <span className="slider round" />
+                                      </label>
+
+                                      <span className="toggleSwitch">
+                                        <span className="togglerCheckbox">
+                                          <input
+                                            type="checkbox"
+                                            checked={permissionArray?.includes(
+                                              field,
+                                            )}
+                                            onChange={({
+                                              target: { checked },
+                                            }) =>
+                                              handleSubPermissions(
+                                                field,
+                                                require,
+                                                checked,
+                                                permissions,
+                                                name,
+                                                either,
+                                              )
+                                            }
+                                          />
+                                          <label className="checkLabel" />
+                                        </span>
+                                      </span>
+                                    </div>
+                                  </div>
+                                ),
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               </div>
