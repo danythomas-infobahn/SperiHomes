@@ -22,9 +22,11 @@ const schema = yup.object().shape({
 
 const ForgotPassword = () => {
   const [successModal, setSuccessModal] = useState(null);
-  const forgotUserPassword = useAuthReducer(
-    (state) => state.forgotUserPassword,
+  const { forgotUserPassword, forgetPwdLoader, forgetData } = useAuthReducer(
+    (state) => state,
   );
+
+  console.log('forgetData', forgetData?.token);
 
   // error handling
   const {
@@ -127,7 +129,16 @@ const ForgotPassword = () => {
                         data-bs-target="#exampleModal"
                         onClick={handleSubmit(handleForgot)}
                       >
-                        Submit
+                        {forgetPwdLoader ? (
+                          <div
+                            className="spinner-border spinner-border-sm"
+                            role="status"
+                          >
+                            <span className="visually-hidden">Loading...</span>
+                          </div>
+                        ) : (
+                          'Submit'
+                        )}
                       </button>
                     </div>
                   </div>

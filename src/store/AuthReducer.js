@@ -16,6 +16,8 @@ const useAuthReducer = create((set) => ({
   profileEditLoader: null,
   forgetPwdLoader: false,
   forgetData: null,
+  resetPwdData: null,
+  resetPwdLoader: false,
   login: async ({ email, password }) => {
     try {
       set({ isLoginLoading: true });
@@ -101,9 +103,9 @@ const useAuthReducer = create((set) => ({
 
   forgotUserPassword: async ({ email, modal }) => {
     try {
-      set({ isLoginLoading: true });
+      set({ forgetPwdLoader: true });
       const { data } = await authService.forgotPassword(email);
-      const forgetData = data.data.userData;
+      const forgetData = data?.data;
       set({ forgetData, forgetPwdLoader: false });
       modal && modal();
     } catch (err) {
@@ -111,6 +113,21 @@ const useAuthReducer = create((set) => ({
       set({
         errorMessage: err?.response?.data?.message ?? err?.message,
         forgetPwdLoader: false,
+      });
+      error(err?.response?.data?.message ?? err.message);
+    }
+  },
+  resetUserPassword: async ({ token, password }) => {
+    try {
+      set({ resetPwdLoader: true });
+      const { data } = await authService.resetPassword(token, password);
+      const resetData = data.data.userData;
+      set({ resetData, resetPwdLoader: false });
+    } catch (err) {
+      const { error } = useAlertReducer.getState();
+      set({
+        errorMessage: err?.response?.data?.message ?? err?.message,
+        resetPwdLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }

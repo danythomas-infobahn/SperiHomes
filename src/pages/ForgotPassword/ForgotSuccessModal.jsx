@@ -43,7 +43,7 @@ const ForgotSuccessModal = ({ showModal, closeModal }) => {
 
   return (
     <CustomModal
-      className="modal fade show"
+      className={`modal fade ${showModal ? 'show' : ''}`}
       dialgName="modal-dialog custom-mod modal-lg modal-dialog-centered"
       bodyClassname="modal-content"
       show={showModal}

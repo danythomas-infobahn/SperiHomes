@@ -1,4 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
+import { GoogleOAuthProvider } from '@react-oauth/google';
+import { siteConfig } from '../config';
+
 import App from '../App';
 import PublicRoutes from './PublicRoute';
 import PrivateRoutes from './PrivateRoute';
@@ -25,16 +28,25 @@ const router = createBrowserRouter([
       {
         element: <PublicRoutes />,
         children: [
-          { path: '/', element: <Login /> },
-
+          {
+            path: '/',
+            element: (
+              <GoogleOAuthProvider
+                clientId={siteConfig?.google_auth_creds?.GOOGLE_CLIENT_ID}
+              >
+                {' '}
+                <Login />{' '}
+              </GoogleOAuthProvider>
+            ),
+          },
           {
             path: '/forgot-password',
-            id: 'forgot-password',
+            // id: 'forgot-password',
             element: <ForgotPassword />,
           },
           {
-            path: '/reset-password',
-            id: 'reset-password',
+            path: '/reset-password/:accessToken',
+            // id: 'reset-password',
             element: <ResetPassword />,
           },
         ],

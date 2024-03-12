@@ -1,9 +1,62 @@
-import { SperiLogo, SperiLogoDark } from '../Authentication/svgIcons';
+import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
+import { Link, useParams } from 'react-router-dom';
 import passwd from '../../assets/images/icon-lock.svg';
+import { SperiLogo, SperiLogoDark } from '../Authentication/svgIcons';
 import backImg from '../../assets/images/back.svg';
-import { Link } from 'react-router-dom';
+import useAuthReducer from '../../store/AuthReducer';
+
+// validation
+const schema = yup.object().shape({
+  newPassword: yup
+    .string()
+    .trim()
+    .required('New Password is required')
+    .min(8, 'Must contain at least 8 characters')
+    .matches(/[A-Z]/, 'Must contain at least one upper case letter')
+    .matches(/[a-z]/, 'Must contain at least one lower case letter')
+    .matches(
+      /[!@#$%^&*(),.?":{}|<>]/,
+      'Must contain at least one special character',
+    )
+    .test(
+      'not-same-as-username',
+      'The password cannot be the same as the username',
+      function (value) {
+        const { username } = this.parent;
+        return value !== username;
+      },
+    ),
+  confirmPassword: yup
+    .string()
+    .trim()
+    .required('Confirm Password is required')
+    .oneOf([yup.ref('newPassword'), null], 'Passwords must match'),
+});
 
 const ResetPassword = () => {
+  const { resetUserPassword } = useAuthReducer((state) => state);
+  const { forgetData, resetPwdLoader } = useAuthReducer((state) => state);
+  console.log('forgetData', forgetData?.token);
+  const { accessToken } = useParams();
+
+  // error handling
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(schema),
+  });
+
+  const onResetLogin = (data) => {
+    console.log('submit');
+    resetUserPassword({
+      token: accessToken,
+      password: data?.newPassword,
+    });
+  };
   return (
     <div className="login-wrp">
       <div className="container login-container">
@@ -38,27 +91,70 @@ const ResetPassword = () => {
                 <span className="inp_ico">
                   <img src={passwd} alt="pw" />
                 </span>
-                <input
-                  type="text"
-                  className="form-control passw"
-                  placeholder="New Password"
+
+                <Controller
+                  name="newPassword"
+                  control={control}
+                  defaultValue=""
+                  render={({ field }) => (
+                    <input
+                      {...field}
+                      type="password"
+                      className="form-control passw"
+                      placeholder="New Password"
+                    />
+                  )}
                 />
+
+                {errors?.newPassword && (
+                  <span className="error-txt form-error">
+                    {errors?.newPassword?.message}
+                  </span>
+                )}
               </div>
 
               <div className="inp-wrp mb-3">
                 <span className="inp_ico">
                   <img src={passwd} alt="pw" />
                 </span>
-                <input
-                  type="text"
-                  className="form-control passw"
-                  placeholder="Confirm Password"
+
+                <Controller
+                  name="confirmPassword"
+                  control={control}
+                  defaultValue=""
+                  render={({ field }) => (
+                    <input
+                      {...field}
+                      type="password"
+                      className="form-control passw"
+                      placeholder="Confirm Password"
+                    />
+                  )}
                 />
+
+                {errors?.confirmPassword && (
+                  <span className="error-txt form-error">
+                    {errors?.confirmPassword?.message}
+                  </span>
+                )}
               </div>
 
               <div className="inp-wrp mt-3">
-                <button className="btn btn-primary btn-login" type="button">
-                  LOGIN
+                <button
+                  className="btn btn-primary btn-login"
+                  type="button"
+                  onClick={handleSubmit(onResetLogin)}
+                >
+                  {resetPwdLoader ? (
+                    <div
+                      className="spinner-border spinner-border-sm"
+                      role="status"
+                    >
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                  ) : (
+                    'LOGIN'
+                  )}
                 </button>
               </div>
 
