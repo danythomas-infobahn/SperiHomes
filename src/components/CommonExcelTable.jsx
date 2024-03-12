@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Spreadsheet from 'react-spreadsheet';
 
-const CommonExcelTable = ({ content = [] }) => {
+const CommonExcelTable = ({ content = [], onChanging }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
@@ -70,12 +70,12 @@ const CommonExcelTable = ({ content = [] }) => {
       <Spreadsheet
         darkMode={false}
         className="import-table-wrp table-responsive import-edit-table"
-        data={content}
+        data={tableContent}
         columnLabels={columnLabels}
         rowLabels={rowLabels}
         onSelect={handleSelect}
         onModeChange={(data) => console.log('onModeChange', data)}
-        onChange={(data) => console.log('onChange', data)}
+        onChange={onChanging}
         onEvaluatedDataChange={(data) =>
           console.log('onEvaluatedDataChange', data)
         }

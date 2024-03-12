@@ -1,6 +1,7 @@
 import React from 'react';
 import CustomModal from '../../../components/CustomModal';
 import CommonExcelTable from '../../../components/CommonExcelTable';
+import { formatXlsxContent } from '../../../utils/utils';
 
 const ExcelPreview = ({ content, showModal, closeModal }) => {
   const renderHeader = () => (
@@ -21,7 +22,12 @@ const ExcelPreview = ({ content, showModal, closeModal }) => {
   );
   const renderBody = () => (
     <div className="modal-body">
-      <CommonExcelTable content={content} />
+      <CommonExcelTable
+        content={content}
+        onChanging={(data) =>
+          formatXlsxContent({ excelInput: data, onEdit: true })
+        }
+      />
     </div>
   );
 
@@ -36,7 +42,7 @@ const ExcelPreview = ({ content, showModal, closeModal }) => {
         Cancel
       </button>
       <button type="button" className="btn btn-primary">
-        Inprogress
+        Submit
       </button>
     </div>
   );

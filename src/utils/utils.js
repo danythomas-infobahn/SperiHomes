@@ -67,26 +67,42 @@ export function downloadSampleXLSX(headings, fileName) {
   URL.revokeObjectURL(url);
 }
 
-export const formatXlsxContent = ({ excelContent }) => {
-  const header = excelContent[0];
-  const formattedContent = excelContent.map((i) =>
+export const formatXlsxContent = ({ excelInput, onEdit }) => {
+  const header = excelInput[0].map(({ value }) => value);
+  const formattedContent = excelInput.map((i, rowIndex) =>
     header.map((each, index) => ({
-      value: i[index],
+      value: i[index]?.value,
       key: each,
+      colIndex: index,
+      rowIndex,
     })),
   );
 
   const remarksUpdated = formattedContent.map((row, index) => {
     const validationArr = [...row];
-    row.map(({ value, key }) => {
-      if ([undefined, null, ''].includes(value))
+    const undefinedRow = row.some((i) =>
+      [undefined, null, ''].includes(i.value),
+    );
+
+    row.forEach(({ value, key }) => {
+      if ([undefined, null, ''].includes(value) && undefinedRow) {
         validationArr.push({
           key: 'Remarks',
-          value: !index ? 'Remarks' : `${key} is required`,
+          value: `${key} is required`,
           readOnly: true,
           className: 'text-danger',
         });
+      }
+      if (!undefinedRow) {
+        validationArr.push({
+          key: 'Remarks',
+          value: '',
+          readOnly: true,
+          className: 'text-danger',
+        });
+      }
     });
+
     return validationArr;
   });
 
