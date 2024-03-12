@@ -78,7 +78,7 @@ const ImportModal = ({ showModal, closeModal }) => {
                     accept=".xlsx, .xls"
                   />
                   <span className="filename">
-                    {selectedFile ? selectedFile?.name : 'No file selected'}
+                    {selectedFile ? selectedFile?.name : ''}
                   </span>
                 </div>
               </div>
@@ -88,6 +88,7 @@ const ImportModal = ({ showModal, closeModal }) => {
 
         <div className="two-btn ">
           <button
+            type="button"
             className="btn-common close"
             onClick={() =>
               downloadSampleXLSX(

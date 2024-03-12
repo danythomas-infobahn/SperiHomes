@@ -141,7 +141,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                     placeholder="Select an option"
                   />
                   <label htmlFor="floatingName">
-                    Category<span>*</span>
+                    Category<span className="text-danger">*</span>
                   </label>
                   {err?.category && (
                     <span className="error-txt form-error">
@@ -157,7 +157,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
               <div className="col">
                 <div className="input-group file-up position-relative desig-inp">
                   <span className="floatingLabel">
-                    Choose Excel File <sup className="text-danger">*</sup>
+                    Choose Excel File <span className="text-danger">*</span>
                   </span>
                   <label
                     className="btn btn-outline-secondary position-absolute"
