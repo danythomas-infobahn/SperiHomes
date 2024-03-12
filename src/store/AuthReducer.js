@@ -18,6 +18,7 @@ const useAuthReducer = create((set) => ({
   forgetData: null,
   resetPwdData: null,
   resetPwdLoader: false,
+  successMessageReset: '',
   login: async ({ email, password }) => {
     try {
       set({ isLoginLoading: true });
@@ -122,7 +123,8 @@ const useAuthReducer = create((set) => ({
       set({ resetPwdLoader: true });
       const { data } = await authService.resetPassword(token, password);
       const resetData = data;
-      set({ resetData, resetPwdLoader: false });
+      const successMessageReset = data?.message;
+      set({ resetData, successMessageReset, resetPwdLoader: false });
       const { success } = useAlertReducer.getState();
       success(data && data?.message);
     } catch (err) {
