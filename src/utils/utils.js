@@ -68,43 +68,65 @@ export function downloadSampleXLSX(headings, fileName) {
 }
 
 export const formatXlsxContent = ({ excelInput, onEdit }) => {
-  const header = excelInput[0].map(({ value }) => value);
+  const header = excelInput[0].map(({ value, className }) => ({
+    value,
+    className,
+  }));
   const formattedContent = excelInput.map((i, rowIndex) =>
     header.map((each, index) => ({
       value: i[index]?.value,
-      key: each,
+      key: each.value,
+      className: each.className,
       colIndex: index,
       rowIndex,
+      readOnly: !rowIndex,
     })),
   );
-
+  let remarkIndex;
   const remarksUpdated = formattedContent.map((row, index) => {
-    const validationArr = [...row];
+    const validationArr = [
+      ...row,
+      !index && !row.find((e) => e.value === 'Remarks')
+        ? {
+            key: 'Remarks',
+            value: 'Remarks',
+            readOnly: true,
+            className: 'text-danger',
+          }
+        : null,
+    ].filter((each) => each);
+    if (validationArr.findIndex((i) => i.value === 'Remarks') !== -1)
+      remarkIndex = validationArr.findIndex((i) => i.value === 'Remarks');
+    console.log('remarkIndex', remarkIndex);
     const undefinedRow = row.some((i) =>
       [undefined, null, ''].includes(i.value),
     );
-
     row.forEach(({ value, key }) => {
-      if ([undefined, null, ''].includes(value) && undefinedRow) {
-        validationArr.push({
+      if (
+        [undefined, null, ''].includes(value) &&
+        undefinedRow &&
+        remarkIndex
+      ) {
+        console.log('key', key);
+        validationArr[remarkIndex] = {
           key: 'Remarks',
           value: `${key} is required`,
           readOnly: true,
           className: 'text-danger',
-        });
-      }
-      if (!undefinedRow) {
-        validationArr.push({
-          key: 'Remarks',
-          value: '',
-          readOnly: true,
-          className: 'text-danger',
-        });
+        };
       }
     });
-
+    if (!undefinedRow) {
+      validationArr[remarkIndex] = {
+        key: 'Remarks',
+        value: '',
+        readOnly: true,
+        className: 'text-danger',
+      };
+    }
     return validationArr;
   });
+  debugger;
 
   return remarksUpdated;
 };

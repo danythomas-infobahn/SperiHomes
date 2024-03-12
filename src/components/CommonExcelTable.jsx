@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import Spreadsheet from 'react-spreadsheet';
+import { formatXlsxContent } from '../utils/utils';
 
-const CommonExcelTable = ({ content = [], onChanging }) => {
+const CommonExcelTable = ({ content = [] }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
   const [tableContent, setTableContent] = useState(content);
 
   const columnLabels = Array.from(
-    { length: content?.[0]?.length + incrementCol + 2 },
+    { length: content?.[0]?.length + incrementCol },
     (_, index) => String.fromCharCode(97 + index).toUpperCase(),
   );
   const rowLabels = Array.from(
     { length: tableContent?.length + incrementRow },
-    (_, index) => index + 1,
+    (_, index) => (!index ? 'No.' : index),
   );
 
   // const data = [
@@ -75,10 +76,10 @@ const CommonExcelTable = ({ content = [], onChanging }) => {
         rowLabels={rowLabels}
         onSelect={handleSelect}
         onModeChange={(data) => console.log('onModeChange', data)}
-        onChange={onChanging}
-        onEvaluatedDataChange={(data) =>
-          console.log('onEvaluatedDataChange', data)
+        onChange={(data) =>
+          setTableContent(formatXlsxContent({ excelInput: data, onEdit: true }))
         }
+        onEvaluatedDataChange={(data) => console.log(data)}
         // selected={}
       />
       {selectedRow !== null && (

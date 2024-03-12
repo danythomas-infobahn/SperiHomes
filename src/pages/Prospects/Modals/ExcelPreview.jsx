@@ -22,12 +22,7 @@ const ExcelPreview = ({ content, showModal, closeModal }) => {
   );
   const renderBody = () => (
     <div className="modal-body">
-      <CommonExcelTable
-        content={content}
-        onChanging={(data) =>
-          formatXlsxContent({ excelInput: data, onEdit: true })
-        }
-      />
+      <CommonExcelTable content={content} />
     </div>
   );
 
