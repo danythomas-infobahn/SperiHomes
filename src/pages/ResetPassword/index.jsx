@@ -162,7 +162,7 @@ const ResetPassword = () => {
                       <span className="visually-hidden">Loading...</span>
                     </div>
                   ) : (
-                    'LOGIN'
+                    'RESET'
                   )}
                 </button>
               </div>
