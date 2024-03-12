@@ -112,7 +112,6 @@ const useAuthReducer = create((set) => ({
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
-        errorMessage: err?.response?.data?.message ?? err?.message,
         forgetPwdLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
@@ -130,7 +129,6 @@ const useAuthReducer = create((set) => ({
     } catch (err) {
       const { error } = useAlertReducer.getState();
       set({
-        errorMessage: err?.response?.data?.message ?? err?.message,
         resetPwdLoader: false,
       });
       error(err?.response?.data?.message ?? err.message);
