@@ -174,7 +174,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                       accept=".xlsx, .xls"
                     />
                     <span className="filename">
-                      {selectedFile ? selectedFile?.name : 'No file selected'}
+                      {selectedFile ? selectedFile?.name : ''}
                     </span>
                     {err?.file && (
                       <span className="error-txt form-error">{err?.file}</span>
