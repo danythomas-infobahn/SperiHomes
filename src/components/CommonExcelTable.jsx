@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import Spreadsheet from 'react-spreadsheet';
 import { formatXlsxContent } from '../utils/utils';
 
@@ -7,6 +7,33 @@ const CommonExcelTable = ({ content = [] }) => {
   const [incrementRow, setIncrementRow] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
   const [tableContent, setTableContent] = useState(content);
+  const [pageMode, setPageMode] = useState("view");
+  const [selectedCell, setSelectedCell] = useState(null);
+  const [isDeleted, setIsDeleted] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setTableContent(
+      formatXlsxContent({
+        excelInput: tableContent,
+        onEdit: true,
+        deleteHandler: deleteHandler,
+      })
+    );
+  }, []);
+
+  useEffect(() => {
+    if(isLoaded)
+      setTableContent(
+        formatXlsxContent({
+          excelInput: tableContent,
+          onEdit: true,
+          deleteHandler: deleteHandler,
+        })
+      );
+    setIsLoaded(false);
+    setIsDeleted(false);
+  }, [isLoaded]);
 
   const columnLabels = Array.from(
     { length: content?.[0]?.length + incrementCol },
@@ -31,27 +58,25 @@ const CommonExcelTable = ({ content = [] }) => {
   //   [{ value: 'Strawberry', className: 'text-danger' }, { value: 'Cookies' }],
   // ];
 
-  const handleSelect = (data) => {
-    console.log('onSelect', data);
-    const selectedRowIndex = data.start;
+  // const handleSelect = (data) => {
+  //   console.log("onSelect", data);
+  //   const selectedRowIndex = data.start;
 
-    if (!isNaN(selectedRowIndex)) {
-      setSelectedRow(selectedRowIndex);
-    } else {
-      console.error('Invalid selectedRowIndex:', selectedRowIndex);
-    }
-  };
+  //   if (!isNaN(selectedRowIndex)) {
+  //     setSelectedRow(selectedRowIndex);
+  //   } else {
+  //     console.error("Invalid selectedRowIndex:", selectedRowIndex);
+  //   }
+  // };
 
-  const handleDeleteRow = () => {
-    if (!isNaN(selectedRow) && selectedRow !== null) {
-      const updatedContent = [...tableContent];
-      updatedContent.splice(selectedRow, 1);
-      setTableContent(updatedContent);
-      setSelectedRow(null);
-      console.log('Deleted row:', selectedRow + 1);
-    } else {
-      console.error('Invalid selectedRow value:', selectedRow);
-    }
+  const deleteHandler = (row) => {
+    console.log(
+      "data",
+      tableContent.filter((v, i) => i !== row),
+      row
+    );
+    setTableContent(tableContent.filter((v, i) => i !== row));
+    setIsLoaded(true);
   };
 
   return (
@@ -74,19 +99,26 @@ const CommonExcelTable = ({ content = [] }) => {
         data={tableContent}
         columnLabels={columnLabels}
         rowLabels={rowLabels}
-        onSelect={handleSelect}
-        onModeChange={(data) => console.log('onModeChange', data)}
-        onChange={(data) =>
-          setTableContent(formatXlsxContent({ excelInput: data, onEdit: true }))
-        }
+        // onSelect={handleSelect}
+        onModeChange={(mode) => setPageMode(mode)}
+        onChange={(data) => {
+          console.log(data);
+          // setTableContent(
+          //   formatXlsxContent({
+          //     excelInput: data,
+          //     onEdit: true,
+          //     deleteHandler: deleteHandler,
+          //   })
+          // );
+        }}
+        onActivate={(cell) => setSelectedCell(cell)}
         onEvaluatedDataChange={(data) => console.log(data)}
+        onBlur={() => {
+          setSelectedCell(null);
+          setPageMode("view");
+        }}
         // selected={}
       />
-      {selectedRow !== null && (
-        <button className="btn btn-danger" onClick={handleDeleteRow}>
-          Delete Row
-        </button>
-      )}
     </>
   );
 };
