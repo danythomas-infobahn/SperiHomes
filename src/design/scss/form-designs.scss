@@ -252,6 +252,7 @@ position: relative;
     .desig-sel__control{
         border: none !important;
         box-shadow: none !important;
+        background-color: transparent !important;
     }
     .desig-sel__option{
         &:active{
