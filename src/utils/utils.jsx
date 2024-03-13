@@ -1,13 +1,13 @@
-import * as XLSX from "xlsx";
-import useAlertReducer from "../store/AlertReducer";
+import * as XLSX from 'xlsx';
+import useAlertReducer from '../store/AlertReducer';
 
 export const getInitials = (fullName) => {
-  const nameParts = fullName?.split(" ");
+  const nameParts = fullName?.split(' ');
   if (nameParts && nameParts.length > 0) {
     const firstName = nameParts[0];
     const lastName = nameParts[1];
     const initials = (
-      firstName.charAt(0) + (lastName ? lastName.charAt(0) : "")
+      firstName.charAt(0) + (lastName ? lastName.charAt(0) : '')
     ).toUpperCase();
     return initials;
   }
@@ -16,11 +16,11 @@ export const getInitials = (fullName) => {
 export function downloadFile({ link, fileName }) {
   if (!link) {
     const { error } = useAlertReducer.getState();
-    error("Invalid link provided for download.");
+    error('Invalid link provided for download.');
     return; // Exit function if link is invalid
   }
   const url = link;
-  const a = document.createElement("a");
+  const a = document.createElement('a');
   a.href = url;
   a.download = fileName;
   document.body.appendChild(a);
@@ -37,7 +37,7 @@ export function downloadSampleXLSX(headings, fileName) {
   const worksheet = XLSX.utils.aoa_to_sheet([headings]);
 
   // Add the worksheet to the workbook
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Sheet1");
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
 
   function s2ab(s) {
     const buf = new ArrayBuffer(s.length);
@@ -48,15 +48,15 @@ export function downloadSampleXLSX(headings, fileName) {
 
   // Convert the workbook to a blob
   const blob = new Blob(
-    [s2ab(XLSX.write(workbook, { bookType: "xlsx", type: "binary" }))],
-    { type: "application/octet-stream" }
+    [s2ab(XLSX.write(workbook, { bookType: 'xlsx', type: 'binary' }))],
+    { type: 'application/octet-stream' },
   );
 
   // Create a download link
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+  const link = document.createElement('a');
   link.href = url;
-  link.setAttribute("download", fileName);
+  link.setAttribute('download', fileName);
 
   // Append the link to the document body and trigger the download
   document.body.appendChild(link);
@@ -68,12 +68,12 @@ export function downloadSampleXLSX(headings, fileName) {
 }
 
 export const formatXlsxContent = ({ excelInput, onEdit, deleteHandler }) => {
-  console.log('deleteHandler', deleteHandler);
-  console.log('excelInput', excelInput);
-  const header = excelInput[0].map(({ value, className }) => ({
-    value,
-    className,
-  }));
+  const header = excelInput[0]
+    ?.filter(({ key }) => !['Remarks', 'Actions'].includes(key))
+    ?.map(({ value, className }) => ({
+      value,
+      className,
+    }));
   const formattedContent = excelInput.map((i, rowIndex) =>
     header.map((each, index) => ({
       value: i[index]?.value,
@@ -82,65 +82,55 @@ export const formatXlsxContent = ({ excelInput, onEdit, deleteHandler }) => {
       colIndex: index,
       rowIndex,
       readOnly: !rowIndex,
-    }))
+    })),
   );
-  let remarkIndex;
-  let actionIndex;
-  const remarksUpdated = formattedContent.map((row, index) => {
-    console.log("row", row);
-    const validationArr = [
-      ...row,
-      !index && !row.find((e) => e.value === "Remarks")
-        ? {
-            key: "Remarks",
-            value: "Remarks",
-            readOnly: true,
-            className: "text-danger",
-          }
-        : null,
-      !index && !row.find((e) => e.value === "Actions")
-        ? {
-            key: "Actions",
-            value: "Actions",
-            readOnly: false,
-            className: "text-danger",
-          }
-        : null,
-    ].filter((each) => each);
 
-    if (validationArr.findIndex((i) => i.value === "Remarks") !== -1)
-      remarkIndex = validationArr.findIndex((i) => i.value === "Remarks");
-    if (validationArr.findIndex((i) => i.value === "Actions") !== -1)
-      actionIndex = validationArr.findIndex((i) => i.value === "Actions");
-    console.log("remarkIndex", remarkIndex);
+  const remarksUpdated = formattedContent.map((row) => {
+    const validationArr = [...row];
+
     const undefinedRow = row.some((i) =>
-      [undefined, null, ""].includes(i.value)
+      [undefined, null, ''].includes(i.value),
     );
-    row.forEach(({ value, key }) => {
-      if (actionIndex !== -1 && index > 0)
-        validationArr[actionIndex] = {
-          key: "Actions",
-          value: undefined,
-          DataViewer: (data) => {
-            return (
-              <ActionCell data={data} key={`${data.column} ${data.row}`} />
-            );
-          },
+    row.forEach(({ value, key, rowIndex }) => {
+      if (!rowIndex) {
+        validationArr[header.length] = {
+          key: 'Remarks',
+          value: 'Remarks',
           readOnly: true,
-          onSelect: () => console.log("test"),
-          className: "text-danger",
+          className: 'text-danger',
         };
-      if (
-        [undefined, null, ""].includes(value) &&
-        key !=='Actions' &&
-        undefinedRow &&
-        remarkIndex !== -1
-      ) {
-        validationArr[remarkIndex] = {
-          key: "Remarks",
-          value: key === "Remarks" ? "" : `${key} is required`,
+        validationArr[header.length + 1] = {
+          key: 'Actions',
+          value: 'Actions',
           readOnly: true,
-          className: "text-danger",
+          className: 'text-danger',
+        };
+        return;
+      }
+      validationArr[header.length + 1] = {
+        key: 'Actions',
+        value: undefined,
+        DataViewer: (data) => {
+          return <ActionCell data={data} key={`${data.column} ${data.row}`} />;
+        },
+        readOnly: true,
+        className: 'text-danger',
+      };
+      if (!value) {
+        validationArr[header.length] = {
+          key: 'Remarks',
+          value: `${key} is required`,
+          readOnly: true,
+          className: 'text-danger',
+        };
+        return;
+      }
+      if (!undefinedRow) {
+        validationArr[header.length] = {
+          key: 'Remarks',
+          value: '',
+          readOnly: true,
+          className: 'text-danger',
         };
       }
     });
@@ -150,13 +140,15 @@ export const formatXlsxContent = ({ excelInput, onEdit, deleteHandler }) => {
     return (
       <div
         style={{
-          position: "relative",
+          position: 'relative',
           zIndex: 999,
-          display: "flex",
-          justifyContent: "center",
+          display: 'flex',
+          justifyContent: 'center',
         }}
       >
-        <button onClick={() => deleteHandler(data.row)}>Delete</button>
+        <button type="button" onClick={() => deleteHandler(data.row)}>
+          Delete
+        </button>
       </div>
     );
   };
