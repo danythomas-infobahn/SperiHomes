@@ -183,16 +183,18 @@ export default function CustomTable({
                           key={`head${name}`}
                           {...thProps}
                         >
-                          <div className={`${thclass} d-inline`}>{name}</div>
-                          {sort && (
-                            <span
-                              type="button"
-                              className="sort"
-                              onClick={() => onSorting(selector)}
-                            >
-                              <img src={sortSvg} alt="sort" />
-                            </span>
-                          )}
+                          <div className="th-title">
+                            <div className={`${thclass} d-inline`}>{name}</div>
+                            {sort && (
+                              <span
+                                type="button"
+                                className="sort"
+                                onClick={() => onSorting(selector)}
+                              >
+                                <img src={sortSvg} alt="sort" />
+                              </span>
+                            )}
+                          </div>
                         </th>
                       ),
                     )}
