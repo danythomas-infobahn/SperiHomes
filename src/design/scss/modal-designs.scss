@@ -347,3 +347,14 @@ font-weight: 600;
         border-radius: 8px;
     }
 }
+
+// password reset modal
+.password-reset{
+    .modal-content{
+        padding: 0;
+ 
+    }
+    .modal-dialog{
+        max-width: 800px;
+    }
+}
