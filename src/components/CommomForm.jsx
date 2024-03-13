@@ -265,6 +265,7 @@ const AddEditModal = ({
       show={show}
       closeModal={closeModal}
       header={<RenderModalHeader ModalHeading={ModalHeading} />}
+      dialgName="add-edit-modal"
       body={
         <RenderModalBody
           workerClassName={workerClassName}

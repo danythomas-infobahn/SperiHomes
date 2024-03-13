@@ -57,7 +57,7 @@ const ImportModal = ({ showModal, closeModal }) => {
             </div>
           </div> */}
         <div className="mb-lg-3 mb-sm-0">
-          <div className="permInputs row ">
+          <div className="row ">
             <div className="col">
               <div className="input-group file-up position-relative desig-inp">
                 <span className="floatingLabel">
@@ -86,10 +86,10 @@ const ImportModal = ({ showModal, closeModal }) => {
           </div>
         </div>
 
-        <div className="two-btn ">
+        <div className="two-btn justify-content-between">
           <button
             type="button"
-            className="btn-common close"
+            className="btn btn-link"
             onClick={() =>
               downloadSampleXLSX(
                 [

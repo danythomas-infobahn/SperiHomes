@@ -188,7 +188,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
           <div className="two-btn justify-content-between">
             <button
               type="submit"
-              className="btn-common close "
+              className="btn btn-link "
               onClick={downloadSample}
             >
               Download Sample

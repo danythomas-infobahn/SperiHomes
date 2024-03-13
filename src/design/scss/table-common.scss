@@ -18,6 +18,13 @@ $primary-font:"Poppins", sans-serif;
 
 }
 
+.th-title{
+    display: flex;
+    align-items: center;
+    .tb-head{
+        white-space: nowrap;
+    }
+}
  
   
 body {
@@ -308,6 +315,7 @@ line-height: 22px;
     .table-content{
         display: inline-flex;
         align-items: center;
+        white-space: nowrap;
         .name-letter{
             width: 26px;
             height: 26px;
@@ -359,6 +367,7 @@ line-height: 22px;
 }
 
 .paginations{
+    margin-top: auto;
     .row{
         margin: 0px 0px;
     }
