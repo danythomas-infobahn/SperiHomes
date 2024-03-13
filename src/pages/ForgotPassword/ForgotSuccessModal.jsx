@@ -4,8 +4,6 @@ import CustomModal from '../../components/CustomModal';
 import '../../design/scss/modal-designs.scss';
 
 const ForgotSuccessModal = ({ showModal, closeModal }) => {
-  console.log('successModal', showModal, closeModal);
-
   const renderBody = () => (
     <div className="modal-body">
       <div className="row">
@@ -30,7 +28,7 @@ const ForgotSuccessModal = ({ showModal, closeModal }) => {
   );
 
   const renderHeader = () => (
-    <div className="modal-header">
+    <div className="">
       {/* <button
         type="button"
         className="btn-close"
@@ -43,7 +41,7 @@ const ForgotSuccessModal = ({ showModal, closeModal }) => {
 
   return (
     <CustomModal
-      className={`modal fade ${showModal ? 'show' : ''}`}
+      className={`modal password-reset fade ${showModal ? 'show' : ''}`}
       dialgName="modal-dialog custom-mod modal-lg modal-dialog-centered"
       bodyClassname="modal-content"
       show={showModal}
