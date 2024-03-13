@@ -11,7 +11,7 @@
         font: 500 16px/23px Poppins;
     }
     p {
-        font: normal 13px/21px Poppins;
+        font: normal 14px/21px Poppins;
         margin-bottom: 0;
     }
     &.success_msg {
@@ -45,23 +45,11 @@
             border-color: #f44336;
             *{
                 color: #f44336;
-                font-size: 12px;
+                font-size: 14px;
             }
             .Toastify__progress-bar{
                 background: unset;
                 background-color: #f44336 !important;
-            }
-        }
-        &.success{
-            background-color: #e9f7ee;
-            border-color: #3ebe64;
-            *{
-                color: #3ebe64;
-                font-size: 12px;
-            }
-            .Toastify__progress-bar{
-                background: unset;
-                background-color: #3ebe64 !important;
             }
         }
 
@@ -70,7 +58,7 @@
             border-color: #3ebe64;
             *{
                 color: #3ebe64;
-                font-size: 12px;
+                font-size: 14px;
             }
             .Toastify__progress-bar{
                 background: unset;

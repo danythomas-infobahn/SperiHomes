@@ -86,10 +86,10 @@ const ImportModal = ({ showModal, closeModal }) => {
           </div>
         </div>
 
-        <div className="two-btn ">
+        <div className="two-btn justify-content-between">
           <button
             type="button"
-            className="btn-common close"
+            className="btn btn-link"
             onClick={() =>
               downloadSampleXLSX(
                 [
