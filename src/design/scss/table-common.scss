@@ -308,6 +308,7 @@ line-height: 22px;
     .table-content{
         display: inline-flex;
         align-items: center;
+        white-space: nowrap;
         .name-letter{
             width: 26px;
             height: 26px;
