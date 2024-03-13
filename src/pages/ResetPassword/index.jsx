@@ -1,10 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import passwd from '../../assets/images/icon-lock.svg';
-import { SperiLogo, SperiLogoDark } from '../Authentication/svgIcons';
+import {
+  EyeCloseIcon,
+  EyeOpenIcon,
+  SperiLogo,
+  SperiLogoDark,
+} from '../Authentication/svgIcons';
 import backImg from '../../assets/images/back.svg';
 import useAuthReducer from '../../store/AuthReducer';
 
@@ -37,6 +42,9 @@ const schema = yup.object().shape({
 });
 
 const ResetPassword = () => {
+  const [newPasswordVisible, setnewPasswordVisible] = useState(false);
+  const [confirmPasswordVisible, setconfirmPasswordVisible] = useState(false);
+
   const { resetUserPassword, resetPwdLoader, successMessageReset } =
     useAuthReducer((state) => state);
   const { accessToken } = useParams();
@@ -108,7 +116,7 @@ const ResetPassword = () => {
                   render={({ field }) => (
                     <input
                       {...field}
-                      type="password"
+                      type={newPasswordVisible ? 'text' : 'password'}
                       className="form-control passw"
                       placeholder="New Password"
                     />
@@ -120,6 +128,14 @@ const ResetPassword = () => {
                     {errors?.newPassword?.message}
                   </span>
                 )}
+
+                <button
+                  onClick={() => setnewPasswordVisible(!newPasswordVisible)}
+                  type="button"
+                  className={newPasswordVisible ? 'eye-icon show' : 'eye-icon'}
+                >
+                  {!newPasswordVisible ? <EyeCloseIcon /> : <EyeOpenIcon />}
+                </button>
               </div>
 
               <div className="inp-wrp mb-3">
@@ -134,7 +150,7 @@ const ResetPassword = () => {
                   render={({ field }) => (
                     <input
                       {...field}
-                      type="password"
+                      type={confirmPasswordVisible ? 'text' : 'password'}
                       className="form-control passw"
                       placeholder="Confirm Password"
                     />
@@ -146,6 +162,18 @@ const ResetPassword = () => {
                     {errors?.confirmPassword?.message}
                   </span>
                 )}
+
+                <button
+                  onClick={() =>
+                    setconfirmPasswordVisible(!confirmPasswordVisible)
+                  }
+                  type="button"
+                  className={
+                    confirmPasswordVisible ? 'eye-icon show' : 'eye-icon'
+                  }
+                >
+                  {!confirmPasswordVisible ? <EyeCloseIcon /> : <EyeOpenIcon />}
+                </button>
               </div>
 
               <div className="inp-wrp mt-3">
@@ -162,7 +190,7 @@ const ResetPassword = () => {
                       <span className="visually-hidden">Loading...</span>
                     </div>
                   ) : (
-                    'RESET'
+                    'Submit'
                   )}
                 </button>
               </div>
