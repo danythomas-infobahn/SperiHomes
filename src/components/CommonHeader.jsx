@@ -104,14 +104,14 @@ function CommonHeader({
   return (
     <div className="row">
       <div className="top-sec d-flex">
-        <div className="col-lg-2">
+        <div className="col-lg-4">
           {bredcrumpTitle ? (
             renderBreadCrumpTitile(bredcrumpTitle)
           ) : (
             <div className="heading left-sec">{tableTitle}</div>
           )}
         </div>
-        <div className="col-lg-10">
+        <div className="col-lg-8">
           <form action="#" className="right-sec">
             {!hideSearch && (
               <div className="search-group mx-2">
@@ -165,7 +165,7 @@ function CommonHeader({
             )}
 
             {showExport && (
-              <div className="dropdown d-inline-block mx-2">
+              <div className="dropdown  export-dd d-inline-block mx-2">
                 <button
                   className="btn-common dropdown-toggle"
                   type="button"
@@ -193,13 +193,16 @@ function CommonHeader({
                         }}
                       >
                         {label}
-
                         {exportLoader && loaderState === value && (
-                          <div
-                            className="spinner-border spinner-border-sm"
-                            role="status"
-                          >
-                            <span className="visually-hidden">Loading...</span>
+                          <div className="ms-auto">
+                            <div
+                              className="spinner-border spinner-border-ico spinner-border-sm"
+                              role="status"
+                            >
+                              <span className="visually-hidden">
+                                Loading...
+                              </span>
+                            </div>
                           </div>
                         )}
                       </button>

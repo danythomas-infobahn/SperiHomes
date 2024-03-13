@@ -235,3 +235,19 @@ img{
     color: $colorPrimary;
     padding: 0 !important;
 }
+
+.prospect.employee{
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 72px);
+}
+
+// custom spinner
+.spinner-border{
+    &.spinner-border-ico{
+        background: url(../../assets/images/loader_icon.png);
+        border: none;
+        background-size: contain;
+    }
+    
+}
