@@ -57,7 +57,7 @@ const ImportModal = ({ showModal, closeModal }) => {
             </div>
           </div> */}
         <div className="mb-lg-3 mb-sm-0">
-          <div className="permInputs row ">
+          <div className="row ">
             <div className="col">
               <div className="input-group file-up position-relative desig-inp">
                 <span className="floatingLabel">

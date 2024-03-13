@@ -26,5 +26,29 @@
             letter-spacing: .1px;
             color: #226166;
         }
+
+        .export-dd{
+            .dropdown-toggle{
+                background-color: #D6F0F0;
+            }
+            .dropdown-menu{
+                padding-top: 0;
+                padding-bottom: 0;
+                overflow: hidden;
+                border: 1px solid #DBE7E8;
+                .dropdown-item{
+                    font-size: 13px;
+                    color: #646464;
+                    padding: 10px 15px;
+                    display: flex;
+                    align-items: center; 
+                    &:focus,
+                    &:hover{
+                        background-color: #D6F0F0;
+                        color: #646464 !important;
+                    }
+                }
+            }
+        }
     }
 }

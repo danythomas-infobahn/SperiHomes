@@ -97,10 +97,20 @@
             }
         }
     }
+    &.add-edit-modal{
+        max-width: 1280px;
+    }
 }
 
 .import-emp-modal{
     max-width: 640px;
+    .modal-header .btn-close{
+        top: 0;
+    }
+    .modal-content{
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
 }
 
 .employee-modal{
