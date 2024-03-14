@@ -623,13 +623,22 @@ span.sort:hover {
     .prospect .top-sec .heading{
         color: $white;
     }
- }
-
- // dark mode 
- .dark-theme{
     .pagination-iiner{
-        .result-txt{
-            color: #FFFFFF;
-        }
-    }
+        .rows-select,
+       .result-txt{
+           color: #FFFFFF;
+       }
+
+
+       .rows-select .form-control{
+        border-color: #1A3D41;
+        color: #FFFFFF;
+        background-image: url(../../assets/images/arrow-down-icon-white.svg)
+       }
+
+       .pagination li .page-link img{
+        filter: brightness(0) invert(1);
+       }
+   }
  }
+ 

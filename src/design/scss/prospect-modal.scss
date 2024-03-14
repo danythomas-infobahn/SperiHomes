@@ -240,3 +240,16 @@ span.error.text-danger{
   .logout-modal1{
     padding: 50px;
   }
+
+  // dark theme
+  .dark-theme{
+    .two-btn button.close{
+      background-color: #0A2F37;
+      border-color: #0A2F37;
+    }
+    .two-btn button.save{
+      background-color: #25666C;
+      color: #ffffff;
+      border-color: #25666C;
+    }
+  }

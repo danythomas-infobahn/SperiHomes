@@ -278,8 +278,20 @@
   }
 
   .dark-theme{
+    .change-password{
+        .form-floating{
+            label{
+                color: #ffffff !important;
+                background-color: #041214 !important;
+            }
+            
+        }
+      }
     .profile-sec{
         background-color: $dark;
+         .top-head {
+            color: $white;
+        }
         .profile-inner{
             background-color: $primaryDarkBg;
             border-color: $borderColor;
