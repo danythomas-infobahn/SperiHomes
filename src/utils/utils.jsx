@@ -93,6 +93,7 @@ export const formatXlsxContent = ({
   );
   let errorCount = 0;
   let successCount = 0;
+  let countedRows = new Set();
   const remarksUpdated = formattedContent.map((row) => {
     const validationArr = [...row];
     const emails = formattedContent.map(
@@ -168,13 +169,17 @@ export const formatXlsxContent = ({
       }
       validationArr[header.length] = {
         key: "Remarks",
-        value: arr.join(",\n"),
+        value: arr.join("\n"),
         readOnly: true,
         className: "text-danger",
       };
     });
-    if (!undefinedRow) successCount += validationArr.length - 2;
-    errorCount += arr.length;
+    if (!undefinedRow) successCount = (formattedContent.length -1) - errorCount;    
+    // row which have remarks
+    if (arr.length > 0 && !countedRows.has(row)) {
+      errorCount++;
+      countedRows.add(row);
+    }
     return validationArr;
   });
   setSuccessCount(successCount)

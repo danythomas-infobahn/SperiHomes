@@ -19,11 +19,11 @@ const ExcelPreview = ({
       </h1>
 
       <div className="stats">
-        <p className="stats-txt success">
-          Success: <span className="count">{successCount}</span>
-        </p>
         <p className="stats-txt error">
           Error: <span className="count">{errorCount}</span>
+        </p>
+        <p className="stats-txt success">
+          Success: <span className="count">{successCount}</span>
         </p>
       </div>
     </>
@@ -44,7 +44,7 @@ const ExcelPreview = ({
       >
         Cancel
       </button>
-      <button type="button" className="btn btn-primary">
+      <button type="button" className="btn btn-primary" disabled={errorCount !== 0}>
         Submit
       </button>
     </div>
