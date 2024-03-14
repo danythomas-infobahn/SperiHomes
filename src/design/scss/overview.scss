@@ -697,3 +697,132 @@
 .add-btn{
     padding: 10px 40px;
 }
+
+.dark-theme{
+    .over-view-sec {
+        .nav-tabs {
+            .nav-item {
+                .nav-link{
+                    color: $borderColor;
+                    background-color: $cancelBtn;
+                    border-right-color:$dark;
+                    &.active{
+                        background-color: $borderColor;
+                        border-color:  $borderColor;
+                        color: $white;
+                    }
+                    &:hover{
+                        background-color: $borderColor;
+                        color: $white;
+                        border-color: $borderColor;
+                        border-right-color:  $dark;
+                    }
+                }
+            }
+        }
+    }
+    .header-sec .green-line{
+        background-color:$greenLineBdr;
+    }
+    .overview-contents .inner-col .overview-inner-content .top-text1{
+        color: #fff;
+    }
+    .header-sec .text{
+        color: #fff;
+    }
+    .over-view-sec .action-btns .btn.btn-secondary{
+        background-color: $cancelBtn;
+        border-color: $cancelBtn !important;
+        color: $white;
+    }
+    .descriptn-overview{
+        color: $paraBtm;
+    }
+    .timeline-wrp .date{
+        background-color: $cancelBtn;
+        color: $colorPrimary;
+    }
+    .timeline-wrp .icon{
+        color: $white;
+    }
+    .timeline-wrp .icon:before, .timeline-wrp .icon:after{
+        background-color: $transBorderColor;
+    }
+    .timeline-wrp .det-txt .title{
+        color: $white;
+    }
+    .timeline-wrp .det-txt .addedby{
+        color: $white;
+    }
+    .innertab-wrp .innertab-cont{
+        border-color: $transBorderColor;
+    }
+    .innertab-wrp .heading .title{
+        color: $titleOverview;
+    }
+    .note-item .note-cont .txt{
+        color: $white;
+    }
+    .note-item .note-cont .updated .ico{
+        color: $white;
+    }
+    .note-item .note-actions .btn {
+        color: $borderColor;
+    }
+    .note-item .note-actions .btn.delete{
+        color: $delete;
+    }
+    .note-inp-wrp.note-inp-wrp .action-btns{
+        border-color: $transBorderColor;
+    }
+    .note-item:not(:last-child){
+        border-color: $transBorderColor;
+    }
+    .table-attachments .tbl_cont .ico{
+        color: $white;
+    }
+    .innertab-wrp .heading .cta .btn.btn-secondary{
+        background-color: $greenLineBdr;
+        border:1px solid $borderColor !important;
+    }
+    .innertab-wrp .heading .cta .dropdown-menu{
+        background-color: $greenLineBdr;
+    }
+    .innertab-wrp .heading .cta .dropdown-menu li .dropdown-item{
+        color: $borderColor;
+        
+    }
+    .innertab-wrp .heading .cta .dropdown-menu li .dropdown-item .img{
+        color: $white;
+    }
+    .innertab-wrp .heading .cta .dropdown-menu li:not(:last-child) .dropdown-item{
+        border-color: $greenLineBdr;
+    }
+    .innertab-wrp .heading .cta .dropdown-menu li .dropdown-item:hover{
+        background-color: $greenLineBdr !important;
+    }
+    .innertab-wrp .actions .btn.view{
+        color: $borderColor;
+    }
+    .innertab-wrp .actions .btn.edit{
+        color: $borderColor;
+    }
+    .form-check .form-check-input{
+        background-color: transparent;
+        border-color: $colorPrimary;
+    }
+    .prospect-table .tbl_cont .ico, .prospect-table .tbl_cont .txt{
+        color: $demoColor;
+    }
+    .social-wrp .social-itm{
+        background-color: $tableOdd;
+        border-color: $tableOdd;
+    }
+    .social-wrp .social-itm .ico{
+        color: $white;
+    }
+    .social-wrp .social-itm .txt{
+        color: $white;
+    }
+
+}

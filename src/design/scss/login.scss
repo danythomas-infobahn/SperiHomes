@@ -320,3 +320,40 @@
     top: -30px;
    
 }
+
+// dark mode
+.dark-theme{
+    .login-wrp{
+        background: #020B0C; // change to bg image
+        .signup-wrp{
+            background-color: #043B3E;
+            &:after{
+                background-color: #043B3E;
+            }
+        }
+        .form-title,
+        .inp-wrp .btn-login.btn-outline{
+            color: #ffffff;      
+        } 
+
+        .inp-wrp{
+            .eye-icon{
+                opacity: 0.3;
+            }
+            .form-control{
+                background-color: #042124;
+                border: 1px solid #042124;
+                &::placeholder{
+                    color: #919191;
+                    opacity: 0.6;
+                }
+                color: #ffffff !important;
+            }
+            .btn-login.btn-outline{
+                border: 1px solid #094246 !important;
+                background-color: #094246 !important;
+            }
+        } 
+    }
+    
+}

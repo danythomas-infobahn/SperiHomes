@@ -279,4 +279,36 @@
     // .modal-dialog.custom-mod .modal-footer{
     //     padding-bottom: 0px;
     // }
+
+    .dark-theme.dark-theme{
+        .permCheckWrp{
+            background-color: #0F2D34;
+            color: #ffffff;
+        }
+        .permCheck-item{
+            border: 1px solid #0F2D34;
+        }
+        .permcheck-subitems{
+            .permCheckWrp{
+                background-color: transparent;
+                border: 1px solid #0F2D34;
+            }
+        }
+        .permCheckWrp .toggleSwitch .togglerCheckbox label{
+            background-color: #0D2A31 !important;
+            &:after{
+                background-color: #35767C;
+            }
+        }
+        .permCheckWrp .toggleSwitch .togglerCheckbox input{
+            &:checked{
+                & ~ label{
+                    background-color: #24666C !important;
+                    &:after{
+                        background-color: #ffffff;
+                    }
+                }
+            }
+        }
+    }
     
