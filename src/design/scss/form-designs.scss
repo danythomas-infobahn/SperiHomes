@@ -159,14 +159,14 @@
 }
 
 .form-select {
-.css-13cymwt-control{
+.react-select__control{
     border: none;
 }}
 
 .form-control.form-select {
     padding: 6px;
 
-    .css-13cymwt-control{
+    .react-select__control{
         border: none;
         box-shadow: none;
     }
@@ -237,12 +237,20 @@ position: relative;
 }
 
 .react-select-container {
+    display: flex;
+    align-items: center;
+    background-image: none;
     .react-select {
         &__control {
+            width: 100%;
             &--is-focused {
                 border: none !important;
                 box-shadow: none !important;
             }
+        }
+
+        &__input-container{
+
         }
     }
 }
@@ -266,7 +274,7 @@ position: relative;
     }
 }
 
-.react-select__option css-10wo9uf-option {
+.react-select__option {
     background-color: #25666C;
     color: #fff;
     font-size: 13px;
@@ -282,7 +290,7 @@ input[type=number] {
   -moz-appearance: textfield;
 }
 
-.react-select__option.css-d7l1ni-option{
+.react-select__option{
     background-color: #25666C;
     color:#fff;
     font-size: 13px;
@@ -296,6 +304,39 @@ input[type=number] {
 
 // dark mode 
 .dark-theme.dark-theme{
+    .desig-sel-wrp{
+        .desig-sel__input-container,
+        .desig-sel__single-value {
+            color: #ffffff;
+        }
+        .desig-sel__menu-list{
+            background-color: #061C21;
+        }
+        .desig-sel__option{
+            &:active{
+                background-color: #D6F0F0;
+            }
+            &--is-focused,
+            &--is-selected{
+                background-color: #25666C;
+                color: #ffffff;
+            }
+        }
+    }
+    .file-up{
+        .inp-wrp {
+            border-color: #406B6F !important;
+        }
+        .floatingLabel{
+            background-color: #061C21;
+            color: #ffffff !important;
+        }
+        label{
+            background-color: #163739;
+            color: #ffffff;
+            border-color: #163739;
+        }
+    } 
     .form-control{
         background-color: transparent;
         color: #87ADB1;
@@ -313,6 +354,28 @@ input[type=number] {
         opacity: 1 !important;
         &:after{
             opacity: 0;
+        }
+    }
+
+    .react-select-container {
+        background-color: transparent;
+        .react-select__input-container{
+            color: #87ADB1;
+            *{
+                color: #87ADB1; 
+            }
+        }
+        .react-select__single-value{
+            color: #87ADB1; 
+        }
+        .react-select {
+            &__control {
+                background-color: transparent;
+                &--is-focused {
+                    border: none !important;
+                    box-shadow: none !important;
+                }
+            }
         }
     }
 }
