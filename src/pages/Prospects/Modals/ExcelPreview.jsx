@@ -1,10 +1,18 @@
-import React from 'react';
-import CustomModal from '../../../components/CustomModal';
-import CommonExcelTable from '../../../components/CommonExcelTable';
-import { formatXlsxContent } from '../../../utils/utils';
+import React from "react";
+import CustomModal from "../../../components/CustomModal";
+import CommonExcelTable from "../../../components/CommonExcelTable";
+import { formatXlsxContent } from "../../../utils/utils";
 
-const ExcelPreview = ({ content, showModal, closeModal }) => {
-  const renderHeader = () => (
+const ExcelPreview = ({
+  content,
+  showModal,
+  closeModal,
+  errorCount,
+  setErrorCount,
+  setSuccessCount,
+  successCount
+}) => {
+  const renderHeader = () => (  
     <>
       <h1 className="modal-title fs-5" id="exampleModalLabel">
         Import
@@ -12,17 +20,17 @@ const ExcelPreview = ({ content, showModal, closeModal }) => {
 
       <div className="stats">
         <p className="stats-txt success">
-          Success: <span className="count">1500</span>
+          Success: <span className="count">{successCount}</span>
         </p>
         <p className="stats-txt error">
-          Error: <span className="count">20</span>
+          Error: <span className="count">{errorCount}</span>
         </p>
       </div>
     </>
   );
   const renderBody = () => (
     <div className="modal-body">
-      <CommonExcelTable content={content} />
+      <CommonExcelTable content={content} setErrorCount={setErrorCount} setSuccessCount={setSuccessCount} />
     </div>
   );
 
