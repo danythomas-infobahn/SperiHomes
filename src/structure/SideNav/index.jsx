@@ -16,7 +16,30 @@ import useWindowSize from '../../hooks/useWindowSize';
 function SideNav() {
   const { pathname } = useLocation();
   const [expand, setExpand] = useState(false);
+  const [darkMode, setDarkMode] = useState(
+    localStorage.getItem('theme') === 'dark-theme',
+  );
   const { width } = useWindowSize();
+
+  useEffect(() => {
+    if (
+      window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches &&
+      !localStorage.getItem('theme')
+    ) {
+      setDarkMode(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark-theme');
+      localStorage.setItem('theme', 'dark-theme');
+    } else {
+      document.documentElement.classList.remove('dark-theme');
+      localStorage.setItem('theme', 'light-theme');
+    }
+  }, [darkMode]);
 
   const menus = [
     {
@@ -165,9 +188,17 @@ function SideNav() {
                 <img src={darkModeIcon} alt="darkmode" />
               </span>
               <span className="txt">Dark Mode</span>
-              <span className="toggleSwitch">
+              <span
+                className="toggleSwitch"
+                onClick={() => setDarkMode(!darkMode)}
+              >
                 <span className="togglerCheckbox">
-                  <input type="checkbox" name="toggleD" id="toggleD" />
+                  <input
+                    type="checkbox"
+                    name="toggleD"
+                    id="toggleD"
+                    checked={darkMode}
+                  />
                   <label htmlFor="toggleD" className="checkLabel" />
                 </span>
               </span>
