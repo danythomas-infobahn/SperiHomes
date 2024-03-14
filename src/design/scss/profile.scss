@@ -276,3 +276,35 @@
         }
     }
   }
+
+  .dark-theme{
+    .profile-sec{
+        background-color: $dark;
+        .profile-inner{
+            background-color: $primaryDarkBg;
+            border-color: $borderColor;
+            .text-sec{
+                color: $white;
+            }
+            .details{
+                color: $borderColor;
+            }
+            .two-btn button.close{
+                background-color: $cancelBtn;
+                border-color: $cancelBtn;
+                color: $canceTxt;
+            }
+            button.save.btn-common.green-btn{
+                background-color: $colorPrimary;
+                border-color: $colorPrimary;
+            }
+            .edit-btn{
+                background-color: $cancelBtn;
+                border-color: $cancelBtn;
+            }
+            .top-img .imag-sec .icon{
+                color: $borderColor;
+            }
+        }
+    }
+  }

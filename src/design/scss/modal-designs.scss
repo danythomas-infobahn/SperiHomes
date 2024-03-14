@@ -379,3 +379,39 @@ font-weight: 600;
         max-width: 800px;
     }
 }
+
+// dark theme
+.dark-theme{
+    .employee-modal .popup-title{
+        color: #ffffff;
+    }
+    .modal-content{
+        background-color: #061C21;
+        border: 1px solid #12434E;
+        .form-floating.form-floating>label{
+            background-color: #061C21 !important;
+        }
+    } 
+    .modal-dialog{
+        .modal-title{
+            color: #ffffff;
+        } 
+        .modal-header{
+            .btn-close{
+                background-color: #051a1c;
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+                background-size: 40%;
+            }
+        }
+    }
+
+    .modal-footer{
+        .btn{
+            &-outline{
+                border: 1px solid #0A2F37 !important;
+                background-color: #0A2F37;
+                color: #268389;
+            }
+        }
+    }
+}

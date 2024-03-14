@@ -293,3 +293,26 @@ input[type=number] {
     max-width: 600px;
     margin: 0 auto;
 }
+
+// dark mode 
+.dark-theme.dark-theme{
+    .form-control{
+        background-color: transparent;
+        
+    }
+    .form-floating.form-floating{
+        border-color: #406B6F;
+    }
+    .form-floating.form-floating .form-control,
+    .form-floating.form-floating .form-select{
+        border: 1px solid transparent !important;
+    }
+    .form-floating.form-floating>label{
+        background-color: transparent;
+        // color: #87ADB1 !important;
+        opacity: 1 !important;
+        &:after{
+            opacity: 0;
+        }
+    }
+}

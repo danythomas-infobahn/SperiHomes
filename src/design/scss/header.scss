@@ -192,3 +192,40 @@
         margin: 100px auto;
      }
 }
+
+.dark-theme{
+    .dashboard-header{
+        background-color: #041114;
+        .actn-col{
+            .navbar-nav{
+                li{
+                    &.nav-item.user-drop-dwn{
+                        border-left-color: #205662;
+                    }
+                    a.user-drop{
+                        border-color: $colorPrimaryAlt;
+                    }
+
+                    .user-name{
+                        color: #ffffff;
+                    }
+
+                    .dropdown-divider{
+                        border-color: transparent;
+                    }
+                }
+
+                .dropdown-menu{
+                    background-color: #010F10;
+                    box-shadow: 3px 13px 21px rgba(0, 0, 0, 0.314);
+                    border: 1px solid transparent;
+                    .dropdown-item{
+                        .name, .txt{
+                            color: #FFFFFF;
+                        }
+                    }
+                }
+            }
+        } 
+    }
+}

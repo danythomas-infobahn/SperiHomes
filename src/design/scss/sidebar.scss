@@ -296,3 +296,24 @@
         }
     }
 }
+
+// dark theme
+.dark-theme{
+    
+    .sidebar{
+        background-color: #041114;
+
+        .menuWrp{
+            .menu{
+                .link{
+                    color: #ffffff;
+                    .ico{
+                        img{
+                            filter: brightness(0) invert(1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
