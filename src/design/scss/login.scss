@@ -48,6 +48,11 @@
         }
         .logo{
             max-width: 165px;
+            svg{
+                width: 100%;
+                color:#ffffff;
+                filter: brightness(0) invert(1);
+            }
             @media($sm-1679){
                 max-width: 150px;
             }
@@ -134,6 +139,10 @@
             padding-bottom: 60px;
         
                 max-width: 165px;
+                svg{
+                    width: 100%;
+                    color: #1a1718;
+                }
                 @media($sm-1679){
                     max-width: 150px;
                 }
@@ -323,12 +332,21 @@
 
 // dark mode
 .dark-theme{
+    .branding-wrp{
+        .logo svg{
+            filter: none !important;
+        }
+    }
     .login-wrp{
         background: #020B0C; // change to bg image
         .signup-wrp{
             background-color: #043B3E;
             &:after{
                 background-color: #043B3E;
+            }
+            .logo svg{
+                color: #ffffff;
+               
             }
         }
         .form-title,
