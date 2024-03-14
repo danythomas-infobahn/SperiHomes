@@ -255,6 +255,9 @@ img{
 // dark theme
 .dark-theme{
     background-color: #000000;
+    body{
+        background-color: #000000; 
+    }
     .btn-link{
    
         color: $white;
