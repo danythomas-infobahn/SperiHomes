@@ -275,4 +275,10 @@ img{
             }
         }
     }
+
+    .react-loading-skeleton{
+        --base-color: #0000006b;
+        --highlight-color: #0D2426;
+        background-color: #041114;
+    }
 }
