@@ -384,6 +384,7 @@ line-height: 22px;
 
     @media($sm-1679){
         padding: 5px 14px 4px 20px;
+        font-size: 12px;
     }
     @media($sm-1281){
         padding: 4px 24px;
@@ -401,6 +402,9 @@ line-height: 22px;
         .txt{
             white-space: nowrap;
             padding-right: 12px;
+            @media ($sm-767){
+                font-size: 12px;
+            }
         }
         .form-control{
             padding: 5px 10px;
@@ -423,6 +427,7 @@ line-height: 22px;
         @media ($sm-767){
             padding-top: 10px;
             padding-bottom: 10px;
+            font-size: 11px;
         }
     }
     .pagination{

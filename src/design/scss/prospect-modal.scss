@@ -120,7 +120,10 @@ $primary-font:"Poppins", sans-serif;
     button{
         padding: 11px 42px;
         margin-right: 10px;
-
+        @media($sm-579){
+          padding: 11px 15px;
+          font-size: 12px;
+        }
         &:last-child{
             margin-right: 0;
         }
@@ -171,6 +174,7 @@ padding: 1rem 0.75rem;
 
 }
 .file-up {
+  overflow: visible;
   label{
     color: #24666C;
     background-color: #DEF0F2;
@@ -179,12 +183,7 @@ padding: 1rem 0.75rem;
     top: 8px;
     left: 20px;
     padding: 4px 35px;
-    @media($sm-991){
-      top: 10px;
-      left: 20px;
-      padding: 7px 15px;
-      font-size: 12px;
-    }
+    
   }
 }
 .form-floating1{

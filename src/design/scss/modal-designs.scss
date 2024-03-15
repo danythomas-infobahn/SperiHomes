@@ -353,6 +353,7 @@ padding: 1rem 0.75rem;
 .modal-body{
     @media($sm-991){
         padding: 0px;
+        padding-top: 10px;
         overflow-y: auto;
         overflow-x: hidden;
     }
@@ -386,6 +387,11 @@ font-weight: 600;
     .modal-dialog{
         max-width: 800px;
     }
+    p{
+        @media ($sm-1481){
+            font-size: 13px;
+        }
+    }
 }
 
 // dark theme
@@ -400,6 +406,7 @@ font-weight: 600;
             background-color: #061C21 !important;
             color: #FFFFFF !important;
         }
+        color: #ffffff;
     } 
     .modal-dialog{
         .modal-title{
@@ -413,7 +420,11 @@ font-weight: 600;
             }
         }
     }
-
+    .password-reset{
+        .modal-title{
+            color: #268389;
+        }
+    }
     .modal-footer{
         .btn{
             &-outline{
