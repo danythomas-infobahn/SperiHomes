@@ -23,8 +23,12 @@
         align-items: center;
        padding: 20px;
        .logo{
-        img{
-            max-width: 100%;
+        img,
+        svg{
+            
+        }
+        svg{
+            color: #1A1718;
         }
         @media ($sm-1281){
             max-width: 120px;
@@ -35,6 +39,10 @@
          padding: 10px;
         }
         .dt-logo{
+            svg{
+                width: 140px;
+                max-width: 100%;
+            }
             @media ($sm-991){
                 display: none;
             }
@@ -302,7 +310,9 @@
     
     .sidebar{
         background-color: #041114;
-
+        .logoWrp .logo svg{
+            color: #ffffff;
+        }
         .menuWrp{
             .menu{
                 .link{

@@ -52,3 +52,11 @@
         }
     }
 }
+
+// dark theme
+.dark-theme{
+    .dashboard-wrp .top-sec .export-dd .dropdown-toggle{
+        border: 1px solid #268389;
+        background-color: #0D2426;
+    }
+}
