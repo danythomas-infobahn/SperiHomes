@@ -353,6 +353,7 @@ padding: 1rem 0.75rem;
 .modal-body{
     @media($sm-991){
         padding: 0px;
+        padding-top: 10px;
         overflow-y: auto;
         overflow-x: hidden;
     }
