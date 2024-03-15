@@ -127,7 +127,6 @@ const ImportModal = ({ showModal, closeModal }) => {
       <h5 className="modal-title" id="importLeadModalLabel">
         Import Prospect
       </h5>
-      stats
     </div>
   );
 
