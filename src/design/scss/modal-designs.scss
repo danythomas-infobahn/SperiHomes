@@ -386,6 +386,11 @@ font-weight: 600;
     .modal-dialog{
         max-width: 800px;
     }
+    p{
+        @media ($sm-1481){
+            font-size: 13px;
+        }
+    }
 }
 
 // dark theme
@@ -400,6 +405,7 @@ font-weight: 600;
             background-color: #061C21 !important;
             color: #FFFFFF !important;
         }
+        color: #ffffff;
     } 
     .modal-dialog{
         .modal-title{
@@ -413,7 +419,11 @@ font-weight: 600;
             }
         }
     }
-
+    .password-reset{
+        .modal-title{
+            color: #268389;
+        }
+    }
     .modal-footer{
         .btn{
             &-outline{

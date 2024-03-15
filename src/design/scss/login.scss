@@ -96,9 +96,12 @@
         min-height: 70vh;
         display: flex;
         flex-direction: column;
-
+        
         @media($sm-1679){
             max-width: 520px;
+            p{
+                font-size: 13px;
+            }
         }
         @media($sm-1481){
             max-width: 480px;
@@ -341,6 +344,9 @@
         background: #26696E url(/src/assets/images/bg-dark.jpg) no-repeat center / cover;
         .signup-wrp{
             background-color: #043B3E;
+            p{
+                color: #ffffff;
+            }
             &:after{
                 background-color: #043B3E;
             }
