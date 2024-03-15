@@ -55,8 +55,23 @@
 
 // dark theme
 .dark-theme{
-    .dashboard-wrp .top-sec .export-dd .dropdown-toggle{
-        border: 1px solid #268389;
-        background-color: #0D2426;
-    }
+    .dashboard-wrp .top-sec .export-dd{
+        .dropdown-menu{
+            background-color: #0D2426;
+            border-color: #0D2426;
+            .dropdown-item{
+                color: #ffffff;
+                &:hover,
+                &:active,
+                &:focus{
+                    background-color: #2682894d;
+                    color: #ffffff !important;
+                }
+            }
+        }
+        .dropdown-toggle{
+            border: 1px solid #268389;
+            background-color: #0D2426;
+        }
+    } 
 }
