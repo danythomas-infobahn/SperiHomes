@@ -95,7 +95,7 @@
         position: relative;
         min-height: 70vh;
         display: flex;
-        flex-direction: column;
+        flex-direction: column; 
         
         @media($sm-1679){
             max-width: 520px;
