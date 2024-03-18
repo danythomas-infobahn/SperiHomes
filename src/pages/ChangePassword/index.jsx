@@ -1,19 +1,41 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
+import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as yup from 'yup';
 import '../../design/scss/profile.scss';
 import useUserReducer from '../../store/User';
 import { EyeCloseIcon, EyeOpenIcon } from '../Authentication/svgIcons';
 
+// validation
+const schema = yup.object().shape({
+  currentPassword: yup.string().required('Current Password is required'),
+  newPassword: yup
+    .string()
+    .trim()
+    .required('New Password is required')
+    .min(8, 'Must contain at least 8 characters')
+    .matches(/[A-Z]/, 'Must contain at least one upper case letter')
+    .matches(/[a-z]/, 'Must contain at least one lower case letter')
+    .matches(
+      /[!@#$%^&*(),.?":{}|<>]/,
+      'Must contain at least one special character',
+    )
+    .test(
+      'not-same-as-current',
+      'New password cannot be the same as current password',
+      function (value) {
+        const { currentPassword } = this.parent;
+        return value !== currentPassword;
+      },
+    ),
+  confirmPassword: yup
+    .string()
+    .trim()
+    .required('Confirm Password is required')
+    .oneOf([yup.ref('newPassword'), null], 'Passwords must match'),
+});
 const ChangePassword = () => {
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [errorMessage, setErrorMessage] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: '',
-  });
   const changePassword = useUserReducer((state) => state.changePassword);
   const isLoading = useUserReducer((state) => state.isLoading);
   const navigate = useNavigate();
@@ -24,72 +46,23 @@ const ChangePassword = () => {
     confirmPassword: false,
   });
 
-  const handleChange = (name, value) => {
-    switch (name) {
-      case 'currentPassword':
-        setCurrentPassword(value);
-        setErrorMessage((prevState) => ({
-          ...prevState,
-          currentPassword: value ? '' : 'Please enter your current password.',
-        }));
-        break;
-      case 'newPassword':
-        setNewPassword(value);
-        if (!/^[a-zA-Z0-9]+$/.test(value) && !!value?.trim())
-          return setErrorMessage((prevState) => ({
-            ...prevState,
-            newPassword: 'Password must be alphanumerical',
-          }));
+  // error handling
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(schema),
+  });
 
-        setErrorMessage((prevState) => ({
-          ...prevState,
-          newPassword: value ? '' : 'Please enter your new password.',
-        }));
-        break;
-      case 'confirmPassword':
-        setConfirmPassword(value);
-        setErrorMessage((prevState) => ({
-          ...prevState,
-          confirmPassword: value
-            ? value === newPassword
-              ? ''
-              : 'New password and confirm password do not match.'
-            : 'Please confirm your new password.',
-        }));
-        break;
-      default:
-        break;
-    }
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    const errors = {};
-    if (!currentPassword) {
-      errors.currentPassword = 'Please enter your current password.';
-    }
-    if (!newPassword) {
-      errors.newPassword = 'Please enter your new password.';
-    }
-    if (!confirmPassword) {
-      errors.confirmPassword = 'Please confirm your new password.';
-    } else if (confirmPassword !== newPassword) {
-      errors.confirmPassword =
-        'New password and confirm password do not match.';
-    }
-
-    if (Object.keys(errors).length === 0) {
+  const handlePasswordSubmit = (data) => {
+    if (data) {
+      const currentPassword = data?.currentPassword;
+      const newPassword = data?.newPassword;
       changePassword({ currentPassword, newPassword });
-      if (!isLoading) {
-        setCurrentPassword('');
-        setNewPassword('');
-        setConfirmPassword('');
-      }
-    } else {
-      setErrorMessage(errors);
     }
   };
+
   const togglePasswordVisibility = (key) =>
     setPasswordVisibility({
       ...passwordVisibility,
@@ -119,12 +92,31 @@ const ChangePassword = () => {
             <div className="profile-inner change-password">
               <div className="col-md-12">
                 <div className="lead-form">
-                  <form onSubmit={handleSubmit}>
+                  <form onSubmit={handleSubmit(handlePasswordSubmit)}>
                     <div className="mb-3">
                       <div className="row">
                         <div className="col-xl-4">
                           <div className="form-floating desig-inp">
-                            <input
+                            <Controller
+                              name="currentPassword"
+                              control={control}
+                              defaultValue=""
+                              render={({ field }) => (
+                                <input
+                                  {...field}
+                                  type={
+                                    passwordVisibility.currentPassword
+                                      ? 'text'
+                                      : 'password'
+                                  }
+                                  className="form-control"
+                                  id="floatingName"
+                                  placeholder="password"
+                                />
+                              )}
+                            />
+
+                            {/* <input
                               type={
                                 passwordVisibility.currentPassword
                                   ? 'text'
@@ -137,7 +129,7 @@ const ChangePassword = () => {
                               onChange={(e) =>
                                 handleChange('currentPassword', e.target.value)
                               }
-                            />
+                            /> */}
                             <span
                               type="button"
                               onClick={() =>
@@ -153,16 +145,35 @@ const ChangePassword = () => {
                               Current Password
                               <span className="text-danger">*</span>
                             </label>
-                            {errorMessage.currentPassword && (
+
+                            {errors?.currentPassword && (
                               <span className="error text-danger">
-                                {errorMessage.currentPassword}
+                                {errors?.currentPassword?.message}
                               </span>
                             )}
                           </div>
                         </div>
                         <div className="col-xl-4">
                           <div className="form-floating desc-input">
-                            <input
+                            <Controller
+                              name="newPassword"
+                              control={control}
+                              defaultValue=""
+                              render={({ field }) => (
+                                <input
+                                  {...field}
+                                  type={
+                                    passwordVisibility.newPassword
+                                      ? 'text'
+                                      : 'password'
+                                  }
+                                  className="form-control"
+                                  id="floatingDesc"
+                                  placeholder="password"
+                                />
+                              )}
+                            />
+                            {/* <input
                               type={
                                 passwordVisibility.newPassword
                                   ? 'text'
@@ -175,7 +186,7 @@ const ChangePassword = () => {
                               onChange={(e) =>
                                 handleChange('newPassword', e.target.value)
                               }
-                            />
+                            /> */}
                             <span
                               type="button"
                               onClick={() =>
@@ -191,16 +202,34 @@ const ChangePassword = () => {
                               New Password
                               <span className="text-danger">*</span>
                             </label>
-                            {errorMessage.newPassword && (
+                            {errors?.newPassword && (
                               <span className="error text-danger">
-                                {errorMessage.newPassword}
+                                {errors?.newPassword?.message}
                               </span>
                             )}
                           </div>
                         </div>
                         <div className="col-xl-4">
                           <div className="form-floating desc-input">
-                            <input
+                            <Controller
+                              name="confirmPassword"
+                              control={control}
+                              defaultValue=""
+                              render={({ field }) => (
+                                <input
+                                  {...field}
+                                  type={
+                                    passwordVisibility.confirmPassword
+                                      ? 'text'
+                                      : 'password'
+                                  }
+                                  className="form-control"
+                                  id="floatingpas"
+                                  placeholder="password"
+                                />
+                              )}
+                            />
+                            {/* <input
                               type={
                                 passwordVisibility.confirmPassword
                                   ? 'text'
@@ -213,7 +242,7 @@ const ChangePassword = () => {
                               onChange={(e) =>
                                 handleChange('confirmPassword', e.target.value)
                               }
-                            />
+                            /> */}
                             <span
                               type="button"
                               onClick={() =>
@@ -229,9 +258,9 @@ const ChangePassword = () => {
                               Confirm Password
                               <span className="text-danger">*</span>
                             </label>
-                            {errorMessage.confirmPassword && (
+                            {errors?.confirmPassword && (
                               <span className="error text-danger">
-                                {errorMessage.confirmPassword}
+                                {errors?.confirmPassword?.message}
                               </span>
                             )}
                           </div>

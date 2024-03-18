@@ -25,7 +25,7 @@ const useUserReducer = create((set) => ({
       const { error } = useAlertReducer.getState();
       set({
         errorMessage: 'Something went wrong fetching user',
-        isLoginLoading: false,
+        isLoading: false,
       });
       error(err?.response?.data?.message ?? err.message);
     }
