@@ -396,6 +396,17 @@ font-weight: 600;
 
 // dark theme
 .dark-theme{
+    .modal-dialog-importedit .import-table-wrp.Spreadsheet{
+        background-color: transparent !important;
+        color: #fff !important;
+    }
+    .Spreadsheet__cell .Spreadsheet__data-viewer{
+        color: #fff !important;
+    }
+    .Spreadsheet__cell.text-danger .Spreadsheet__data-viewer{
+        color: #f35c5c !important;
+        font-weight: 400;
+    }
     .employee-modal .popup-title{
         color: #ffffff;
     }
