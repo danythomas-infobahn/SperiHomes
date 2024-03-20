@@ -353,6 +353,7 @@ padding: 1rem 0.75rem;
 .modal-body{
     @media($sm-991){
         padding: 0px;
+        padding-top: 10px;
         overflow-y: auto;
         overflow-x: hidden;
     }
@@ -386,10 +387,26 @@ font-weight: 600;
     .modal-dialog{
         max-width: 800px;
     }
+    p{
+        @media ($sm-1481){
+            font-size: 13px;
+        }
+    }
 }
 
 // dark theme
 .dark-theme{
+    .modal-dialog-importedit .import-table-wrp.Spreadsheet{
+        background-color: transparent !important;
+        color: #fff !important;
+    }
+    .Spreadsheet__cell .Spreadsheet__data-viewer{
+        color: #fff !important;
+    }
+    .Spreadsheet__cell.text-danger .Spreadsheet__data-viewer{
+        color: #f35c5c !important;
+        font-weight: 400;
+    }
     .employee-modal .popup-title{
         color: #ffffff;
     }
@@ -400,6 +417,7 @@ font-weight: 600;
             background-color: #061C21 !important;
             color: #FFFFFF !important;
         }
+        color: #ffffff;
     } 
     .modal-dialog{
         .modal-title{
@@ -413,7 +431,11 @@ font-weight: 600;
             }
         }
     }
-
+    .password-reset{
+        .modal-title{
+            color: #268389;
+        }
+    }
     .modal-footer{
         .btn{
             &-outline{
