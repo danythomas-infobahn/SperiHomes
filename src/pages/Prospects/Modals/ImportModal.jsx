@@ -141,6 +141,9 @@ const ImportModal = ({ showModal, closeModal }) => {
           errorCount={errorCount}
           setSuccessCount={setSuccessCount}
           successCount={successCount}
+          selectedFile={selectedFile}
+          // selectedOption={selectedOption}
+          setSelectedFile={setSelectedFile}
         />
       )}
       <CustomModal

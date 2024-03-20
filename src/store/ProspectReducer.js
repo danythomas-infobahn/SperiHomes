@@ -11,6 +11,7 @@ const useProspectReducer = create((set) => ({
   isBeingUpdated: false,
   totalProspectCount: null,
   isExportLoading: false,
+  isLoadingUploadWorker: false,
   createProspect: async ({ formData, cb }) => {
     try {
       set({ isBeingUpdated: true });
@@ -85,6 +86,24 @@ const useProspectReducer = create((set) => ({
       downloadFile({ link: data?.url, fileName: 'Prospects List' });
     } catch (error) {
       set({ errorMessage: error.message, isExportLoading: false });
+    }
+  },
+  uploadProspect: async ({ val, setFile, getCall, previewModal }) => {
+    try {
+      set({ isLoadingUploadWorker: true });
+      const { data } = await prospectservice.uploadProspect(val);
+      set({
+        Workers: data,
+        isLoadingUploadWorker: false,
+      });
+      setFile && setFile();
+      // options && options();
+      getCall && getCall();
+      previewModal && previewModal();
+    } catch (err) {
+      const { error } = useAlertReducer.getState();
+      error(err?.response?.data?.message ?? err.message);
+      set({ isLoadingUploadWorker: false });
     }
   },
 }));
