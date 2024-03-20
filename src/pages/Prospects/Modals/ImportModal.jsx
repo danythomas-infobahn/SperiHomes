@@ -5,7 +5,7 @@ import * as XLSX from "xlsx";
 import { downloadSampleXLSX, formatXlsxContent } from "../../../utils/utils";
 // C:\Users\gopik_tb967pj\Desktop\Work\spericorn-homes-fe\src\assets\images\SamplePDF\prospect.xlsx
 
-const ImportModal = ({ showModal, closeModal }) => {
+const ImportModal = ({ showModal, closeModal,importCallback }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [excelContent, setExcelContent] = useState(null);
   const [previewModal, setPreviewModal] = useState(false);
@@ -141,6 +141,11 @@ const ImportModal = ({ showModal, closeModal }) => {
           errorCount={errorCount}
           setSuccessCount={setSuccessCount}
           successCount={successCount}
+          selectedFile={selectedFile}
+          // selectedOption={selectedOption}
+          setSelectedFile={setSelectedFile}
+          setPreviewModal={setPreviewModal}
+          importCallback={importCallback}
         />
       )}
       <CustomModal

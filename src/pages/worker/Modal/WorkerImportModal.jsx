@@ -1,18 +1,17 @@
-/* eslint-disable no-useless-return */
-/* eslint-disable react/prop-types */
-import { useState } from 'react';
-import * as XLSX from 'xlsx';
+import React, { useState } from "react";
+import CustomModal from "../../../components/CustomModal";
+import ExcelPreview from "../../Prospects/Modals/ExcelPreview";
+import * as XLSX from "xlsx";
+import { downloadSampleXLSX, formatXlsxContent } from "../../../utils/utils";
 import Select from 'react-select';
-import CustomModal from '../../../components/CustomModal';
-import useWorkerReducer from '../../../store/WorkerReducer';
-import ExcelPreview from '../../Prospects/Modals/ExcelPreview';
 
 const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   const [selectedFile, setSelectedFile] = useState(null);
-  const [previewModal, setPreviewModal] = useState(false);
   const [excelContent, setExcelContent] = useState(null);
-
-  const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
+  const [previewModal, setPreviewModal] = useState(false);
+  const [errorCount, setErrorCount] = useState(0);
+  const [successCount, setSuccessCount] = useState(0);
+  const [selectedOption, setSelectedOption] = useState({ id: null, name: '' });
 
   const [err, setErr] = useState({
     file: '',
@@ -25,7 +24,6 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
     value: item?._id,
   }));
 
-  const [selectedOption, setSelectedOption] = useState({ id: null, name: '' });
 
   const handleSelectChange = (selectedItem) => {
     setSelectedOption(selectedItem);
@@ -34,22 +32,6 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
       category: '',
     });
   };
-
-  // download sample
-  const downloadSample = (e) => {
-    e.preventDefault();
-    const data = [
-      ['First Name', 'Last Name', 'Email', 'Phone Number'],
-      ['Sample', 's', 'sample@example.com', '1234567890'],
-    ];
-
-    const ws = XLSX.utils.aoa_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'SampleSheet');
-
-    XLSX.writeFile(wb, 'workersSample.xlsx');
-  };
-
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     setSelectedFile(file);
@@ -57,78 +39,32 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        const data = new Uint8Array(e?.target?.result);
-        const workbook = XLSX.read(data, { type: 'array' });
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: "array" });
         const firstSheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[firstSheetName];
         const excelContent = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
 
         const headers = XLSX.utils.sheet_to_json(worksheet, { header: 1 })[0];
 
-        console.log('firstRow', headers);
+        const excelInput = excelContent.map((each) =>
+          each.map((i) => ({
+            value: i,
+          }))
+        );
+
         setExcelContent(
-          excelContent.map((i) =>
-            i.map((each) => ({
-              value: each,
-            })),
-          ),
+          formatXlsxContent({ excelInput, setErrorCount, setSuccessCount })
         );
       };
       reader.readAsArrayBuffer(file);
-    }
-    setErr({
-      file: '',
-    });
-  };
-
-  const handleSave = (e) => {
-    e.preventDefault();
-
-    const formData = new FormData();
-
-    if (!selectedOption?.value) {
-      setErr((prevErr) => ({
-        ...prevErr,
-        category: 'Category is required',
-      }));
-    } else {
-      setErr((prevErr) => ({
-        ...prevErr,
-        category: '',
-      }));
-    }
-
-    if (!selectedFile) {
-      setErr((prevErr) => ({
-        ...prevErr,
-        file: 'File is required',
-      }));
-    } else {
-      setErr((prevErr) => ({
-        ...prevErr,
-        file: '',
-      }));
-    }
-
-    if (selectedOption?.value && selectedFile) {
-      formData.append('id', selectedOption?.value);
-      formData.append('file', selectedFile);
-
-      uploadWorkers({
-        val: formData,
-        setFile: () => setSelectedFile(null),
-        options: () => setSelectedOption({ id: null, name: '' }),
-        getCall: () => importCallback(),
-        previewModal: () => setPreviewModal(true),
-      });
     }
   };
 
   const renderBody = () => (
     <div className="modal-body">
       <div className="lead-form">
-        <form>
-          <div className="mb-lg-3 mb-sm-0">
+      <div className="mb-lg-3 mb-sm-0">
             <div className="row ">
               <div className="col">
                 <div className="form-floating form-floating1 desig-inp">
@@ -152,63 +88,64 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
               </div>
             </div>
           </div>
-          <div className="mb-3">
-            <div className="row ">
-              <div className="col">
-                <div className="input-group file-up position-relative desig-inp">
-                  <span className="floatingLabel">
-                    Choose Excel File <span className="text-danger">*</span>
+        <div className="mb-lg-3 mb-sm-0">
+          <div className="row ">
+            <div className="col">
+              <div className="input-group file-up position-relative desig-inp">
+                <span className="floatingLabel">
+                  Choose Excel File <sup className="text-danger">*</sup>
+                </span>
+                <label
+                  className="btn btn-outline-secondary position-absolute"
+                  htmlFor="fileInput"
+                >
+                  Browse
+                </label>
+                <div className="inp-wrp">
+                  <input
+                    type="file"
+                    className="form-control"
+                    id="selectedFile"
+                    onChange={handleFileChange}
+                    accept=".xlsx, .xls"
+                  />
+                  <span className="filename">
+                    {selectedFile ? selectedFile?.name : ""}
                   </span>
-                  <label
-                    className="btn btn-outline-secondary position-absolute"
-                    htmlFor="fileInput"
-                  >
-                    Browse
-                  </label>
-                  <div className="inp-wrp">
-                    <input
-                      type="file"
-                      className="form-control"
-                      id="selectedFile"
-                      onChange={handleFileChange}
-                      accept=".xlsx, .xls"
-                    />
-                    <span className="filename">
-                      {selectedFile ? selectedFile?.name : ''}
-                    </span>
-                    {err?.file && (
-                      <span className="error-txt form-error">{err?.file}</span>
-                    )}
-                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="two-btn justify-content-between">
-            <button
-              type="submit"
-              className="btn btn-link "
-              onClick={downloadSample}
-            >
-              Download Sample
-            </button>
-            <button
-              type="submit"
-              className="save btn-common green-btn"
-              // disabled={!excelContent}
-              onClick={handleSave}
-            >
-              {isLoadingUpload ? (
-                <div className="spinner-border spinner-border-sm" role="status">
-                  <span className="visually-hidden">Loading...</span>
-                </div>
-              ) : (
-                'Submit'
-              )}
-            </button>
-          </div>
-        </form>
+        <div className="two-btn justify-content-between">
+          <button
+            type="button"
+            className="btn btn-link"
+            onClick={() =>
+              downloadSampleXLSX(
+                [
+                  "First Name",
+                  "Last Name",
+                  "Company",
+                  "Email ID",
+                  "Phone Number",
+                ],
+                "prospectSampleExcel.xlsx"
+              )
+            }
+          >
+            Download Sample
+          </button>
+          <button
+            type="submit"
+            className="save btn-common green-btn"
+            disabled={!excelContent}
+            onClick={() => setPreviewModal(true)}
+          >
+            Preview and Submit
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -216,7 +153,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   const renderheader = () => (
     <div className="modal-header">
       <h5 className="modal-title" id="importLeadModalLabel">
-        Import
+        Import Prospect
       </h5>
     </div>
   );
@@ -228,21 +165,22 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
           content={excelContent}
           showModal={previewModal}
           closeModal={() => setPreviewModal(false)}
+          setErrorCount={setErrorCount}
+          errorCount={errorCount}
+          setSuccessCount={setSuccessCount}
+          successCount={successCount}
+          selectedFile={selectedFile}
+          selectedOption={selectedOption}
+          setSelectedFile={setSelectedFile}
+          setSelectedOption={setSelectedOption}
+          importCallback={importCallback}
         />
       )}
       <CustomModal
         bodyClassname="modal fade import-modal  employee-modal show"
         dialgName="modal-dialog modal-dialog-centered import-emp-modal"
         show={showModal}
-        closeModal={() => {
-          closeModal();
-          setErr({
-            category: '',
-            file: '',
-          });
-          setSelectedFile(null);
-          setSelectedOption({ id: null, name: '' });
-        }}
+        closeModal={closeModal}
         body={renderBody()}
         header={renderheader()}
 

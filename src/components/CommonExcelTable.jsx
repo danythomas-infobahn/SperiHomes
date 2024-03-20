@@ -2,11 +2,10 @@ import { useState, useEffect } from "react";
 import Spreadsheet from "react-spreadsheet";
 import { formatXlsxContent } from "../utils/utils";
 
-const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount }) => {
+const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount,tableContent, setTableContent }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
-  const [tableContent, setTableContent] = useState(content);
   const [pageMode, setPageMode] = useState("view");
   const [selectedCell, setSelectedCell] = useState(null);
   const [isDeleted, setIsDeleted] = useState(false);
@@ -78,6 +77,18 @@ const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount }) => {
     setIsLoaded(true);
   };
 
+  const arraysAreEqual = (arr1, arr2) => {
+    if (arr1.length !== arr2.length) {
+      return false;
+    }
+    for (let i = 0; i < arr1.length; i++) {
+      if (JSON.stringify(arr1[i]) !== JSON.stringify(arr2[i])) {
+        return false;
+      }
+    }
+    return true;
+  };
+
   return (
     <>
       {/* <button
@@ -99,24 +110,27 @@ const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount }) => {
         columnLabels={columnLabels}
         rowLabels={rowLabels}
         // onSelect={handleSelect}
-        onModeChange={(mode) => setPageMode(mode)}
+        // onModeChange={(mode) => setPageMode(mode)}
         onChange={(data) => {
-          setTableContent(
-            formatXlsxContent({
-              excelInput: data,
-              onEdit: true,
-              deleteHandler,
-              setErrorCount,
-              setSuccessCount,
-            })
-          );
+          const formattedData = formatXlsxContent({
+            excelInput: data,
+            onEdit: true,
+            deleteHandler,
+            setErrorCount,
+            setSuccessCount,
+          });
+      
+          // Compare tableContent and formattedData before updating the state
+          if (!arraysAreEqual(tableContent, formattedData)) {
+            setTableContent(formattedData);
+          }
         }}
         onActivate={(cell) => setSelectedCell(cell)}
         onEvaluatedDataChange={(data) => console.log(data)}
-        onBlur={() => {
-          setSelectedCell(null);
-          setPageMode("view");
-        }}
+        // onBlur={() => {
+        //   setSelectedCell(null);
+        //   setPageMode("view");
+        // }}
         // selected={}
       />
     </>
