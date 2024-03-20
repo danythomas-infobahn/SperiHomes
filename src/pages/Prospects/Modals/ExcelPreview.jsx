@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import CustomModal from '../../../components/CustomModal';
 import CommonExcelTable from '../../../components/CommonExcelTable';
 import { formatXlsxContent } from '../../../utils/utils';
@@ -17,38 +17,51 @@ const ExcelPreview = ({
   selectedOption,
   setSelectedFile,
   setSelectedOption,
+  setPreviewModal,
+  importCallback
 }) => {
   const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
   const { uploadProspect, isLoadingUploadWorker } = useProspectReducer(
     (state) => state,
   );
+
+  const [tableContent, setTableContent] = useState(content);
+  
   const handleSave = (e) => {
     e.preventDefault();
-    const formData = new FormData();
+    const formData = tableContent.slice(1).map((entry) => {
+      return {
+        name: entry[0].value,
+        lastName: entry[1].value,
+        company: entry[2].value,
+        email: entry[3].value,
+        phoneNumber: entry[4].value.toString(),
+      };
+    });
 
     if (selectedOption?.value && selectedFile) {
-      formData.append('id', selectedOption?.value);
-      formData.append('file', selectedFile);
+    //   formData.append('id', selectedOption?.value);
+    //   formData.append('file', selectedFile);
 
       uploadWorkers({
         val: formData,
         setFile: () => setSelectedFile(null),
         options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),
-        previewModal: () => setPreviewModal(true),
+        previewModal: () => setPreviewModal(false),
       });
     }
 
     if (selectedFile) {
       // formData.append('id', selectedOption?.value);
-      formData.append('file', selectedFile);
+    //   formData.append('file', selectedFile);
 
       uploadProspect({
         val: formData,
         setFile: () => setSelectedFile(null),
         // options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),
-        previewModal: () => setPreviewModal(true),
+        previewModal: () => setPreviewModal(false),
       });
     }
   };
@@ -74,6 +87,8 @@ const ExcelPreview = ({
         content={content}
         setErrorCount={setErrorCount}
         setSuccessCount={setSuccessCount}
+        tableContent={tableContent}
+        setTableContent={setTableContent}
       />
     </div>
   );
@@ -88,9 +103,14 @@ const ExcelPreview = ({
       >
         Cancel
       </button>
-      <button type="button" className="btn btn-primary" disabled={errorCount !== 0} onClick={handleSave}>
-Submit
-</button>
+      <button
+        type="button"
+        className="btn btn-primary"
+        disabled={errorCount !== 0}
+        onClick={handleSave}
+      >
+        Submit
+      </button>
       {/* <button
         type="submit"
         className="save btn-common green-btn"

@@ -2,11 +2,10 @@ import { useState, useEffect } from "react";
 import Spreadsheet from "react-spreadsheet";
 import { formatXlsxContent } from "../utils/utils";
 
-const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount }) => {
+const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount,tableContent, setTableContent }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
-  const [tableContent, setTableContent] = useState(content);
   const [pageMode, setPageMode] = useState("view");
   const [selectedCell, setSelectedCell] = useState(null);
   const [isDeleted, setIsDeleted] = useState(false);

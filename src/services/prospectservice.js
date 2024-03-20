@@ -6,9 +6,9 @@ const getProspectValidate = ({ params }) =>
 const editProspect = (id, data) => Gateway.patch(`/prospect/${id}`, data);
 const deleteProspect = (id) => Gateway.delete(`/prospect/${id}`);
 const uploadProspect = (data) =>
-Gateway.post('/prospect/upload', data, {
-  headers: { 'Content-Type': 'Multipart/formdata' },
-});
+  Gateway.post('/prospect/upload', data, {
+    headers: { 'Content-Type': 'application/json' },
+  });
 export default {
   prospectValidate,
   getProspectValidate,

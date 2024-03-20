@@ -29,6 +29,7 @@ const Prospects = () => {
     editData: null,
     selectedIdForDelete: null,
   });
+  
   const getProspects = useProspectReducer((state) => state.getProspects);
   const isLoading = useProspectReducer((state) => state.isLoading);
   const createProspect = useProspectReducer((state) => state.createProspect);
@@ -54,6 +55,11 @@ const Prospects = () => {
     { value: 'inactive', label: 'Blocked' },
     { value: 'active', label: 'Active' },
   ];
+
+  const importCallback = () => {
+    getProspects({ params });
+    setShowImportModal(null);
+  };
 
   const cols = [
     {
@@ -202,6 +208,7 @@ const Prospects = () => {
       <ImportModal
         showModal={showImportModal}
         closeModal={() => setShowImportModal(null)}
+        importCallback={importCallback}
       />
       <div className="page-body">
         <div className="prospect employee">

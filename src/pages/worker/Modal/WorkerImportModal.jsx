@@ -173,6 +173,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
           selectedOption={selectedOption}
           setSelectedFile={setSelectedFile}
           setSelectedOption={setSelectedOption}
+          importCallback={importCallback}
         />
       )}
       <CustomModal
