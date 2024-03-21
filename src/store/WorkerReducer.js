@@ -94,10 +94,17 @@ const useWorkerReducer = create((set) => ({
       set({ errorMessage: error.message, isLoadingExcel: false });
     }
   },
-  uploadWorkers: async ({ val, setFile, options, getCall, previewModal }) => {
+  uploadWorkers: async ({
+    val: workers,
+    id,
+    setFile,
+    options,
+    getCall,
+    previewModal,
+  }) => {
     try {
       set({ isLoadingUpload: true });
-      const { data } = await Workerservice.uploadWorker(val);
+      const { data } = await Workerservice.uploadWorker({ id, workers });
       set({
         Workers: data,
         isLoadingUpload: false,

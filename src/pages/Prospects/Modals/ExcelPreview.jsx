@@ -32,6 +32,7 @@ const ExcelPreview = ({
     const formData = tableContent.slice(1).map((entry) => {
       return {
         name: entry[0].value,
+        firstName: entry[0].value,
         lastName: entry[1].value,
         company: entry[2].value,
         email: entry[3].value,
@@ -45,6 +46,7 @@ const ExcelPreview = ({
 
       uploadWorkers({
         val: formData,
+        id: selectedOption.id,
         setFile: () => setSelectedFile(null),
         options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),

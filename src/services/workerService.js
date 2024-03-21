@@ -6,7 +6,7 @@ const editWorker = (id, data) => Gateway.patch(`worker/${id}`, data);
 const deleteWorker = (id) => Gateway.delete(`worker/${id}`);
 const uploadWorker = (data) =>
   Gateway.post('/worker/upload', data, {
-    headers: { 'Content-Type': 'Multipart/formdata' },
+    headers: { 'Content-Type': 'application/json' },
   });
 
 export default {
