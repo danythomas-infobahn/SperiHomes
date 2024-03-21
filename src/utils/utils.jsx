@@ -176,6 +176,7 @@ export const formatXlsxContent = ({
         readOnly: true,
         className: 'text-danger',
       };
+    }
     });
     if (!undefinedRow) successCount = formattedContent.length - 1 - errorCount;
     // row which have remarks
