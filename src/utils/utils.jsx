@@ -156,21 +156,11 @@ export const formatXlsxContent = ({
       ) {
         arr.push('Duplicate Phone No.');
       }
-      const phoneRegex = /^\+[1-9]\d{1,14}$/;
+      const phoneRegex = /^\d{4,13}$/;
       if ((key === 'Phone No.' || key === 'Phone Number') && value) {
         // Check if the value matches the pattern for a valid phone number
         if (!phoneRegex.test(value)) {
-          arr.push('Invalid Phone No. Format,\n please include country code');
-        } else {
-          // Extract the country code from the phone number
-          const countryCode = value.substring(0, 3); // Assuming the country code is the first three characters
-
-          // Check if the country code is valid (you can adjust the condition based on your requirements)
-          if (countryCode !== '+91') {
-            // Adjust the country code as per your requirement
-            arr.push('Invalid Country Code');
-          }
-        }
+          arr.push("Invalid  Phone No.");
       }
       if (!undefinedRow) {
         validationArr[header.length] = {
