@@ -310,6 +310,10 @@ input[type=number] {
 
 // dark mode 
 .dark-theme.dark-theme{
+    .react-select__menu{
+        background-color: #061C21;
+        color: #87ADB1;
+    }
     label.select-label {
         background: #061C21;
         color: #ffffff !important;
@@ -370,14 +374,20 @@ input[type=number] {
 
     .react-select-container {
         background-color: transparent;
-        .react-select__input-container{
-            color: #87ADB1;
+        .react-select__input-container,
+        .react-select__placeholder{
+            color: #ffffff !important;
             *{
-                color: #87ADB1; 
+                color: #ffffff; 
             }
         }
         .react-select__single-value{
-            color: #87ADB1; 
+            color: #ffffff; 
+        }
+        .react-select__option--is-focused,
+        .react-select__option--is-selected{
+            background-color: #041114;
+            color: #ffffff; 
         }
         .react-select {
             &__control {

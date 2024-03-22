@@ -95,15 +95,16 @@ const EditProfile = () => {
                     onChange={handleFileChange}
                   />
                 </div>
-
                 {(profileData?.image || image) && (
-                  <button
-                    type="button"
-                    onClick={handleRemoveImage}
-                    className="btn-danger"
-                  >
-                    Remove Image
-                  </button>
+                  <div className="d-flex w-100">
+                    <button
+                      type="button"
+                      onClick={handleRemoveImage}
+                      className="btn btn-sm btn-secondary mx-auto btn-removeImg"
+                    >
+                      Remove Image
+                    </button>
+                  </div>
                 )}
               </div>
               <div className="profile-details col-md-10">
