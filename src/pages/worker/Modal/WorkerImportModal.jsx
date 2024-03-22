@@ -74,6 +74,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                   value={selectedOption}
                   onChange={handleSelectChange}
                   placeholder="Select an option"
+                  menuIsOpen
                 />
                 <label htmlFor="floatingName">
                   Category<span className="text-danger">*</span>

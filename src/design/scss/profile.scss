@@ -295,6 +295,10 @@
         .profile-inner{
             background-color: $primaryDarkBg;
             border-color: $borderColor;
+            .form-floating.form-floating > label{
+                background-color: #041214;
+                color: #ffffff !important;
+            }
             .text-sec{
                 color: $white;
             }
