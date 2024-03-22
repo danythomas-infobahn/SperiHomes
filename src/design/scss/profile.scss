@@ -56,18 +56,15 @@
         }
         .profile-img{
             width: 173px;
-            height: 173px;
             border: 8px solid #25666C4A;
             border-radius: 100px;
             @media($sm-1281){
                 width: 100px;
-                height: 100px;
                 
             }
             @media($sm-991){
                 width: 100px;
                 margin-bottom: 20px;
-                height: 100px;
             }
             img{
                 object-fit: cover;
@@ -174,12 +171,16 @@
 .profile-img{
     position: relative;
     width: 200px; /* Set width as needed */
-    height: 200px; /* Set height as needed */
+    max-width: 100%;
+    aspect-ratio: 1;
     overflow: hidden;
     border-radius: 50%; /* Make it circular */
   }
   
-
+.btn-removeImg{
+    font-size: 12px;
+    margin-top: 10px;
+}
   .camera-icon {
     position: absolute;
     top: 50%;
