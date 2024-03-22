@@ -35,7 +35,6 @@ const EditProfile = () => {
   const handleRemoveImage = () => {
     setImage(null); // Set image to null
     setShowDummyImage(true); // Show dummy image
-    document.getElementById('file-input').value = ''; // Reset the file input
   };
 
   const handleImageLoad = () => {
@@ -51,8 +50,8 @@ const EditProfile = () => {
 
     if (image) {
       formDataToSend.append('image', image);
-    } else {
-      formDataToSend.append('image', null); // Set image to empty string
+    } else if (showDummyImage) {
+      formDataToSend.append('image', ''); // Set image to empty string
     }
 
     patchUserProfile({ value: formDataToSend, cb: actionCallback });
