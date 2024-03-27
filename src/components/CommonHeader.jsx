@@ -1,10 +1,10 @@
 /* eslint-disable react/prop-types */
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import moment from 'moment';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import CustomSelect from '../components/CustomSelect';
 import { Collapse } from 'react-bootstrap';
+import CustomSelect from './CustomSelect';
 // import CustomDateRange from './CustomDateRange';
 import drop from '../assets/images/drop-dwn.svg';
 import search from '../assets/images/search-normal.svg';
@@ -34,14 +34,14 @@ const defaultFilterStructure = [
     fieldName: 'Status',
     BE_keyName: 'status',
     Options: [
-      { value: 'M', label: 'Active' },
-      { value: 'N', label: 'Blocked' },
+      { value: 'active', label: 'Active' },
+      { value: 'inactive', label: 'Blocked' },
     ],
   },
   {
     fieldName: 'Joined On',
     fieldType: 'date',
-    BE_keyName: 'joinedAt',
+    BE_keyName: 'createdAt',
   },
 ];
 
@@ -60,6 +60,7 @@ function CommonHeader({
   setSearch,
   filterOptions = defaultFilterStructure,
   filterValue,
+  applyFilter,
   pageFrom,
   isAddEnabled = true,
   bredcrumpTitle,
@@ -283,7 +284,8 @@ function CommonHeader({
                               handleClick={(date) =>
                                 setFilterCondition((prev) => ({
                                   ...prev,
-                                  [BE_keyName]: date,
+                                  [BE_keyName]:
+                                    moment(date).format('DD/MM/YYYY'),
                                 }))
                               }
                             />
@@ -295,7 +297,7 @@ function CommonHeader({
                   ),
                 )}
 
-                <div className="col-xl  col-lg-6 my-1">
+                {/* <div className="col-xl  col-lg-6 my-1">
                   <div className="form-floating">
                     <input
                       type="text"
@@ -305,12 +307,18 @@ function CommonHeader({
                     />
                     <label htmlFor="floatingInput">Joining Date</label>
                   </div>
-                </div>
+                </div> */}
 
                 <div className="col-xl-auto col-lg-12  my-1">
                   <div className="inp-wrp">
-                    <button className="btn btn-primary">Apply Filter</button>
-                    <button className="btn btn-outline-danger">
+                    <button
+                      className="btn btn-primary"
+                      type="button"
+                      onClick={() => applyFilter(filterCondition)}
+                    >
+                      Apply Filter
+                    </button>
+                    <button className="btn btn-outline-danger" type="button">
                       <img src={closeIconRed} alt="close" />
                     </button>
                   </div>
@@ -339,6 +347,7 @@ CommonHeader.propTypes = {
   setSearch: PropTypes.isRequired,
   filterOptions: PropTypes.isRequired,
   filterValue: PropTypes.isRequired,
+  applyFilter: PropTypes.isRequired,
   pageFrom: PropTypes.isRequired,
   isAddEnabled: PropTypes.isRequired,
   dates: PropTypes.isRequired,

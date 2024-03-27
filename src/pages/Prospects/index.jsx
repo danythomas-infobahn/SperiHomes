@@ -23,6 +23,7 @@ const Prospects = () => {
     searchTerm: '',
     sortBy: 'createdAt',
     sortOrder: 'asc',
+    filter: null,
   });
   const [State, setState] = useState({
     showAddModal: false,
@@ -207,7 +208,10 @@ const Prospects = () => {
         <div className="prospect employee">
           <div className="container-fluid">
             <CommonHeader
-              // showFilter
+              showFilter
+              applyFilter={(conditions) =>
+                setParams({ ...params, filter: conditions })
+              }
               tableTitle="Prospect List"
               isAddEnabled
               addModalLabel="Add Prospect"
