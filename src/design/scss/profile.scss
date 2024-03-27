@@ -56,18 +56,15 @@
         }
         .profile-img{
             width: 173px;
-            height: 173px;
             border: 8px solid #25666C4A;
             border-radius: 100px;
             @media($sm-1281){
                 width: 100px;
-                height: 100px;
                 
             }
             @media($sm-991){
                 width: 100px;
                 margin-bottom: 20px;
-                height: 100px;
             }
             img{
                 object-fit: cover;
@@ -174,12 +171,16 @@
 .profile-img{
     position: relative;
     width: 200px; /* Set width as needed */
-    height: 200px; /* Set height as needed */
+    max-width: 100%;
+    aspect-ratio: 1;
     overflow: hidden;
     border-radius: 50%; /* Make it circular */
   }
   
-
+.btn-removeImg{
+    font-size: 12px;
+    margin-top: 10px;
+}
   .camera-icon {
     position: absolute;
     top: 50%;
@@ -272,6 +273,54 @@
                     margin-bottom: 10px;
                 }
               
+            }
+        }
+    }
+  }
+
+  .dark-theme{
+    .change-password{
+        .form-floating{
+            label{
+                color: #ffffff !important;
+                background-color: #041214 !important;
+            }
+            
+        }
+      }
+    .profile-sec{
+        background-color: $dark;
+         .top-head {
+            color: $white;
+        }
+        .profile-inner{
+            background-color: $primaryDarkBg;
+            border-color: $borderColor;
+            .form-floating.form-floating > label{
+                background-color: #041214;
+                color: #ffffff !important;
+            }
+            .text-sec{
+                color: $white;
+            }
+            .details{
+                color: $borderColor;
+            }
+            .two-btn button.close{
+                background-color: $cancelBtn;
+                border-color: $cancelBtn;
+                color: $canceTxt;
+            }
+            button.save.btn-common.green-btn{
+                background-color: $colorPrimary;
+                border-color: $colorPrimary;
+            }
+            .edit-btn{
+                background-color: $cancelBtn;
+                border-color: $cancelBtn;
+            }
+            .top-img .imag-sec .icon{
+                color: $borderColor;
             }
         }
     }

@@ -168,6 +168,7 @@ const RenderModalBody = ({
                               }
                               placeholder={`Select ${label}`}
                               classNamePrefix="react-select"
+                              className="react-seelct w-100"
                               onChange={({ value }) =>
                                 handleChange({
                                   value,

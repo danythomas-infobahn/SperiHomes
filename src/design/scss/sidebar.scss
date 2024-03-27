@@ -23,8 +23,12 @@
         align-items: center;
        padding: 20px;
        .logo{
-        img{
-            max-width: 100%;
+        img,
+        svg{
+            
+        }
+        svg{
+            color: #1A1718;
         }
         @media ($sm-1281){
             max-width: 120px;
@@ -35,6 +39,10 @@
          padding: 10px;
         }
         .dt-logo{
+            svg{
+                width: 140px;
+                max-width: 100%;
+            }
             @media ($sm-991){
                 display: none;
             }
@@ -50,11 +58,17 @@
         @media($sm-1199){
             padding-top: 30px;
         }
-        .submenu{
+        .subMenu{
             font-size: 14px;
             padding-top: 10px;
             padding-bottom: 10px;
+            .drp-icon{
+                @media($sm-991){
+                    display: none !important;
+                }
+            }
             .drp-ico{
+                
                 svg{
                     width: 1em;
                     height: 1em;
@@ -109,6 +123,10 @@
             .menu-link{
                 padding-left: 20px;
                 padding-right: 20px;
+                @media ($sm-1281){
+                    padding-left: 12px;
+                    padding-right: 12px;
+                }
                 @media ($sm-991){
                     padding-left: 15px;
                     padding-right: 15px;
@@ -131,6 +149,7 @@
                 }
                 @media ($sm-1441){
                     font-size: 13px;
+                    padding: 12px 14px;
                 }
                 @media ($sm-1281){
                     font-size: 12px;
@@ -293,6 +312,29 @@
         }
         &.side-open{
             
+        }
+    }
+}
+
+// dark theme
+.dark-theme{
+    
+    .sidebar{
+        background-color: #041114;
+        .logoWrp .logo svg{
+            color: #ffffff;
+        }
+        .menuWrp{
+            .menu{
+                .link{
+                    color: #ffffff;
+                    .ico{
+                        img{
+                            filter: brightness(0) invert(1);
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -1,12 +1,11 @@
-import { useState,useEffect } from 'react';
-import Spreadsheet from 'react-spreadsheet';
-import { formatXlsxContent } from '../utils/utils';
+import { useState, useEffect } from "react";
+import Spreadsheet from "react-spreadsheet";
+import { formatXlsxContent } from "../utils/utils";
 
-const CommonExcelTable = ({ content = [] }) => {
+const CommonExcelTable = ({ content = [], setErrorCount, setSuccessCount,tableContent, setTableContent }) => {
   const [incrementCol, setIncrementCol] = useState(0);
   const [incrementRow, setIncrementRow] = useState(0);
   const [selectedRow, setSelectedRow] = useState(null);
-  const [tableContent, setTableContent] = useState(content);
   const [pageMode, setPageMode] = useState("view");
   const [selectedCell, setSelectedCell] = useState(null);
   const [isDeleted, setIsDeleted] = useState(false);
@@ -16,19 +15,23 @@ const CommonExcelTable = ({ content = [] }) => {
     setTableContent(
       formatXlsxContent({
         excelInput: tableContent,
-        onEdit: true,
-        deleteHandler: deleteHandler,
+        onEdit: false,
+        deleteHandler,
+        setErrorCount,
+        setSuccessCount,
       })
     );
   }, []);
 
   useEffect(() => {
-    if(isLoaded)
+    if (isLoaded)
       setTableContent(
         formatXlsxContent({
           excelInput: tableContent,
-          onEdit: true,
-          deleteHandler: deleteHandler,
+          onEdit: false,
+          deleteHandler,
+          setErrorCount,
+          setSuccessCount,
         })
       );
     setIsLoaded(false);
@@ -37,11 +40,11 @@ const CommonExcelTable = ({ content = [] }) => {
 
   const columnLabels = Array.from(
     { length: content?.[0]?.length + incrementCol },
-    (_, index) => String.fromCharCode(97 + index).toUpperCase(),
+    (_, index) => String.fromCharCode(97 + index).toUpperCase()
   );
   const rowLabels = Array.from(
     { length: tableContent?.length + incrementRow },
-    (_, index) => (!index ? 'No.' : index),
+    (_, index) => (!index ? "No." : index)
   );
 
   // const data = [
@@ -70,13 +73,20 @@ const CommonExcelTable = ({ content = [] }) => {
   // };
 
   const deleteHandler = (row) => {
-    console.log(
-      "data",
-      tableContent.filter((v, i) => i !== row),
-      row
-    );
     setTableContent(tableContent.filter((v, i) => i !== row));
     setIsLoaded(true);
+  };
+
+  const arraysAreEqual = (arr1, arr2) => {
+    if (arr1.length !== arr2.length) {
+      return false;
+    }
+    for (let i = 0; i < arr1.length; i++) {
+      if (JSON.stringify(arr1[i]) !== JSON.stringify(arr2[i])) {
+        return false;
+      }
+    }
+    return true;
   };
 
   return (
@@ -100,23 +110,27 @@ const CommonExcelTable = ({ content = [] }) => {
         columnLabels={columnLabels}
         rowLabels={rowLabels}
         // onSelect={handleSelect}
-        onModeChange={(mode) => setPageMode(mode)}
+        // onModeChange={(mode) => setPageMode(mode)}
         onChange={(data) => {
-          console.log(data);
-          // setTableContent(
-          //   formatXlsxContent({
-          //     excelInput: data,
-          //     onEdit: true,
-          //     deleteHandler: deleteHandler,
-          //   })
-          // );
+          const formattedData = formatXlsxContent({
+            excelInput: data,
+            onEdit: true,
+            deleteHandler,
+            setErrorCount,
+            setSuccessCount,
+          });
+      
+          // Compare tableContent and formattedData before updating the state
+          if (!arraysAreEqual(tableContent, formattedData)) {
+            setTableContent(formattedData);
+          }
         }}
         onActivate={(cell) => setSelectedCell(cell)}
         onEvaluatedDataChange={(data) => console.log(data)}
-        onBlur={() => {
-          setSelectedCell(null);
-          setPageMode("view");
-        }}
+        // onBlur={() => {
+        //   setSelectedCell(null);
+        //   setPageMode("view");
+        // }}
         // selected={}
       />
     </>

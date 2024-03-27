@@ -48,6 +48,11 @@
         }
         .logo{
             max-width: 165px;
+            svg{
+                width: 100%;
+                color:#ffffff;
+                filter: brightness(0) invert(1);
+            }
             @media($sm-1679){
                 max-width: 150px;
             }
@@ -90,10 +95,13 @@
         position: relative;
         min-height: 70vh;
         display: flex;
-        flex-direction: column;
-
+        flex-direction: column; 
+        
         @media($sm-1679){
             max-width: 520px;
+            p{
+                font-size: 13px;
+            }
         }
         @media($sm-1481){
             max-width: 480px;
@@ -134,6 +142,10 @@
             padding-bottom: 60px;
         
                 max-width: 165px;
+                svg{
+                    width: 100%;
+                    color: #1a1718;
+                }
                 @media($sm-1679){
                     max-width: 150px;
                 }
@@ -319,4 +331,53 @@
     right: 0;
     top: -30px;
    
+}
+
+// dark mode
+.dark-theme{
+    .branding-wrp{
+        .logo svg{
+            filter: none !important;
+        }
+    }
+    .login-wrp{
+        background: #26696E url(/src/assets/images/bg-dark.jpg) no-repeat center / cover;
+        .signup-wrp{
+            background-color: #043B3E;
+            p{
+                color: #ffffff;
+            }
+            &:after{
+                background-color: #043B3E;
+            }
+            .logo svg{
+                color: #ffffff;
+               
+            }
+        }
+        .form-title,
+        .inp-wrp .btn-login.btn-outline{
+            color: #ffffff;      
+        } 
+
+        .inp-wrp{
+            .eye-icon{
+                opacity: 0.3;
+            }
+            .form-control{
+                background-color: #042124;
+                border: 1px solid #042124;
+                &::placeholder{
+                    color: #919191;
+                    opacity: 0.6;
+                }
+                color: #ffffff !important;
+            }
+            .btn-login.btn-outline{
+                border: 1px solid #094246 !important;
+                background-color: #094246 !important;
+            }
+        } 
+    }
+    
 }

@@ -384,6 +384,7 @@ line-height: 22px;
 
     @media($sm-1679){
         padding: 5px 14px 4px 20px;
+        font-size: 12px;
     }
     @media($sm-1281){
         padding: 4px 24px;
@@ -401,6 +402,9 @@ line-height: 22px;
         .txt{
             white-space: nowrap;
             padding-right: 12px;
+            @media ($sm-767){
+                font-size: 12px;
+            }
         }
         .form-control{
             padding: 5px 10px;
@@ -423,6 +427,7 @@ line-height: 22px;
         @media ($sm-767){
             padding-top: 10px;
             padding-bottom: 10px;
+            font-size: 11px;
         }
     }
     .pagination{
@@ -545,3 +550,100 @@ border: 1px solid #DBE7E8;
 span.sort:hover {
     cursor: pointer;
 }
+
+// dark theme
+.dark-theme{
+    .page-body{
+     background-color: #000000;
+    }
+    .prospect .top-sec .search-group .input-group{
+        border-color: $borderColor;
+    }
+    .prospect .top-sec .search-group input, .prospect .top-sec .search-group input::-webkit-input-placeholder{
+        background-color: transparent;
+        color:$darkTxt;
+    }
+    .btn-common{
+        border-color: $borderColor;
+        color: $borderColor;
+        background-color: transparent;
+       background: none;
+       .icon{
+        margin-right: 10px;
+        margin-left: 0px;
+        display: flex;
+        &.lft{
+            margin-left: 10px;
+            margin-right: 0px;
+        }
+       }
+    }
+    .import{
+        .btn-common{
+            background: $transBorderColor;
+            color: $borderColor;
+        }
+    }
+    .xport{
+        .btn-common{
+            background: $transBorderColor;
+            color: $borderColor;
+        }
+    }
+    .prospect .top-sec .right-sec .create-btn .btn-common{
+        background-color: $borderColor;
+        color: $white;
+    }
+    .table tr:nth-child(even) th,td{
+        background-color: $tableOdd;
+        color: $white;
+    }
+    .table tr:nth-child(odd)td{
+        background-color: $dark;
+        color: $white;
+    }
+    .table>thead th{
+        background-color: $tableOdd !important;
+        color: $white;
+    }
+    .pagination-iiner{
+        background-color: $tablePagination;
+    }
+    .pagination-iiner .pagination li a{
+        background-color: transparent;
+        color: $white;
+        border-color: $tablePaginateBorder;
+    }
+    .pagination-iiner .pagination li.active a{
+        background-color: $colorPrimary;
+    }
+    .table td .actions span{
+        &.view{
+            color: $borderColor;
+        }
+        &.edit{
+            color: $borderColor;
+        }
+    }
+    .prospect .top-sec .heading{
+        color: $white;
+    }
+    .pagination-iiner{
+        .rows-select,
+       .result-txt{
+           color: #FFFFFF;
+       }
+
+
+       .rows-select .form-control{
+        border-color: #1A3D41;
+        color: #FFFFFF;
+        background-image: url(../../assets/images/arrow-down-icon-white.svg)
+       }
+
+       .pagination li .page-link img{
+        filter: brightness(0) invert(1);
+       }
+   }
+ }
+ 
