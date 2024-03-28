@@ -84,6 +84,11 @@ function CommonHeader({
   const [filterCondition, setFilterCondition] = useState({});
   const [loaderState, setLoaderState] = useState('');
 
+  const resetFilter = () => {
+    setFilterCondition({});
+    setOpenFilter(false);
+  };
+
   const renderBreadCrumpTitile = (title) => (
     <>
       <div
@@ -345,7 +350,11 @@ function CommonHeader({
                     >
                       Apply Filter
                     </button>
-                    <button className="btn btn-outline-danger" type="button">
+                    <button
+                      className="btn btn-outline-danger"
+                      type="button"
+                      onClick={resetFilter}
+                    >
                       <img src={closeIconRed} alt="close" />
                     </button>
                   </div>

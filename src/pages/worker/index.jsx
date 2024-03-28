@@ -86,6 +86,17 @@ const Worker = () => {
     deleteWorker({ id: selectedForDelete?._id, cb: actionCallback });
   };
 
+  const uniqueCategoryOptions = Workers
+    ? Workers?.filter(
+        (worker, index, self) =>
+          index ===
+          self?.findIndex((w) => w?.workerTypeName === worker?.workerTypeName),
+      )?.map((e) => ({
+        value: e?.workerTypeId,
+        label: e?.workerTypeName,
+      }))
+    : [];
+
   const workersFilterOptions = [
     {
       fieldName: 'Name',
@@ -102,11 +113,7 @@ const Worker = () => {
       fieldName: 'Category',
       BE_keyName: 'workerTypeName',
       placeholder: 'category',
-      Options:
-        Workers?.map((e) => ({
-          value: e?.workerTypeId,
-          label: e?.workerTypeName,
-        })) || [],
+      Options: uniqueCategoryOptions,
     },
     { fieldName: 'Created At', fieldType: 'date', BE_keyName: 'createdAt' },
   ];
