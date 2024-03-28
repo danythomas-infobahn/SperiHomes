@@ -254,7 +254,13 @@ function CommonHeader({
             <div className="filters-inputs-wrp">
               <div className="row w-100">
                 {filterOptions.map(
-                  ({ fieldName, Options, BE_keyName, fieldType }) => (
+                  ({
+                    fieldName,
+                    Options,
+                    BE_keyName,
+                    fieldType,
+                    placeholder,
+                  }) => (
                     <React.Fragment key={fieldName}>
                       {!fieldType && (
                         <div className="col-xl  col-lg-6 my-1" key={fieldName}>
@@ -270,7 +276,7 @@ function CommonHeader({
                                   [BE_keyName]: value,
                                 }));
                               }}
-                              placeholder="Inprogess"
+                              placeholder={placeholder}
                             />
                             <label htmlFor="floatingInput">{fieldName}</label>
                           </div>
@@ -290,6 +296,27 @@ function CommonHeader({
                               }
                             />
                             {/* <label htmlFor="floatingInput">Joining Date</label> */}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* for search  */}
+                      {fieldType === 'search' && (
+                        <div className="col-xl  col-lg-6 my-1">
+                          <div className="form-floating">
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={filterCondition[BE_keyName] || ''}
+                              onChange={({ target: { value } }) => {
+                                setFilterCondition((prev) => ({
+                                  ...prev,
+                                  [BE_keyName]: value.trimStart(),
+                                }));
+                              }}
+                              placeholder="search"
+                            />
+                            <label htmlFor="floatingInput">{fieldName}</label>
                           </div>
                         </div>
                       )}

@@ -33,7 +33,9 @@ const Worker = () => {
     searchTerm: '',
     sortBy: 'createdAt',
     sortOrder: -1,
+    filter: null,
   });
+
   const [State, setState] = useState({
     showAddModal: false,
     editData: null,
@@ -44,6 +46,7 @@ const Worker = () => {
 
   const { showAddModal, editData, selectedForDelete } = State;
 
+  console.log('Workers', Workers);
   useEffect(() => {
     getWorkers({ params });
     getWorkerType({});
@@ -82,6 +85,33 @@ const Worker = () => {
   const confirmDelete = () => {
     deleteWorker({ id: selectedForDelete?._id, cb: actionCallback });
   };
+
+  const workersFilterOptions = [
+    {
+      fieldName: 'Name',
+      BE_keyName: 'firstName',
+      fieldType: 'search',
+      placeholder: 'name',
+      // Options:
+      //   Workers?.map((e) => ({
+      //     value: e?._id,
+      //     label: `${e?.firstName} ${e?.lastName}`,
+      //   })) || [],
+    },
+    {
+      fieldName: 'Category',
+      BE_keyName: 'workerTypeName',
+      placeholder: 'category',
+      Options:
+        Workers?.map((e) => ({
+          value: e?.workerTypeId,
+          label: e?.workerTypeName,
+        })) || [],
+    },
+    { fieldName: 'Created At', fieldType: 'date', BE_keyName: 'createdAt' },
+  ];
+
+  console.log(workersFilterOptions);
 
   const columnConfig = [
     ...cols,
@@ -122,9 +152,17 @@ const Worker = () => {
           <div className="container-fluid">
             <CommonHeader
               tableTitle="Worker List"
+              setSearch={(e) =>
+                setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
+              }
+              filterOptions={workersFilterOptions}
+              showFilter
+              applyFilter={(conditions) =>
+                setParams({ ...params, filter: conditions })
+              }
               isAddEnabled
               addModalLabel="Add Worker"
-              setSearch={(e) => setParams({ ...params, searchTerm: e })}
+              // setSearch={(e) => setParams({ ...params, searchTerm: e })}
               onAddModalClick={() => setState({ ...State, showAddModal: true })}
               exportTitle="Export"
               exportLoader={isLoadingExcel}
