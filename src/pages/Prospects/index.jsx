@@ -30,7 +30,7 @@ const Prospects = () => {
     editData: null,
     selectedIdForDelete: null,
   });
-  
+
   const getProspects = useProspectReducer((state) => state.getProspects);
   const isLoading = useProspectReducer((state) => state.isLoading);
   const createProspect = useProspectReducer((state) => state.createProspect);
@@ -196,6 +196,24 @@ const Prospects = () => {
       },
     });
   };
+  const prospectFilterOptions = [
+    {
+      fieldName: 'Name',
+      BE_keyName: 'name',
+      fieldType: 'search',
+      placeholder: 'name',
+    },
+    {
+      fieldName: 'Status',
+      BE_keyName: 'status',
+      Options: statusChangeOptions,
+    },
+    {
+      fieldName: 'Created At',
+      fieldType: 'date',
+      BE_keyName: 'createdAt',
+    },
+  ];
 
   return (
     <>
@@ -216,6 +234,7 @@ const Prospects = () => {
           <div className="container-fluid">
             <CommonHeader
               showFilter
+              filterOptions={prospectFilterOptions}
               applyFilter={(conditions) =>
                 setParams({ ...params, filter: conditions })
               }

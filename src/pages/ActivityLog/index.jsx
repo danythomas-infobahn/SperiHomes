@@ -18,14 +18,14 @@ const ActivityLog = () => {
     getActivityXlx,
     isLoadingExcel,
   } = useActivityReducer((state) => state);
- 
 
   const [params, setParams] = useState({
     page: 1,
     limit: 10,
     searchTerm: '',
-    sortBy:'createdAt',
+    sortBy: 'createdAt',
     sortOrder: -1,
+    filter: null,
   });
 
   useEffect(() => {
@@ -84,16 +84,21 @@ const ActivityLog = () => {
     },
   ];
 
-  // const sortByOptions = [
-  //   {
-  //     value: 'createdAt',
-  //     label: 'Created At',
-  //   },
-  //   {
-  //     value: 'name',
-  //     label: 'Name',
-  //   },
-  // ];
+  const activityFilterOptions = [
+    {
+      fieldName: 'Name',
+      BE_keyName: 'firstName',
+      fieldType: 'search',
+      placeholder: 'name',
+    },
+    {
+      fieldName: 'Category',
+      BE_keyName: 'category',
+      fieldType: 'search',
+      placeholder: 'category',
+    },
+    { fieldName: 'Created At', fieldType: 'date', BE_keyName: 'createdAt' },
+  ];
 
   return (
     <div className="page-body">
@@ -103,8 +108,12 @@ const ActivityLog = () => {
             tableTitle="Activity List"
             isAddEnabled={false}
             setSearch={(e) => setParams({ ...params, searchTerm: e })}
-            onAddModalClick={() => setState({ ...State, showAddModal: true })}
             exportTitle="Export"
+            showFilter
+            filterOptions={activityFilterOptions}
+            applyFilter={(conditions) =>
+              setParams({ ...params, filter: conditions })
+            }
             exportLoader={isLoadingExcel}
             showExport
             onExportClick={(e) => {

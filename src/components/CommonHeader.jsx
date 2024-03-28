@@ -13,38 +13,6 @@ import create from '../assets/images/create.svg';
 import closeIconRed from '../assets/images/icon-close.svg';
 import CustomDatePicker from './CustomDatePicker';
 
-const defaultFilterStructure = [
-  {
-    fieldName: 'Name',
-    BE_keyName: 'name',
-    Options: [
-      { value: '4498987879787', label: 'name 1' },
-      { value: '2132131231231', label: 'name 2' },
-    ],
-  },
-  {
-    fieldName: 'Designation',
-    BE_keyName: 'designation',
-    Options: [
-      { value: '21412421421424', label: 'designation 1' },
-      { value: 'K', label: 'designation 2' },
-    ],
-  },
-  {
-    fieldName: 'Status',
-    BE_keyName: 'status',
-    Options: [
-      { value: 'active', label: 'Active' },
-      { value: 'inactive', label: 'Blocked' },
-    ],
-  },
-  {
-    fieldName: 'Joined On',
-    fieldType: 'date',
-    BE_keyName: 'createdAt',
-  },
-];
-
 function CommonHeader({
   onFilterChange,
   tableTitle,
@@ -58,7 +26,7 @@ function CommonHeader({
   setSortBy,
   sortByOptions,
   setSearch,
-  filterOptions = defaultFilterStructure,
+  filterOptions,
   filterValue,
   applyFilter,
   pageFrom,

@@ -1,5 +1,7 @@
-import { getInitials } from '../../utils/utils';
+/* eslint-disable react/prop-types */
 import moment from 'moment';
+
+import { getInitials } from '../../utils/utils';
 
 export const RenderName = ({ row }) => {
   return (

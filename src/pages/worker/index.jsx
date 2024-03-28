@@ -101,15 +101,10 @@ const Worker = () => {
       BE_keyName: 'firstName',
       fieldType: 'search',
       placeholder: 'name',
-      // Options:
-      //   Workers?.map((e) => ({
-      //     value: e?._id,
-      //     label: `${e?.firstName} ${e?.lastName}`,
-      //   })) || [],
     },
     {
       fieldName: 'Category',
-      BE_keyName: 'workerTypeName',
+      BE_keyName: 'workerTypeId',
       placeholder: 'category',
       Options: uniqueCategoryOptions,
     },
