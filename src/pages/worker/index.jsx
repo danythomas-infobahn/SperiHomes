@@ -46,7 +46,6 @@ const Worker = () => {
 
   const { showAddModal, editData, selectedForDelete } = State;
 
-  console.log('Workers', Workers);
   useEffect(() => {
     getWorkers({ params });
     getWorkerType({});
@@ -86,14 +85,13 @@ const Worker = () => {
     deleteWorker({ id: selectedForDelete?._id, cb: actionCallback });
   };
 
-  const uniqueCategoryOptions = Workers
-    ? Workers?.filter(
+  const uniqueCategoryOptions = WorkerTypes
+    ? WorkerTypes?.filter(
         (worker, index, self) =>
-          index ===
-          self?.findIndex((w) => w?.workerTypeName === worker?.workerTypeName),
+          index === self?.findIndex((w) => w?.name === worker?.name),
       )?.map((e) => ({
-        value: e?.workerTypeId,
-        label: e?.workerTypeName,
+        value: e?._id,
+        label: e?.name,
       }))
     : [];
 
@@ -117,8 +115,6 @@ const Worker = () => {
     },
     { fieldName: 'Created At', fieldType: 'date', BE_keyName: 'createdAt' },
   ];
-
-  console.log(workersFilterOptions);
 
   const columnConfig = [
     ...cols,
