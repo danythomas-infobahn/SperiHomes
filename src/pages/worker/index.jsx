@@ -100,7 +100,7 @@ const Worker = () => {
     },
     {
       fieldName: 'Category',
-      BE_keyName: 'workerTypeName',
+      BE_keyName: 'workerTypeId',
       placeholder: 'category',
       Options:
         Workers?.map((e) => ({
@@ -110,8 +110,6 @@ const Worker = () => {
     },
     { fieldName: 'Created At', fieldType: 'date', BE_keyName: 'createdAt' },
   ];
-
-  console.log(workersFilterOptions);
 
   const columnConfig = [
     ...cols,
