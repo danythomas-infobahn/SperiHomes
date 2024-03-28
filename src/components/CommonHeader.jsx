@@ -51,10 +51,13 @@ function CommonHeader({
   const [searchValue, setSearchValue] = useState('');
   const [filterCondition, setFilterCondition] = useState({});
   const [loaderState, setLoaderState] = useState('');
+  const [resetDate, setResetDate] = useState(Date.now());
 
   const resetFilter = () => {
     setFilterCondition({});
     setOpenFilter(false);
+    applyFilter({});
+    setResetDate(Date.now());
   };
 
   const renderBreadCrumpTitile = (title) => (
@@ -267,6 +270,7 @@ function CommonHeader({
                                     moment(date).format('DD/MM/YYYY'),
                                 }))
                               }
+                              resetDate={resetDate} // Add this line
                             />
                             {/* <label htmlFor="floatingInput">Joining Date</label> */}
                           </div>
