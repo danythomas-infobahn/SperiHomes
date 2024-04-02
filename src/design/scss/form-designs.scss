@@ -47,7 +47,8 @@
     & >.form-control-plaintext~label,
     & >.form-control:focus~label,
     & >.form-control:not(:placeholder-shown)~label,
-    & >.form-select~label{
+    & >.form-select~label
+    & >.react-datepicker-wrapper~label{
         top: -10px !important;
         transform: scale(.85) translateY(-0.4rem) translateX(0.15rem) !important;
         height: unset !important;
