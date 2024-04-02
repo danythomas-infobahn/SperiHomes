@@ -205,10 +205,16 @@
 .filters-inputs-wrp{
     .form-floating.form-floating{
         margin-bottom: 0;
+        label{
+            &:after{
+                display: none !important;
+            }
+        }
         @media($sm-1199 ){
             margin-bottom: 25px;
         }
-    }  
+    } 
+     
 }
 
 
