@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from 'react';
+import { Spinner } from 'react-bootstrap';
 
-import DelIco from "../assets/images/delete.svg";
-import { Spinner } from "react-bootstrap";
+import DelIco from '../assets/images/delete.svg';
 
 const ActionCell = ({ data, deleteHandler }) => {
   const [loading, setLoading] = useState(false);
-  
+
   const handleRowDelete = () => {
     setLoading(true);
     const timeoutId = setTimeout(() => {
       deleteHandler(data.row);
-    }, 1000); // 1 seconds delay
-    
+    }, 500); // 1 seconds delay
+
     return () => {
       setLoading(false);
       clearTimeout(timeoutId); // Clear the timeout if component re-renders or unmounts before the timeout completes
@@ -21,10 +21,10 @@ const ActionCell = ({ data, deleteHandler }) => {
   return (
     <div
       style={{
-        position: "relative",
+        position: 'relative',
         zIndex: 999,
-        display: "flex",
-        justifyContent: "center",
+        display: 'flex',
+        justifyContent: 'center',
       }}
     >
       {loading ? (

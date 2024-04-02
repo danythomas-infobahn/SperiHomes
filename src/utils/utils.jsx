@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import useAlertReducer from '../store/AlertReducer';
-import DelIco from '../assets/images/delete.svg';
+import ActionCell from './ActionCell';
 
 export const getInitials = (fullName) => {
   const nameParts = fullName?.split(' ');
@@ -127,7 +127,14 @@ export const formatXlsxContent = ({
         key: 'Actions',
         value: undefined,
         DataViewer: (data) => {
-          return <ActionCell data={data} key={`${data.column} ${data.row}`} />;
+          const { column, row } = data;
+          return (
+            <ActionCell
+              data={data}
+              deleteHandler={deleteHandler}
+              key={`${column} ${row}`}
+            />
+          );
         },
         readOnly: true,
         className: 'text-danger',
@@ -160,23 +167,23 @@ export const formatXlsxContent = ({
       if ((key === 'Phone No.' || key === 'Phone Number') && value) {
         // Check if the value matches the pattern for a valid phone number
         if (!phoneRegex.test(value)) {
-          arr.push("Invalid  Phone No.");
-      }
-      if (!undefinedRow) {
+          arr.push('Invalid  Phone No.');
+        }
+        if (!undefinedRow) {
+          validationArr[header.length] = {
+            key: 'Remarks',
+            value: '',
+            readOnly: true,
+            className: 'text-danger',
+          };
+        }
         validationArr[header.length] = {
           key: 'Remarks',
-          value: '',
+          value: arr.join('\n'),
           readOnly: true,
           className: 'text-danger',
         };
       }
-      validationArr[header.length] = {
-        key: 'Remarks',
-        value: arr.join('\n'),
-        readOnly: true,
-        className: 'text-danger',
-      };
-    }
     });
     if (!undefinedRow) successCount = formattedContent.length - 1 - errorCount;
     // row which have remarks
@@ -188,25 +195,6 @@ export const formatXlsxContent = ({
   });
   setSuccessCount(successCount);
   setErrorCount(errorCount);
-  const ActionCell = ({ data }) => {
-    return (
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 999,
-          display: 'flex',
-          justifyContent: 'center',
-        }}
-      >
-        <button
-          type="button"
-          className="excel-row-delete"
-          onClick={() => deleteHandler(data.row)}
-        >
-          <img src={DelIco} alt="del" />
-        </button>
-      </div>
-    );
-  };
+
   return remarksUpdated;
 };
