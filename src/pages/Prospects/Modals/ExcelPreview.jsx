@@ -18,7 +18,7 @@ const ExcelPreview = ({
   setSelectedFile,
   setSelectedOption,
   setPreviewModal,
-  importCallback
+  importCallback,
 }) => {
   const { uploadWorkers, isLoadingUpload } = useWorkerReducer((state) => state);
   const { uploadProspect, isLoadingUploadWorker } = useProspectReducer(
@@ -26,23 +26,43 @@ const ExcelPreview = ({
   );
 
   const [tableContent, setTableContent] = useState(content);
-  
+
   const handleSave = (e) => {
     e.preventDefault();
     const formData = tableContent.slice(1).map((entry) => {
-      return {
-        name: entry[0].value,
-        firstName: entry[0].value,
-        lastName: entry[1].value,
-        company: entry[2].value,
-        email: entry[3].value,
-        phoneNumber: entry[4].value.toString(),
+      const obj = {
+        name: '',
+        firstName: '',
+        lastName: 'N/A',
+        company: '',
+        email: '',
+        phoneNumber: '',
       };
+      entry.map((item) => {
+        const key = item?.key?.toLowerCase();
+        const { value } = item;
+
+        if (key?.includes('name')) {
+          if (!obj.firstName) {
+            obj.name = value;
+            obj.firstName = value;
+          } else {
+            obj.lastName = value;
+          }
+        } else if (key?.includes('phone')) {
+          obj.phoneNumber = value.toString();
+        } else if (key === 'company') {
+          obj.company = value;
+        } else if (key === 'email') {
+          obj.email = value;
+        }
+      });
+      return obj;
     });
 
     if (selectedOption?.value && selectedFile) {
-    //   formData.append('id', selectedOption?.value);
-    //   formData.append('file', selectedFile);
+      //   formData.append('id', selectedOption?.value);
+      //   formData.append('file', selectedFile);
 
       uploadWorkers({
         val: formData,
@@ -56,7 +76,7 @@ const ExcelPreview = ({
 
     if (selectedFile) {
       // formData.append('id', selectedOption?.value);
-    //   formData.append('file', selectedFile);
+      //   formData.append('file', selectedFile);
 
       uploadProspect({
         val: formData,
