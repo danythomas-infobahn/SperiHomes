@@ -164,7 +164,7 @@ line-height: 22px;
        
             position: relative;
             padding: 9px 0px 9px 0px;
-            width: 289px;
+            max-width: 289px;
             border: none;
             @media($sm-1679){
                 padding: 10px 16px;
@@ -601,6 +601,7 @@ span.sort:hover {
     .prospect .top-sec .right-sec .create-btn .btn-common{
         background-color: $borderColor;
         color: $white;
+        white-space: nowrap;
     }
     .table tr:nth-child(even) th,td{
         background-color: $tableOdd;
