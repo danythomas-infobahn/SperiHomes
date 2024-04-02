@@ -33,7 +33,7 @@ const ExcelPreview = ({
       const obj = {
         name: '',
         firstName: '',
-        lastName: 'N/A',
+        lastName: ' ',
         company: '',
         email: '',
         phoneNumber: '',
@@ -80,6 +80,7 @@ const ExcelPreview = ({
 
       uploadProspect({
         val: formData,
+        id: selectedOption.id,
         setFile: () => setSelectedFile(null),
         // options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),

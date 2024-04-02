@@ -109,6 +109,8 @@ const useWorkerReducer = create((set) => ({
         Workers: data,
         isLoadingUpload: false,
       });
+      const { success } = useAlertReducer.getState();
+      success(data && data.message);
       setFile && setFile();
       options && options();
       getCall && getCall();
