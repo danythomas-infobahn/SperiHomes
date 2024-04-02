@@ -1,5 +1,18 @@
 @import "partials/partials";
 
+.filter{
+   .btn-common{
+    position: relative;
+    .hasFilter{
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 5px;
+        background-color: #f00;
+        right: 5px;
+    }
+   } 
+}
 .filters-inputs-wrp{
     display: flex;
     padding: 30px 40px;
@@ -10,6 +23,10 @@
     @media($sm-991){
         padding:30px 10px;
         justify-content: center;
+    }
+    .form-floating.form-floating .form-control, .form-floating.form-floating .form-select{
+        min-height: 40px;
+        height: 40px;
     }
     .filter-inner{
        
@@ -51,3 +68,16 @@
         }
     }
 }
+
+.dark-theme.dark-theme{
+    
+.filters-inputs-wrp{
+    border: 1px solid #24666c;
+    .form-floating.form-floating > label{
+        background-color: #000000;
+        color: #ffffff !important;
+    }
+     
+}
+   
+} 
