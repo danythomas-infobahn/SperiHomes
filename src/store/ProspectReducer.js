@@ -88,7 +88,7 @@ const useProspectReducer = create((set) => ({
       set({ errorMessage: error.message, isExportLoading: false });
     }
   },
-  uploadProspect: async ({ val, setFile, getCall, previewModal }) => {
+  uploadProspect: async ({ val, setFile, getCall, previewModal, id }) => {
     try {
       set({ isLoadingUploadWorker: true });
       const { data } = await prospectservice.uploadProspect(val);
@@ -96,6 +96,8 @@ const useProspectReducer = create((set) => ({
         Workers: data,
         isLoadingUploadWorker: false,
       });
+      const { success } = useAlertReducer.getState();
+      if (!id) success(data && data.message);
       setFile && setFile();
       // options && options();
       getCall && getCall();
