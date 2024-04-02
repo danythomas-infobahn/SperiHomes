@@ -1,16 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import CustomModal from '../../../components/CustomModal';
 import ExcelPreview from './ExcelPreview';
 import * as XLSX from 'xlsx';
 import { downloadSampleXLSX, formatXlsxContent } from '../../../utils/utils';
 // C:\Users\gopik_tb967pj\Desktop\Work\spericorn-homes-fe\src\assets\images\SamplePDF\prospect.xlsx
 
-const ImportModal = ({ showModal, closeModal, importCallback }) => {
-  const [selectedFile, setSelectedFile] = useState(null);
+const ImportModal = ({
+  showModal,
+  closeModal,
+  importCallback,
+  selectedFile,
+  setSelectedFile,
+}) => {
   const [excelContent, setExcelContent] = useState(null);
   const [previewModal, setPreviewModal] = useState(false);
   const [errorCount, setErrorCount] = useState(0);
   const [successCount, setSuccessCount] = useState(0);
+  const [loading, setLoading] = useState(false);
+  console.log('loading', loading);
+
+  useEffect(()=>{if(!previewModal) setLoading(false)},[previewModal])
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -113,17 +122,33 @@ const ImportModal = ({ showModal, closeModal, importCallback }) => {
             type="submit"
             className="save btn-common green-btn"
             disabled={!excelContent}
-            onClick={() => setPreviewModal(true)}
+            onClick={() => {
+              setLoading(true);
+              const timeoutId = setTimeout(() => {
+                setPreviewModal(true);
+              }, 500); // 1 seconds delay
+
+              return () => {
+                setLoading(false);
+                clearTimeout(timeoutId); // Clear the timeout if component re-renders or unmounts before the timeout completes
+              };
+            }}
           >
-            Preview and Submit
-            <div className="ms-1">
+            Preview and Submit{' '}
+            {(loading && (
               <div
-                className="spinner-border spinner-border-ico spinner-border-sm"
-                role="status"
+                className="ms-1"
+                style={{ position: 'absolute', right: '40px' }}
               >
-                <span className="visually-hidden">Loading...</span>
+                <div
+                  className="spinner-border spinner-border-ico spinner-border-sm"
+                  role="status"
+                >
+                  <span className="visually-hidden">Loading...</span>
+                </div>
               </div>
-            </div>
+            )) ||
+              ' '}
           </button>
         </div>
       </div>

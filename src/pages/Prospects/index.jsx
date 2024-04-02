@@ -30,6 +30,7 @@ const Prospects = () => {
     editData: null,
     selectedIdForDelete: null,
   });
+  const [selectedFile, setSelectedFile] = useState(null);
 
   const getProspects = useProspectReducer((state) => state.getProspects);
   const isLoading = useProspectReducer((state) => state.isLoading);
@@ -226,8 +227,13 @@ const Prospects = () => {
       />
       <ImportModal
         showModal={showImportModal}
-        closeModal={() => setShowImportModal(null)}
+        closeModal={() => {
+          setShowImportModal(null);
+          setSelectedFile(null);
+        }}
         importCallback={importCallback}
+        setSelectedFile={setSelectedFile}
+        selectedFile={selectedFile}
       />
       <div className="page-body">
         <div className="prospect employee">
