@@ -127,7 +127,9 @@ function CommonHeader({
                   </span>
                   <span>Filter</span>
 
-                  <span className="hasFilter" />
+                  {Object?.keys(filterCondition)?.length > 0 && (
+                    <span className="hasFilter" />
+                  )}
                 </button>
               </div>
             )}
