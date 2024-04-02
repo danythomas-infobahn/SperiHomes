@@ -177,18 +177,18 @@ export const formatXlsxContent = ({
             className: 'text-danger',
           };
         }
-        validationArr[header.length] = {
-          key: 'Remarks',
-          value: arr.join('\n'),
-          readOnly: true,
-          className: 'text-danger',
-        };
       }
+      validationArr[header.length] = {
+        key: 'Remarks',
+        value: arr.join('\n'),
+        readOnly: true,
+        className: 'text-danger',
+      };
     });
     if (!undefinedRow) successCount = formattedContent.length - 1 - errorCount;
     // row which have remarks
     if (arr.length > 0 && !countedRows.has(row)) {
-      errorCount++;
+      errorCount += 1;
       countedRows.add(row);
     }
     return validationArr;
