@@ -33,6 +33,13 @@
         max-height: 38px;
         height: 38px;
     }
+    .react-select-floating{
+        label{
+            top: -10px !important;
+            transform: scale(0.85) translateY(-0.4rem) translateX(0.15rem) !important;
+            height: unset !important;
+        }
+    }   
     .filter-inner{
        
         .my-1{

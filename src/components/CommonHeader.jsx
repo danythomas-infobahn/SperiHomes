@@ -233,7 +233,10 @@ function CommonHeader({
               Open Filters
             </a>
           </p> */}
-          <Collapse in={openFilter}>
+          <Collapse
+            in={openFilter}
+            className={`${openFilter ? 'd-block' : 'd-none'}`}
+          >
             <div className="filters-inputs-wrp">
               <div className="row w-100">
                 {filterOptions.map(
@@ -247,7 +250,7 @@ function CommonHeader({
                     <React.Fragment key={fieldName}>
                       {!fieldType && (
                         <div className="col-xl  col-lg-6 my-1" key={fieldName}>
-                          <div className="form-floating">
+                          <div className="form-floating react-select-floating">
                             <CustomSelect
                               classNamePrefix="react-select"
                               className="form-select react-select-container"
@@ -267,7 +270,7 @@ function CommonHeader({
                       )}
                       {fieldType === 'date' && (
                         <div className="col-xl  col-lg-6 my-1">
-                          <div className="form-floating">
+                          <div className="form-floating  react-select-floating">
                             <CustomDatePicker
                               className="form-control"
                               handleClick={(date) =>
@@ -279,7 +282,7 @@ function CommonHeader({
                               }
                               resetDate={resetDate} // Add this line
                             />
-                            {/* <label htmlFor="floatingInput">Joining Date</label> */}
+                            <label htmlFor="floatingInput">Joining Date</label>
                           </div>
                         </div>
                       )}
