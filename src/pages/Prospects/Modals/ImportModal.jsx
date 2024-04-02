@@ -1,16 +1,25 @@
-import React, { useState } from "react";
-import CustomModal from "../../../components/CustomModal";
-import ExcelPreview from "./ExcelPreview";
-import * as XLSX from "xlsx";
-import { downloadSampleXLSX, formatXlsxContent } from "../../../utils/utils";
+import React, { useEffect, useState } from 'react';
+import CustomModal from '../../../components/CustomModal';
+import ExcelPreview from './ExcelPreview';
+import * as XLSX from 'xlsx';
+import { downloadSampleXLSX, formatXlsxContent } from '../../../utils/utils';
 // C:\Users\gopik_tb967pj\Desktop\Work\spericorn-homes-fe\src\assets\images\SamplePDF\prospect.xlsx
 
-const ImportModal = ({ showModal, closeModal,importCallback }) => {
-  const [selectedFile, setSelectedFile] = useState(null);
+const ImportModal = ({
+  showModal,
+  closeModal,
+  importCallback,
+  selectedFile,
+  setSelectedFile,
+}) => {
   const [excelContent, setExcelContent] = useState(null);
   const [previewModal, setPreviewModal] = useState(false);
   const [errorCount, setErrorCount] = useState(0);
   const [successCount, setSuccessCount] = useState(0);
+  const [loading, setLoading] = useState(false);
+  console.log('loading', loading);
+
+  useEffect(()=>{if(!previewModal) setLoading(false)},[previewModal])
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -20,7 +29,7 @@ const ImportModal = ({ showModal, closeModal,importCallback }) => {
       const reader = new FileReader();
       reader.onload = (e) => {
         const data = new Uint8Array(e.target.result);
-        const workbook = XLSX.read(data, { type: "array" });
+        const workbook = XLSX.read(data, { type: 'array' });
         const firstSheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[firstSheetName];
         const excelContent = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
@@ -30,11 +39,11 @@ const ImportModal = ({ showModal, closeModal,importCallback }) => {
         const excelInput = excelContent.map((each) =>
           each.map((i) => ({
             value: i,
-          }))
+          })),
         );
 
         setExcelContent(
-          formatXlsxContent({ excelInput, setErrorCount, setSuccessCount })
+          formatXlsxContent({ excelInput, setErrorCount, setSuccessCount }),
         );
       };
       reader.readAsArrayBuffer(file);
@@ -82,7 +91,7 @@ const ImportModal = ({ showModal, closeModal,importCallback }) => {
                     accept=".xlsx, .xls"
                   />
                   <span className="filename">
-                    {selectedFile ? selectedFile?.name : ""}
+                    {selectedFile ? selectedFile?.name : ''}
                   </span>
                 </div>
               </div>
@@ -97,13 +106,13 @@ const ImportModal = ({ showModal, closeModal,importCallback }) => {
             onClick={() =>
               downloadSampleXLSX(
                 [
-                  "First Name",
-                  "Last Name",
-                  "Company",
-                  "Email ID",
-                  "Phone Number",
+                  'First Name',
+                  'Last Name',
+                  'Company',
+                  'Email ID',
+                  'Phone Number',
                 ],
-                "prospectSampleExcel.xlsx"
+                'prospectSampleExcel.xlsx',
               )
             }
           >
@@ -113,9 +122,33 @@ const ImportModal = ({ showModal, closeModal,importCallback }) => {
             type="submit"
             className="save btn-common green-btn"
             disabled={!excelContent}
-            onClick={() => setPreviewModal(true)}
+            onClick={() => {
+              setLoading(true);
+              const timeoutId = setTimeout(() => {
+                setPreviewModal(true);
+              }, 500); // 1 seconds delay
+
+              return () => {
+                setLoading(false);
+                clearTimeout(timeoutId); // Clear the timeout if component re-renders or unmounts before the timeout completes
+              };
+            }}
           >
-            Preview and Submit
+            Preview and Submit{' '}
+            {(loading && (
+              <div
+                className="ms-1"
+                style={{ position: 'absolute', right: '40px' }}
+              >
+                <div
+                  className="spinner-border spinner-border-ico spinner-border-sm"
+                  role="status"
+                >
+                  <span className="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            )) ||
+              ' '}
           </button>
         </div>
       </div>
