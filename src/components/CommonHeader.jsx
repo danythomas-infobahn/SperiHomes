@@ -53,6 +53,7 @@ function CommonHeader({
   const [filterCondition, setFilterCondition] = useState({});
   const [loaderState, setLoaderState] = useState('');
   const [resetDate, setResetDate] = useState(Date.now());
+  const [filterApplied, setFilterApplied] = useState(false);
 
   const resetFilter = () => {
     setFilterCondition({});
@@ -120,16 +121,17 @@ function CommonHeader({
                 <button
                   className="btn-common"
                   type="button"
-                  onClick={() => setOpenFilter(!openFilter)}
+                  onClick={() => {
+                    setOpenFilter(!openFilter);
+                  }}
                 >
                   <span>
                     <img src={filter} alt="filter" />
                   </span>
                   <span>Filter</span>
 
-                  {Object?.keys(filterCondition)?.length > 0 && (
-                    <span className="hasFilter" />
-                  )}
+                  {Object?.keys(filterCondition)?.length > 0 &&
+                    filterApplied && <span className="hasFilter" />}
                 </button>
               </div>
             )}
@@ -323,7 +325,11 @@ function CommonHeader({
                     <button
                       className="btn btn-primary"
                       type="button"
-                      onClick={() => applyFilter(filterCondition)}
+                      onClick={() => {
+                        applyFilter(filterCondition);
+
+                        setFilterApplied(true);
+                      }}
                     >
                       Apply Filter
                     </button>
