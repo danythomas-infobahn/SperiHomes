@@ -2,11 +2,23 @@ import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { ArrowDownIcon } from '../icons';
 
-const DefaultMenu = ({ menu, subMenus, to, icon, isOpen, toggleCollapse }) => {
+const DefaultMenu = ({
+  menu,
+  subMenus,
+  to,
+  icon,
+  isOpen,
+  toggleCollapse,
+  closeAllMenus,
+}) => {
   const { pathname } = useLocation();
   return !subMenus ? (
     <li className="menu-link">
-      <Link to={to ?? '# '} className={`link ${pathname === to && 'active'}`}>
+      <Link
+        to={to ?? '# '}
+        className={`link ${pathname === to && 'active'}`}
+        onClick={closeAllMenus}
+      >
         <span className="ico">
           <img src={icon} alt="" />
         </span>
@@ -66,6 +78,7 @@ DefaultMenu.propTypes = {
   subMenus: PropTypes.arrayOf(),
   isOpen: PropTypes.bool,
   toggleCollapse: PropTypes.func,
+  closeAllMenus: PropTypes.func,
 };
 
 export default DefaultMenu;
