@@ -233,7 +233,10 @@ function CommonHeader({
               Open Filters
             </a>
           </p> */}
-          <Collapse in={openFilter}>
+          <Collapse
+            in={openFilter}
+            className={`${openFilter ? 'd-block' : 'd-none'}`}
+          >
             <div className="filters-inputs-wrp">
               <div className="row w-100">
                 {filterOptions.map(
