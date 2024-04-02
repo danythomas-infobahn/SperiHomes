@@ -367,7 +367,7 @@ line-height: 22px;
 }
 
 .paginations{
-    margin-top: auto;
+     
     .row{
         margin: 0px 0px;
     }
@@ -432,13 +432,21 @@ line-height: 22px;
     }
     .pagination{
         margin-bottom: 0px;
+        .link-dots{
+            background-color: transparent !important;
+            border: none !important;
+            width: 32px;
+            height: 27px !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+        }
         li{
             a{
                 color: #000000;
                 font-size: 12px;
                 line-height: 18px;
-               
-              
             }
             &.active{
                 a{
@@ -608,6 +616,9 @@ span.sort:hover {
     }
     .pagination-iiner{
         background-color: $tablePagination;
+        .link-dots{
+            color: #ffffff;
+        }
     }
     .pagination-iiner .pagination li a{
         background-color: transparent;

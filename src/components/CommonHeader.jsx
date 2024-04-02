@@ -12,6 +12,7 @@ import filter from '../assets/images/filter.svg';
 import create from '../assets/images/create.svg';
 import closeIconRed from '../assets/images/icon-close.svg';
 import CustomDatePicker from './CustomDatePicker';
+import '../design/scss/filters.scss';
 
 function CommonHeader({
   onFilterChange,
@@ -125,6 +126,10 @@ function CommonHeader({
                     <img src={filter} alt="filter" />
                   </span>
                   <span>Filter</span>
+
+                  {Object?.keys(filterCondition)?.length > 0 && (
+                    <span className="hasFilter" />
+                  )}
                 </button>
               </div>
             )}
