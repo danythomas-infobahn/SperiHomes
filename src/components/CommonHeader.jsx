@@ -1,10 +1,10 @@
 /* eslint-disable react/prop-types */
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import moment from 'moment';
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import CustomSelect from '../components/CustomSelect';
 import { Collapse } from 'react-bootstrap';
+import CustomSelect from './CustomSelect';
 // import CustomDateRange from './CustomDateRange';
 import drop from '../assets/images/drop-dwn.svg';
 import search from '../assets/images/search-normal.svg';
@@ -12,38 +12,7 @@ import filter from '../assets/images/filter.svg';
 import create from '../assets/images/create.svg';
 import closeIconRed from '../assets/images/icon-close.svg';
 import CustomDatePicker from './CustomDatePicker';
-
-const defaultFilterStructure = [
-  {
-    fieldName: 'Name',
-    BE_keyName: 'name',
-    Options: [
-      { value: '4498987879787', label: 'name 1' },
-      { value: '2132131231231', label: 'name 2' },
-    ],
-  },
-  {
-    fieldName: 'Designation',
-    BE_keyName: 'designation',
-    Options: [
-      { value: '21412421421424', label: 'designation 1' },
-      { value: 'K', label: 'designation 2' },
-    ],
-  },
-  {
-    fieldName: 'Status',
-    BE_keyName: 'status',
-    Options: [
-      { value: 'M', label: 'Active' },
-      { value: 'N', label: 'Blocked' },
-    ],
-  },
-  {
-    fieldName: 'Joined On',
-    fieldType: 'date',
-    BE_keyName: 'joinedAt',
-  },
-];
+import '../design/scss/filters.scss';
 
 function CommonHeader({
   onFilterChange,
@@ -58,8 +27,9 @@ function CommonHeader({
   setSortBy,
   sortByOptions,
   setSearch,
-  filterOptions = defaultFilterStructure,
+  filterOptions,
   filterValue,
+  applyFilter,
   pageFrom,
   isAddEnabled = true,
   bredcrumpTitle,
@@ -82,6 +52,15 @@ function CommonHeader({
   const [searchValue, setSearchValue] = useState('');
   const [filterCondition, setFilterCondition] = useState({});
   const [loaderState, setLoaderState] = useState('');
+  const [resetDate, setResetDate] = useState(Date.now());
+  const [filterApplied, setFilterApplied] = useState(false);
+
+  const resetFilter = () => {
+    setFilterCondition({});
+    setOpenFilter(false);
+    applyFilter({});
+    setResetDate(Date.now());
+  };
 
   const renderBreadCrumpTitile = (title) => (
     <>
@@ -142,12 +121,17 @@ function CommonHeader({
                 <button
                   className="btn-common"
                   type="button"
-                  onClick={() => setOpenFilter(!openFilter)}
+                  onClick={() => {
+                    setOpenFilter(!openFilter);
+                  }}
                 >
                   <span>
                     <img src={filter} alt="filter" />
                   </span>
                   <span>Filter</span>
+
+                  {Object?.keys(filterCondition)?.length > 0 &&
+                    filterApplied && <span className="hasFilter" />}
                 </button>
               </div>
             )}
@@ -253,7 +237,13 @@ function CommonHeader({
             <div className="filters-inputs-wrp">
               <div className="row w-100">
                 {filterOptions.map(
-                  ({ fieldName, Options, BE_keyName, fieldType }) => (
+                  ({
+                    fieldName,
+                    Options,
+                    BE_keyName,
+                    fieldType,
+                    placeholder,
+                  }) => (
                     <React.Fragment key={fieldName}>
                       {!fieldType && (
                         <div className="col-xl  col-lg-6 my-1" key={fieldName}>
@@ -269,7 +259,7 @@ function CommonHeader({
                                   [BE_keyName]: value,
                                 }));
                               }}
-                              placeholder="Inprogess"
+                              placeholder={placeholder}
                             />
                             <label htmlFor="floatingInput">{fieldName}</label>
                           </div>
@@ -283,11 +273,34 @@ function CommonHeader({
                               handleClick={(date) =>
                                 setFilterCondition((prev) => ({
                                   ...prev,
-                                  [BE_keyName]: date,
+                                  [BE_keyName]:
+                                    moment(date).format('DD/MM/YYYY'),
                                 }))
                               }
+                              resetDate={resetDate} // Add this line
                             />
                             {/* <label htmlFor="floatingInput">Joining Date</label> */}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* for search  */}
+                      {fieldType === 'search' && (
+                        <div className="col-xl  col-lg-6 my-1">
+                          <div className="form-floating">
+                            <input
+                              type="text"
+                              className="form-control"
+                              value={filterCondition[BE_keyName] || ''}
+                              onChange={({ target: { value } }) => {
+                                setFilterCondition((prev) => ({
+                                  ...prev,
+                                  [BE_keyName]: value.trimStart(),
+                                }));
+                              }}
+                              placeholder="search"
+                            />
+                            <label htmlFor="floatingInput">{fieldName}</label>
                           </div>
                         </div>
                       )}
@@ -295,7 +308,7 @@ function CommonHeader({
                   ),
                 )}
 
-                <div className="col-xl  col-lg-6 my-1">
+                {/* <div className="col-xl  col-lg-6 my-1">
                   <div className="form-floating">
                     <input
                       type="text"
@@ -305,12 +318,26 @@ function CommonHeader({
                     />
                     <label htmlFor="floatingInput">Joining Date</label>
                   </div>
-                </div>
+                </div> */}
 
                 <div className="col-xl-auto col-lg-12  my-1">
                   <div className="inp-wrp">
-                    <button className="btn btn-primary">Apply Filter</button>
-                    <button className="btn btn-outline-danger">
+                    <button
+                      className="btn btn-primary"
+                      type="button"
+                      onClick={() => {
+                        applyFilter(filterCondition);
+
+                        setFilterApplied(true);
+                      }}
+                    >
+                      Apply Filter
+                    </button>
+                    <button
+                      className="btn btn-outline-danger"
+                      type="button"
+                      onClick={resetFilter}
+                    >
                       <img src={closeIconRed} alt="close" />
                     </button>
                   </div>
@@ -339,6 +366,7 @@ CommonHeader.propTypes = {
   setSearch: PropTypes.isRequired,
   filterOptions: PropTypes.isRequired,
   filterValue: PropTypes.isRequired,
+  applyFilter: PropTypes.isRequired,
   pageFrom: PropTypes.isRequired,
   isAddEnabled: PropTypes.isRequired,
   dates: PropTypes.isRequired,

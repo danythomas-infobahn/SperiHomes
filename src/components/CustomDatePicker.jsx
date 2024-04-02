@@ -1,11 +1,17 @@
 /* eslint-disable react/prop-types */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import DatePicker from 'react-datepicker';
 
 import 'react-datepicker/dist/react-datepicker.css';
 
-const CustomDatePicker = ({ className, handleClick }) => {
+const CustomDatePicker = ({ className, handleClick, resetDate }) => {
   const [startDate, setStartDate] = useState(null);
+
+  useEffect(() => {
+    if (resetDate) {
+      setStartDate(null);
+    }
+  }, [resetDate]);
   return (
     <DatePicker
       selected={startDate}

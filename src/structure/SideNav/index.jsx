@@ -141,6 +141,11 @@ function SideNav() {
     setExpand(!expand);
   };
 
+  const closeAllMenus = () =>
+    setMenuState(
+      menuState.map((e) => (e.subMenus ? { ...e, isOpen: false } : e)),
+    );
+
   return (
     <div className={expand ? 'sidebar show' : 'sidebar'}>
       <div className="st-wrp">
@@ -347,6 +352,7 @@ function SideNav() {
                     icon={icon}
                     isOpen={isOpen}
                     toggleCollapse={toggleCollapse}
+                    closeAllMenus={closeAllMenus}
                   />
                 );
               return null;

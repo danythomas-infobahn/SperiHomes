@@ -210,6 +210,22 @@ const Employee = () => {
     });
   };
 
+  const employeeFilterOptions = [
+    {
+      fieldName: 'Name',
+      BE_keyName: 'firstName',
+      fieldType: 'search',
+      placeholder: 'name',
+    },
+    {
+      fieldName: 'Designation',
+      BE_keyName: 'designation',
+      placeholder: 'designation',
+      Options: designationsOptions(),
+    },
+    { fieldName: 'Created At', fieldType: 'date', BE_keyName: 'createdAt' },
+  ];
+
   return (
     <>
       <DeleteConfirmationModal
@@ -226,6 +242,11 @@ const Employee = () => {
               tableTitle="Employee List"
               isAddEnabled
               addModalLabel="Add Employee"
+              filterOptions={employeeFilterOptions}
+              showFilter
+              applyFilter={(conditions) =>
+                setParams({ ...params, filter: conditions })
+              }
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
               }
