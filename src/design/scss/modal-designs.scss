@@ -171,6 +171,7 @@
             align-items: center;
             font-size: 16px;
             font-weight: 500;
+            padding-right: 40px;
             .stats-txt{
                 margin-bottom: 0;
                 margin-left: 10px;
@@ -191,6 +192,11 @@
     }
      .Spreadsheet__active-cell--edit{
         font-size: 12px;
+         
+     }
+     .Spreadsheet__floating-rect--selected{
+        border-color: transparent !important;
+        
      }
      .import-table-wrp.Spreadsheet{
         width: 100%;
@@ -403,6 +409,13 @@ font-weight: 600;
     .Spreadsheet__cell .Spreadsheet__data-viewer{
         color: #fff !important;
     }
+    .Spreadsheet__active-cell--edit{
+        *{
+            background-color: #061C21 !important;
+            background: #061C21 !important;
+             color: #ffffff !important;
+        }
+     }
     .Spreadsheet__cell.text-danger .Spreadsheet__data-viewer{
         color: #f35c5c !important;
         font-weight: 400;
