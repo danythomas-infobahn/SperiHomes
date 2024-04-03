@@ -358,16 +358,13 @@ function SideNav() {
               return null;
             })}
 
-          <li className="menu-link">
+          <li className="menu-link" onClick={() => setDarkMode(!darkMode)}>
             <a href="# " className="link darkmode-toggle">
               <span className="ico">
                 <img src={darkModeIcon} alt="darkmode" />
               </span>
               <span className="txt">Dark Mode</span>
-              <span
-                className="toggleSwitch"
-                onClick={() => setDarkMode(!darkMode)}
-              >
+              <span className="toggleSwitch">
                 <span className="togglerCheckbox">
                   <input
                     type="checkbox"
