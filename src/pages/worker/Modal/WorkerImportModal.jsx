@@ -128,7 +128,7 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
                   'Email ID',
                   'Phone Number',
                 ],
-                'prospectSampleExcel.xlsx',
+                'workersExcel.xlsx',
               )
             }
           >
