@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx';
+import moment from 'moment';
 import useAlertReducer from '../store/AlertReducer';
 import ActionCell from './ActionCell';
 
@@ -15,15 +16,23 @@ export const getInitials = (fullName) => {
 };
 
 export function downloadFile({ link, fileName }) {
+  // debugger;
   if (!link) {
     const { error } = useAlertReducer.getState();
     error('Invalid link provided for download.');
     return; // Exit function if link is invalid
   }
+
+  const formattedDate = moment().format('YYYY-MM-DD_HH-mm-ss');
+
+  // Append the formatted date to the filename
+  const fileNameWithDate = `${fileName}_${formattedDate}`;
+  // console.log('fileNameWithDate', fileNameWithDate, link);
+
   const url = link;
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileName;
+  a.download = fileNameWithDate; // Set the download attribute
   document.body.appendChild(a);
   a.click();
   window.URL.revokeObjectURL(url); // Release the object URL
