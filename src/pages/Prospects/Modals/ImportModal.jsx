@@ -19,7 +19,9 @@ const ImportModal = ({
   const [loading, setLoading] = useState(false);
   console.log('loading', loading);
 
-  useEffect(()=>{if(!previewModal) setLoading(false)},[previewModal])
+  useEffect(() => {
+    if (!previewModal) setLoading(false);
+  }, [previewModal]);
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -112,7 +114,7 @@ const ImportModal = ({
                   'Email ID',
                   'Phone Number',
                 ],
-                'prospectSampleExcel.xlsx',
+                'prospectExcel.xlsx',
               )
             }
           >

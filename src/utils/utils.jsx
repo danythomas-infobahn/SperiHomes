@@ -1,3 +1,4 @@
+import moment from 'moment';
 import * as XLSX from 'xlsx';
 import useAlertReducer from '../store/AlertReducer';
 import ActionCell from './ActionCell';
@@ -53,11 +54,17 @@ export function downloadSampleXLSX(headings, fileName) {
     { type: 'application/octet-stream' },
   );
 
+  // Format the current date and time
+  const formattedDate = moment()?.format('YYYY-MM-DD_HH-mm-ss');
+
+  // Append the formatted date to the filename
+  const fileNameWithDate = `${fileName?.replace('.xlsx', '')}_${formattedDate}.xlsx`;
+
   // Create a download link
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.setAttribute('download', fileName);
+  link.setAttribute('download', fileNameWithDate);
 
   // Append the link to the document body and trigger the download
   document.body.appendChild(link);
