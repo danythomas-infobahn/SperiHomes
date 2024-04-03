@@ -114,7 +114,7 @@ const ImportModal = ({
                   'Email ID',
                   'Phone Number',
                 ],
-                'prospectExcel.xlsx',
+                'prospectSampleExcel.xlsx',
               )
             }
           >
