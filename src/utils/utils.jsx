@@ -16,6 +16,7 @@ export const getInitials = (fullName) => {
 };
 
 export function downloadFile({ link, fileName }) {
+  // debugger;
   if (!link) {
     const { error } = useAlertReducer.getState();
     error('Invalid link provided for download.');
@@ -25,12 +26,13 @@ export function downloadFile({ link, fileName }) {
   const formattedDate = moment().format('YYYY-MM-DD_HH-mm-ss');
 
   // Append the formatted date to the filename
-  const fileNameWithDate = `${fileName.replace('.xlsx', '')}_${formattedDate}.xlsx`;
+  const fileNameWithDate = `${fileName}_${formattedDate}`;
+  // console.log('fileNameWithDate', fileNameWithDate, link);
 
   const url = link;
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileNameWithDate;
+  a.download = fileNameWithDate; // Set the download attribute
   document.body.appendChild(a);
   a.click();
   window.URL.revokeObjectURL(url); // Release the object URL
