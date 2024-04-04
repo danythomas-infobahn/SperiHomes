@@ -156,7 +156,7 @@ const Worker = () => {
               filterOptions={workersFilterOptions}
               showFilter
               applyFilter={(conditions) =>
-                setParams({ ...params, filter: conditions })
+                setParams({ ...params, page: 1, limit: 10, filter: conditions })
               }
               isAddEnabled
               addModalLabel="Add Worker"

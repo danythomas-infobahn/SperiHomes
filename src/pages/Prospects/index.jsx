@@ -242,7 +242,7 @@ const Prospects = () => {
               showFilter
               filterOptions={prospectFilterOptions}
               applyFilter={(conditions) =>
-                setParams({ ...params, filter: conditions })
+                setParams({ ...params, page: 1, limit: 10, filter: conditions })
               }
               tableTitle="Prospect List"
               isAddEnabled

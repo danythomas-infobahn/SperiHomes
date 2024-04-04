@@ -112,7 +112,7 @@ const ActivityLog = () => {
             showFilter
             filterOptions={activityFilterOptions}
             applyFilter={(conditions) =>
-              setParams({ ...params, filter: conditions })
+              setParams({ ...params, page: 1, limit: 10, filter: conditions })
             }
             exportLoader={isLoadingExcel}
             showExport

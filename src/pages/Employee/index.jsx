@@ -245,7 +245,7 @@ const Employee = () => {
               filterOptions={employeeFilterOptions}
               showFilter
               applyFilter={(conditions) =>
-                setParams({ ...params, filter: conditions })
+                setParams({ ...params, page: 1, limit: 10, filter: conditions })
               }
               setSearch={(e) =>
                 setParams({ ...params, searchTerm: e, page: 1, limit: 10 })
