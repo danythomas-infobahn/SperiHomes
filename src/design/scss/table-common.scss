@@ -56,8 +56,7 @@ line-height: 22px;
     }
     
     @media($sm-1199){
-        flex-direction: column;
-        align-items: start;
+      
     }
     
     @media($sm-991){
@@ -125,13 +124,36 @@ line-height: 22px;
                 }
             }
         }
+        .create-btn{
+            button{
+                @media($sm-1281){
+                    margin-bottom: 0 !important;
+    
+                }
+            }
+            
+            img{
+                @media($sm-1281){
+                    margin-right: 0;
+                }
+            }
+        }
        
     }
     .mx-2{
         margin-left: 0px !important;
     }
+    .right-sec{
+        @media($sm-1199){
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+    }
     .search-group{
         position: relative;
+        @media($sm-579){
+            padding-bottom: 15px;
+        }
         .input-group-text {
           
             padding: 13px 10px 10px 10px;
@@ -145,20 +167,27 @@ line-height: 22px;
         }
         @media($sm-1199){
             width: 100%; 
-            margin: 20px 0px;
+            margin: 0 0px;
         }
        
         .input-group{
- 
+            flex-wrap: nowrap;
             border: 1px solid #DBE7E8;
             border-radius: 8px;
             @media($sm-991){
                 border-radius: 5px;
+                max-height: 32px;
+            }
+            @media($sm-991){
+                flex-wrap: wrap;
             }
         }
         .input-group-text{
             border: none;
             background-color: transparent;
+            .form-control{
+               
+            }
         }
         input{
        
@@ -175,6 +204,8 @@ line-height: 22px;
             
             @media($sm-1199){
                 width: unset;
+                max-width: calc(100% - 40px);
+                max-height: 32px;
             }
             &:focus{
                 border: none;

@@ -249,6 +249,9 @@ img{
         background: url(../../assets/images/loader_icon.png);
         border: none;
         background-size: contain;
+        &.ico-white{
+            background: url(../../assets/images/loader_icon_white.png);
+        }
     }
     
 }

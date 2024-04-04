@@ -82,7 +82,7 @@ function CommonHeader({
 
   return (
     <div className="row">
-      <div className="top-sec d-flex">
+      <div className="top-sec d-flex row mx-0">
         <div className="col-lg-4">
           {bredcrumpTitle ? (
             renderBreadCrumpTitile(bredcrumpTitle)
