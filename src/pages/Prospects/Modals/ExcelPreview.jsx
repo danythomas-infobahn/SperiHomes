@@ -66,7 +66,7 @@ const ExcelPreview = ({
 
       uploadWorkers({
         val: formData,
-        id: selectedOption.id,
+        id: selectedOption?.id,
         setFile: () => setSelectedFile(null),
         options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),
@@ -80,7 +80,7 @@ const ExcelPreview = ({
 
       uploadProspect({
         val: formData,
-        id: selectedOption.id,
+        id: selectedOption?.id,
         setFile: () => setSelectedFile(null),
         // options: () => setSelectedOption({ id: null, name: '' }),
         getCall: () => importCallback(),
