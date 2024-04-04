@@ -143,7 +143,7 @@ const ImportModal = ({
                 style={{ position: 'absolute', right: '40px' }}
               >
                 <div
-                  className="spinner-border spinner-border-ico spinner-border-sm"
+                  className="spinner-border spinner-border-ico ico-white spinner-border-sm"
                   role="status"
                 >
                   <span className="visually-hidden">Loading...</span>
