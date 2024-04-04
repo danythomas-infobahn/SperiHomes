@@ -95,7 +95,7 @@ function CommonHeader({
             {!hideSearch && (
               <div className="search-group mx-2">
                 <div className="input-group">
-                  <span className="input-group-text">
+                  <span className="input-group-text pe-0">
                     <img src={search} alt="sch" />
                   </span>
                   <input
@@ -125,8 +125,65 @@ function CommonHeader({
                     setOpenFilter(!openFilter);
                   }}
                 >
-                  <span>
-                    <img src={filter} alt="filter" />
+                  <span className="pe-1">
+                    {/* <img src={filter} alt="filter" /> */}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18.75"
+                      height="9.5"
+                      viewBox="0 0 18.75 9.5"
+                    >
+                      <g
+                        id="Group_181"
+                        data-name="Group 181"
+                        transform="translate(-2979.25 -1334.75)"
+                      >
+                        <g
+                          id="Group_183"
+                          data-name="Group 183"
+                          transform="translate(-1)"
+                        >
+                          <g
+                            id="Group_184"
+                            data-name="Group 184"
+                            transform="translate(-1)"
+                          >
+                            <path
+                              id="Vector"
+                              d="M0,0H17.25"
+                              transform="translate(2982 1335.5)"
+                              fill="none"
+                              stroke="currentcolor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="1.5"
+                            />
+                            <path
+                              id="Vector-2"
+                              data-name="Vector"
+                              d="M0,0H12.917"
+                              transform="translate(2984 1339.5)"
+                              fill="none"
+                              stroke="currentcolor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="1.5"
+                            />
+                            <path
+                              id="Vector-3"
+                              data-name="Vector"
+                              d="M0,0H8.542"
+                              transform="translate(2986 1343.5)"
+                              fill="none"
+                              stroke="currentcolor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="1.5"
+                            />
+                          </g>
+                        </g>
+                      </g>
+                    </svg>
                   </span>
                   <span>Filter</span>
 
@@ -161,8 +218,25 @@ function CommonHeader({
                 >
                   <span>{exportTitle}</span>
 
-                  <span>
-                    <img src={drop} alt="drop-dwn" />
+                  <span className="ps-2">
+                    {/* <img src={drop} alt="drop-dwn" /> */}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="11.011"
+                      height="5.908"
+                      viewBox="0 0 11.011 5.908"
+                    >
+                      <path
+                        id="Vector"
+                        d="M8.89,0,5.231,3.659a1.114,1.114,0,0,1-1.571,0L0,0"
+                        transform="translate(1.061 1.061)"
+                        fill="none"
+                        stroke="currentcolor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
                   </span>
                 </button>
                 <ul className="dropdown-menu" aria-labelledby="actionDropdown">
