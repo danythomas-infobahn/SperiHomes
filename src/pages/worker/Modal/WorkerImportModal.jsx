@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import CustomModal from '../../../components/CustomModal';
 import ExcelPreview from '../../Prospects/Modals/ExcelPreview';
 import * as XLSX from 'xlsx';
@@ -12,6 +12,11 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
   const [errorCount, setErrorCount] = useState(0);
   const [successCount, setSuccessCount] = useState(0);
   const [selectedOption, setSelectedOption] = useState({ id: null, name: '' });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!previewModal) setLoading(false);
+  }, [previewModal]);
 
   const [err, setErr] = useState({
     file: '',
@@ -138,9 +143,33 @@ const ImportModal = ({ showModal, closeModal, data, importCallback }) => {
             type="submit"
             className="save btn-common green-btn"
             disabled={!excelContent}
-            onClick={() => setPreviewModal(true)}
+            onClick={() => {
+              setLoading(true);
+              const timeoutId = setTimeout(() => {
+                setPreviewModal(true);
+              }, 500); // 1 seconds delay
+
+              return () => {
+                setLoading(false);
+                clearTimeout(timeoutId); // Clear the timeout if component re-renders or unmounts before the timeout completes
+              };
+            }}
           >
             Preview and Submit
+            {(loading && (
+              <div
+                className="ms-1"
+                style={{ position: 'absolute', right: '40px' }}
+              >
+                <div
+                  className="spinner-border spinner-border-ico ico-white spinner-border-sm"
+                  role="status"
+                >
+                  <span className="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            )) ||
+              ' '}
           </button>
         </div>
       </div>
