@@ -18,9 +18,7 @@ const ImportModal = ({
   const [successCount, setSuccessCount] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (!previewModal) setLoading(false);
-  }, [previewModal]);
+  useEffect(()=>{if(!previewModal) setLoading(false)},[previewModal])
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
