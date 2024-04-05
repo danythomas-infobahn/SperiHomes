@@ -128,15 +128,14 @@ const ExcelPreview = ({
       </button>
       <button
         type="button"
-        className="btn btn-primary"
+        className="btn btn-primary d-flex justify-content-center"
         disabled={errorCount !== 0}
         onClick={handleSave}
       >
-        Submit
+        <span>Submit</span>
         {isLoadingUploadWorker ? (
-              <div
+              <span
                 className="ms-1"
-                style={{ position: 'absolute', right: '40px' }}
                 key="loader"
               >
                 <div
@@ -145,7 +144,7 @@ const ExcelPreview = ({
                 >
                   <span className="visually-hidden">Loading...</span>
                 </div>
-              </div>
+              </span>
             ) :  null }
       </button>
       {/* <button
