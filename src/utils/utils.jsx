@@ -109,7 +109,7 @@ export const formatXlsxContent = ({
       (row) => row.filter((v) => v.key === 'Email')[0],
     );
     const phone = formattedContent.map(
-      (row) => row.filter((v) => v.key === 'Phone No.')[0],
+      (row) => row.filter((v) => v.key.toLowerCase().includes('phone'))[0],
     );
 
     const undefinedRow = row.some((i) =>
@@ -169,7 +169,9 @@ export const formatXlsxContent = ({
       if (
         key?.toLowerCase().includes('phone') &&
         value &&
-        phone.filter((phone) => phone?.value.toString().trim() === value.toString().trim()).length > 1
+        phone.filter(
+          (phone) => phone?.value.toString().trim() === value.toString().trim(),
+        ).length > 1
       ) {
         arr.push('Duplicate Phone No.');
       }
