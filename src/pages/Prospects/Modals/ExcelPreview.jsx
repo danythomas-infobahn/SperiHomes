@@ -24,7 +24,7 @@ const ExcelPreview = ({
   const { uploadProspect, isLoadingUploadWorker } = useProspectReducer(
     (state) => state,
   );
-
+  
   const [tableContent, setTableContent] = useState(content);
 
   const handleSave = (e) => {
@@ -133,6 +133,20 @@ const ExcelPreview = ({
         onClick={handleSave}
       >
         Submit
+        {isLoadingUploadWorker ? (
+              <div
+                className="ms-1"
+                style={{ position: 'absolute', right: '40px' }}
+                key="loader"
+              >
+                <div
+                  className="spinner-border spinner-border-ico ico-white spinner-border-sm"
+                  role="status"
+                >
+                  <span className="visually-hidden">Loading...</span>
+                </div>
+              </div>
+            ) :  null }
       </button>
       {/* <button
         type="submit"
