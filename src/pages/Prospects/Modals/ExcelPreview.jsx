@@ -50,11 +50,11 @@ const ExcelPreview = ({
             obj.lastName = value;
           }
         } else if (key?.includes('phone')) {
-          obj.phoneNumber = value.toString();
+          obj.phoneNumber = value?.toString().trim();
         } else if (key === 'company') {
           obj.company = value;
         } else if (key === 'email') {
-          obj.email = value;
+          obj.email = value.trim();
         }
       });
       return obj;

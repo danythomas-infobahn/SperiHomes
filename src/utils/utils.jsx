@@ -153,29 +153,29 @@ export const formatXlsxContent = ({
       }
       if (
         key === 'Email' &&
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) &&
-        value
-      ) {
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) &&
+        value.trim()
+    ) {
         arr.push('Invalid Email');
-      }
+    }
       if (
         key === 'Email' &&
         value &&
-        emails.filter((email) => email.value === value).length > 1
+        emails.filter((email) => email.value?.trim() === value?.trim()).length > 1
       ) {
         arr.push('Duplicate Email');
       }
+      const phoneRegex = /^((\d{3}-){2}\d{4}|\d{4,13})$/;
       if (
-        key === 'Phone No.' &&
+        key?.toLowerCase().includes('phone') &&
         value &&
-        phone.filter((phone) => phone.value === value).length > 1
+        phone.filter((phone) => phone?.value.toString().trim() === value.toString().trim()).length > 1
       ) {
         arr.push('Duplicate Phone No.');
       }
-      const phoneRegex = /^\d{4,13}$/;
-      if ((key === 'Phone No.' || key === 'Phone Number') && value) {
+      if (key?.toLowerCase().includes('phone') && value) {
         // Check if the value matches the pattern for a valid phone number
-        if (!phoneRegex.test(value)) {
+        if (!phoneRegex.test(value?.toString().trim())) {
           arr.push('Invalid  Phone No.');
         }
         if (!undefinedRow) {
