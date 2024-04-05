@@ -17,7 +17,6 @@ const ImportModal = ({
   const [errorCount, setErrorCount] = useState(0);
   const [successCount, setSuccessCount] = useState(0);
   const [loading, setLoading] = useState(false);
-  console.log('loading', loading);
 
   useEffect(() => {
     if (!previewModal) setLoading(false);
